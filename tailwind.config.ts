@@ -9,8 +9,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        "background-dark": "#11101A",
+        "text-light": "#DDCCAA",
+        "text-gray": "#6C757D",
+        red: "#E31221",
       },
     },
   },
