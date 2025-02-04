@@ -12,7 +12,16 @@ const montserrat = Montserrat({
 });
 
 const helvetica = localFont({
-  src: "../public/fonts/helvetica-medium.ttf",
+  src: [
+    {
+      path: "../public/fonts/helvetica-medium.ttf",
+      weight: "700",
+    },
+    {
+      path: "../public/fonts/helvetica-light.ttf",
+      weight: "400",
+    },
+  ],
   variable: "--font-helvetica",
 });
 
