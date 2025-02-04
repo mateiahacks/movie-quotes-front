@@ -1,10 +1,24 @@
 import { Layout } from "@/components";
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
+import localFont from "next/font/local";
+import { Montserrat } from "next/font/google";
+import { cn } from "@/helpers";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "900"],
+  variable: "--font-montserrat",
+});
+
+const helvetica = localFont({
+  src: "../public/fonts/helvetica-medium.ttf",
+  variable: "--font-helvetica",
+});
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <Layout>
+    <Layout className={cn(montserrat.variable, helvetica.className)}>
       <Component {...pageProps} />
     </Layout>
   );

@@ -14,6 +14,10 @@ export default {
         "text-gray": "#6C757D",
         red: "#E31221",
       },
+      fontFamily: {
+        helvetica: ["var(--font-helvetica)"],
+        montserrat: ["var(--font-montserrat)"],
+      },
     },
   },
   plugins: [],
