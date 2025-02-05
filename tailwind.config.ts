@@ -9,8 +9,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        "background-dark": "#11101A",
+        "dark-blue": "#22203033",
+        "text-light": "#DDCCAA",
+        "text-gray": "#6C757D",
+        red: "#E31221",
+      },
+      fontFamily: {
+        helvetica: ["var(--font-helvetica)"],
+        montserrat: ["var(--font-montserrat)"],
       },
     },
   },
