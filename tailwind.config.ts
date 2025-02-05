@@ -10,6 +10,7 @@ export default {
     extend: {
       colors: {
         "background-dark": "#11101A",
+        "dark-blue": "#22203033",
         "text-light": "#DDCCAA",
         "text-gray": "#6C757D",
         red: "#E31221",

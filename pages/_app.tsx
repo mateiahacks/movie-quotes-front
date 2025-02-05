@@ -4,6 +4,7 @@ import type { AppProps } from "next/app";
 import localFont from "next/font/local";
 import { Montserrat } from "next/font/google";
 import { cn } from "@/helpers";
+import "@/helpers/i18n";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
