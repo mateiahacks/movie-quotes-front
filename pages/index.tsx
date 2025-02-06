@@ -1,13 +1,19 @@
 import { Button, Poster } from "@/components";
+import { useLanding } from "@/hooks";
 
 export default function Home() {
+  const { t } = useLanding();
+
   return (
     <div className="flex flex-col">
       <div className="w-full h-screen overflow-hidden z-10">
         <div className="text-center md:text-start bg-background-dark w-full h-full flex flex-col font-bold text-text-light text-4xl md:text-5xl items-center justify-center gap-5">
-          <h1>Find any quote in </h1>
-          <h1>millions of movie lines</h1>
-          <Button className="h-9 pt-1 text-[0.9rem] mt-5">Get started</Button>
+          <h1 className="md:w-[50rem] text-center leading-[4rem]">
+            {t("welcome")}
+          </h1>
+          <Button className="h-9 pt-1 text-[0.9rem] mt-5">
+            {t("get-started")}
+          </Button>
         </div>
       </div>
       <div className="relative">
