@@ -2,7 +2,7 @@ import { LangArrow } from "@/components";
 import useLangDropdown from "./useLangDropdown";
 
 const LangDropdown = () => {
-  const { ref, isOpen, toggleIsOpen, changeLanguage, currentLanguage } =
+  const { ref, isOpen, toggleIsOpen, currentLanguage, changeLanguage } =
     useLangDropdown();
 
   return (

@@ -2,6 +2,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import enLang from "./locales/en.json";
 import kaLang from "./locales/ka.json";
+import Cookies from "js-cookie";
 
 const resources = {
   en: {
@@ -20,5 +21,10 @@ i18n.use(initReactI18next).init({
     escapeValue: false,
   },
 });
+
+export const changeLanguage = (lang: string) => {
+  Cookies.set("language", lang, { expires: 7 });
+  i18n.changeLanguage(lang);
+};
 
 export default i18n;
