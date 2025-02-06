@@ -10,7 +10,7 @@ const Header = () => {
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 w-full flex justify-between items-center text-white py-4 px-8 z-30",
+        "fixed top-0 left-0 w-full flex justify-between items-center text-white py-4 px-4 md:px-8 z-30",
         !isActive("/") && "bg-background-dark"
       )}
     >
@@ -19,7 +19,7 @@ const Header = () => {
       </Link>
       <div className="flex gap-10">
         <LangDropdown />
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-4">
           <Button>{t("signup")}</Button>
           <Button variant="dark">{t("login")}</Button>
         </div>

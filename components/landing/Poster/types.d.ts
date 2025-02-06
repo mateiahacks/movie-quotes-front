@@ -1,9 +1,6 @@
-export type PropsType = {
-  image: string;
-  alt: string;
+export type PosterProps = {
+  bgImageClassName: string;
   quote: string;
   signature: string;
-  mobileTop: string;
-  desktopTop: string;
-  priority?: boolean;
+  topPositionClassName: string;
 };
