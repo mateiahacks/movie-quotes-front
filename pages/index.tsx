@@ -1,5 +1,6 @@
 import { Button, Poster } from "@/components";
 import { useLanding } from "@/hooks";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 export default function Home() {
   const { t } = useLanding();
@@ -38,4 +39,12 @@ export default function Home() {
       </div>
     </div>
   );
+}
+
+export async function getStaticProps({ locale }: { locale: string }) {
+  return {
+    props: {
+      ...(await serverSideTranslations(locale, ["landing"])),
+    },
+  };
 }

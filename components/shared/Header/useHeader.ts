@@ -1,12 +1,12 @@
 import { usePathname } from "next/navigation";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "next-i18next";
 
 export default function useHeaderState() {
-  const { t } = useTranslation();
   const pathname = usePathname();
+  const { t } = useTranslation("landing");
 
   return {
-    t,
     isActive: (path: string) => pathname === path,
+    t,
   };
 }

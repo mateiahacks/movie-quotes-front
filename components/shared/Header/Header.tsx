@@ -1,11 +1,11 @@
 import React from "react";
 import { Button, LangDropdown } from "@/components";
 import Link from "next/link";
-import useHeaderState from "./useHeaderState";
+import useHeader from "./useHeader";
 import { cn } from "@/helpers";
 
 const Header = () => {
-  const { t, isActive } = useHeaderState();
+  const { isActive, t } = useHeader();
 
   return (
     <nav

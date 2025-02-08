@@ -4,7 +4,7 @@ import type { AppProps } from "next/app";
 import localFont from "next/font/local";
 import { Montserrat } from "next/font/google";
 import { cn } from "@/helpers";
-import "@/helpers/i18n";
+import { appWithTranslation } from "next-i18next";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -26,10 +26,12 @@ const helvetica = localFont({
   variable: "--font-helvetica",
 });
 
-export default function App({ Component, pageProps }: AppProps) {
+function App({ Component, pageProps }: AppProps) {
   return (
     <Layout className={cn(montserrat.variable, helvetica.className)}>
       <Component {...pageProps} />
     </Layout>
   );
 }
+
+export default appWithTranslation(App);
