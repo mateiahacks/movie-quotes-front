@@ -2,11 +2,11 @@ import { LangArrow } from "@/components";
 import useLangDropdown from "./useLangDropdown";
 
 const LangDropdown = () => {
-  const { ref, isOpen, toggleIsOpen, changeLanguage, currentLanguage } =
+  const { ref, isOpen, toggleIsOpen, currentLanguage, changeLanguage } =
     useLangDropdown();
 
   return (
-    <div className="relative flex cursor-pointer">
+    <div className="relative cursor-pointer hidden md:flex">
       <div
         className="flex items-center gap-3 cursor-pointer"
         onClick={toggleIsOpen}

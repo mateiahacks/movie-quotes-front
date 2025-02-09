@@ -3,7 +3,7 @@ import { cn } from "@/helpers";
 import { ButtonProps } from "./types";
 
 const buttonVariants = cva(
-  "w-full flex items-center justify-center rounded-sm text-white cursor-pointer pt-[0.1rem] text-nowrap",
+  "w-fit flex items-center justify-center rounded-[0.190rem] text-white cursor-pointer pt-[0.1rem] text-nowrap",
   {
     variants: {
       variant: {

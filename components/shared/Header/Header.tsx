@@ -1,19 +1,25 @@
 import React from "react";
 import { Button, LangDropdown } from "@/components";
 import Link from "next/link";
-import useHeaderState from "./useHeaderState";
+import useHeader from "./useHeader";
+import { cn } from "@/helpers";
 
 const Header = () => {
-  const { t } = useHeaderState();
+  const { isActive, t } = useHeader();
 
   return (
-    <nav className="w-full flex justify-between items-center bg-background-dark text-white py-4 px-8 z-30">
+    <nav
+      className={cn(
+        "fixed top-0 left-0 w-full flex justify-between items-center text-white py-4 px-4 md:px-8 z-30",
+        !isActive("/") && "bg-background-dark"
+      )}
+    >
       <Link href={"/"}>
-        <h1 className="text-sm font-bold text-text-light">MOVIE QUOTES</h1>
+        <h2 className="text-sm font-bold text-text-light">MOVIE QUOTES</h2>
       </Link>
       <div className="flex gap-10">
         <LangDropdown />
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-4">
           <Button>{t("signup")}</Button>
           <Button variant="dark">{t("login")}</Button>
         </div>

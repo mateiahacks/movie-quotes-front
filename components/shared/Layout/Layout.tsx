@@ -1,5 +1,5 @@
 import React from "react";
-import { Header } from "@/components";
+import { Footer, Header } from "@/components";
 import { LayoutProps } from "./types";
 
 const Layout: React.FC<LayoutProps> = ({ children, className }) => {
@@ -7,6 +7,7 @@ const Layout: React.FC<LayoutProps> = ({ children, className }) => {
     <main className={className}>
       <Header />
       {children}
+      <Footer />
     </main>
   );
 };
