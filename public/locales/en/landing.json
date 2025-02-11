@@ -9,5 +9,10 @@
     "email-label": "Email",
     "password-label": "Password",
     "password-confirmation-label": "Confirm Password",
-    "already-have-an-account": "Already have an account?"
+    "already-have-an-account": "Already have an account?",
+    "Name must be maximum 15 characters long": "Name must be maximum 15 characters long",
+    "Name must be at least 3 characters long": "Name must be at least 3 characters long",
+    "Password must be maximum 15 characters long": "Password must be maximum 15 characters long",
+    "Password must be at least 8 characters long": "Password must be at least 8 characters long",
+    "Passwords don't match": "Passwords don't match"
 }

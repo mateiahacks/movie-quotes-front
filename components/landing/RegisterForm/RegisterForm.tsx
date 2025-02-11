@@ -1,13 +1,16 @@
-import { FormProvider } from "react-hook-form";
+import { FormProvider, SubmitHandler } from "react-hook-form";
 import useRegisterForm from "./useRegisterForm";
 import { Button, Input } from "@/components/shared";
 import { GoogleIcon } from "@/components";
+import { RegisterFormFields } from "@/types";
 
 const RegisterForm = () => {
   const { t, formMethods, handleSubmit, push } = useRegisterForm();
 
-  const onSubmit = () => {
-    console.log("submit");
+  const onSubmit: SubmitHandler<RegisterFormFields> = (
+    data: RegisterFormFields
+  ) => {
+    console.log(data);
   };
 
   return (
