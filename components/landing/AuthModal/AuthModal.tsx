@@ -15,7 +15,7 @@ const AuthModal: React.FC<Props> = ({ children }) => {
       onRequestClose={() => push("/")}
       ariaHideApp={false}
       className={
-        "p-28 rounded-lg pt-14 pb-14 flex flex-col gap-4 bg-dark-blue absolute-center"
+        "px-10 md:px-28 rounded-lg py-14 flex flex-col gap-4 bg-dark-blue absolute-center"
       }
     >
       {children}
