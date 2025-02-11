@@ -2,5 +2,12 @@
     "welcome": "მოძებნე ციტატა მილიონობით ფილმიდან",
     "get-started": "დაიწყე",
     "login": "შესვლა",
-    "signup": "რეგისტრაცია"
+    "signup": "რეგისტრაცია",
+    "create-account": "პროფილის შექმნა",
+    "start-journey": "დაიწყე შენი მოგზაურობა!",
+    "name-label": "სახელი",
+    "email-label": "ელ-ფოსტა",
+    "password-label": "პაროლი",
+    "password-confirmation-label": "გაიმეორე პაროლი",
+    "already-have-an-account": "უკვე გაქვს ანგარიში?"
 }

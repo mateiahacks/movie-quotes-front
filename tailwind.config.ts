@@ -11,6 +11,8 @@ export default {
       colors: {
         "background-dark": "#11101A",
         "dark-blue": "#222030",
+        "light-blue": "#CED4DA",
+        "sky-blue": "#0D6EFD",
         "text-light": "#DDCCAA",
         "text-gray": "#6C757D",
         red: "#E31221",

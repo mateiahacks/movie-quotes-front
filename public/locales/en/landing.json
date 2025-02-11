@@ -2,5 +2,12 @@
     "welcome": "Find any quote in millions of movie lines",
     "get-started": "Get Started",
     "login": "Log in",
-    "signup": "Sign up"
+    "signup": "Sign up",
+    "create-account": "Create an account",
+    "start-journey": "Start your journey!",
+    "name-label": "Name",
+    "email-label": "Email",
+    "password-label": "Password",
+    "password-confirmation-label": "Confirm Password",
+    "already-have-an-account": "Already have an account?"
 }

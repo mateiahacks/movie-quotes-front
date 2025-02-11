@@ -23,7 +23,9 @@ const Header = () => {
           <Link href={"/register"}>
             <Button>{t("signup")}</Button>
           </Link>
-          <Button variant="dark">{t("login")}</Button>
+          <Link href={"/login"}>
+            <Button variant="dark">{t("login")}</Button>
+          </Link>
         </div>
       </div>
     </nav>

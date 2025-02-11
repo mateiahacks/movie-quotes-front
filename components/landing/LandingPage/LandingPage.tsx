@@ -1,5 +1,6 @@
 import { Button, Poster } from "@/components";
 import { useLanding } from "@/hooks";
+import Link from "next/link";
 
 const LandingPage = () => {
   const { t } = useLanding();
@@ -11,9 +12,11 @@ const LandingPage = () => {
           <h1 className="md:w-[50rem] text-center leading-[4rem]">
             {t("welcome")}
           </h1>
-          <Button className="h-9 pt-1 text-[0.9rem] mt-5">
-            {t("get-started")}
-          </Button>
+          <Link href={"/register"}>
+            <Button className="h-9 pt-1 text-[0.9rem] mt-5">
+              {t("get-started")}
+            </Button>
+          </Link>
         </div>
       </div>
       <div className="relative">
