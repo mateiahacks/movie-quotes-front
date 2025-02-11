@@ -4,10 +4,13 @@ import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
 import { RegisterValidation } from "@/schemas";
 import { RegisterFormFields } from "@/types";
+import { useMutation } from "@tanstack/react-query";
+import { AxiosError } from "axios";
+import { register } from "@/services";
 
 export default function useRegisterForm() {
   const { t } = useTranslation("landing");
-  const { push } = useRouter();
+  const { push, locale } = useRouter();
 
   const formMethods = useForm<RegisterFormFields>({
     resolver: zodResolver(RegisterValidation),
@@ -15,12 +18,32 @@ export default function useRegisterForm() {
     reValidateMode: "onChange",
   });
 
-  const { handleSubmit } = formMethods;
+  const { handleSubmit, setError } = formMethods;
+
+  const mutationMethods = useMutation({
+    mutationFn: (data: RegisterFormFields) => register(data),
+    onError: (error: AxiosError<{ errors: Record<string, never> }>) => {
+      if (!error.response?.data?.errors) {
+        return;
+      }
+      const errors = error.response?.data.errors;
+      Object.entries(errors).forEach(([key, message]) => {
+        setError(key, {
+          type: "manual",
+          message: message[0][locale ? locale : "en"],
+        });
+      });
+    },
+  });
 
   return {
     t,
     formMethods,
     handleSubmit,
+    mutationMethods,
+    registerUser: mutationMethods.mutate,
+    isLoading: mutationMethods.isPending,
+    isSuccess: mutationMethods.isSuccess,
     push,
   };
 }

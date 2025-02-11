@@ -14,5 +14,8 @@
     "Name must be at least 3 characters long": "Name must be at least 3 characters long",
     "Password must be maximum 15 characters long": "Password must be maximum 15 characters long",
     "Password must be at least 8 characters long": "Password must be at least 8 characters long",
-    "Passwords don't match": "Passwords don't match"
+    "Passwords don't match": "Passwords don't match",
+    "thank-you": "Thank you!",
+    "check-email": "Please check your email and follow the instructions to activate your account.",
+    "go-to-email": "Go to your email"
 }
