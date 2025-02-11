@@ -20,7 +20,9 @@ const Header = () => {
       <div className="flex gap-10">
         <LangDropdown />
         <div className="flex items-center gap-2 md:gap-4">
-          <Button>{t("signup")}</Button>
+          <Link href={"/register"}>
+            <Button>{t("signup")}</Button>
+          </Link>
           <Button variant="dark">{t("login")}</Button>
         </div>
       </div>
