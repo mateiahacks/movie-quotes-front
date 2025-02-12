@@ -5,7 +5,7 @@ import useHeader from "./useHeader";
 import { cn } from "@/helpers";
 
 const Header = () => {
-  const { isActive, t } = useHeader();
+  const { isActive, t, user, logout } = useHeader();
 
   return (
     <nav
@@ -19,14 +19,21 @@ const Header = () => {
       </Link>
       <div className="flex gap-10">
         <LangDropdown />
-        <div className="flex items-center gap-2 md:gap-4">
-          <Link href={"/register"}>
-            <Button>{t("signup")}</Button>
-          </Link>
-          <Link href={"/login"}>
-            <Button variant="dark">{t("login")}</Button>
-          </Link>
-        </div>
+        {!user && (
+          <div className="flex items-center gap-2 md:gap-4">
+            <Link href={"/register"}>
+              <Button>{t("signup")}</Button>
+            </Link>
+            <Link href={"/login"}>
+              <Button variant="dark">{t("login")}</Button>
+            </Link>
+          </div>
+        )}
+        {user && (
+          <Button variant="dark" onClick={logout}>
+            Logout
+          </Button>
+        )}
       </div>
     </nav>
   );

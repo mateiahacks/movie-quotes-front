@@ -68,12 +68,14 @@ const RegisterForm = () => {
                 placeholder={t("name-placeholder")}
                 label={t("password-label")}
                 name="password"
+                isPassword={true}
               />
               <Input
                 type="password"
                 placeholder={t("name-placeholder")}
                 label={t("password-confirmation-label")}
                 name="password_confirmation"
+                isPassword={true}
               />
               <Button className="w-full h-10 mt-3" type="submit">
                 {isLoading ? <Loader /> : t("get-started")}

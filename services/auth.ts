@@ -14,3 +14,13 @@ export const register = async (
 
   return await axios.post("/api/register", data);
 };
+
+export const logout = async () => {
+  await initializeCsrf();
+
+  return await axios.post("/api/logout");
+};
+
+export const getUser = async () => {
+  return await axios.get("/api/user");
+};

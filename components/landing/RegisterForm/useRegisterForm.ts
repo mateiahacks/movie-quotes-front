@@ -7,10 +7,13 @@ import { RegisterFormFields } from "@/types";
 import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { register } from "@/services";
+import { useContext } from "react";
+import { AuthContext } from "@/contexts";
 
 export default function useRegisterForm() {
   const { t } = useTranslation("landing");
   const { push, locale } = useRouter();
+  const { storeUser } = useContext(AuthContext);
 
   const formMethods = useForm<RegisterFormFields>({
     resolver: zodResolver(RegisterValidation),
@@ -22,6 +25,9 @@ export default function useRegisterForm() {
 
   const mutationMethods = useMutation({
     mutationFn: (data: RegisterFormFields) => register(data),
+    onSuccess: (res) => {
+      storeUser(res.data);
+    },
     onError: (error: AxiosError<{ errors: Record<string, never> }>) => {
       if (!error.response?.data?.errors) {
         return;

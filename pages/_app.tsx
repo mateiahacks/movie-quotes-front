@@ -6,6 +6,7 @@ import { Montserrat } from "next/font/google";
 import { cn } from "@/helpers";
 import { appWithTranslation } from "next-i18next";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { AuthContextProvider } from "@/contexts";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -32,9 +33,11 @@ function App({ Component, pageProps }: AppProps) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Layout className={cn(montserrat.variable, helvetica.className)}>
-        <Component {...pageProps} />
-      </Layout>
+      <AuthContextProvider>
+        <Layout className={cn(montserrat.variable, helvetica.className)}>
+          <Component {...pageProps} />
+        </Layout>
+      </AuthContextProvider>
     </QueryClientProvider>
   );
 }
