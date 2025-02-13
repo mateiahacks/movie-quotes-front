@@ -17,5 +17,10 @@
     "Passwords don't match": "Passwords don't match",
     "thank-you": "Thank you!",
     "check-email": "Please check your email and follow the instructions to activate your account.",
-    "go-to-email": "Go to your email"
+    "go-to-email": "Go to your email",
+    "your-account-has-been-activated": "Your account has been activated",
+    "login-link-has-expired": "Login link has expired, because you haven’t used it",
+    "link-expired": "Link expired!",
+    "request-another-link": "Request another link",
+    "go-to-my-news-feed": "Go to my news feed"
 }

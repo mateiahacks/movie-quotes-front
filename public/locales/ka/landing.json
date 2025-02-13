@@ -17,5 +17,10 @@
     "Passwords don't match": "პაროლები არ ემთხვევა",
     "thank-you": "Thank you!",
     "check-email": "გთხოვთ, შეამოწმოთ თქვენი ელფოსტა და მიჰყევით ინსტრუქციას ანგარიშის გასააქტიურებლად",
-    "go-to-email": "ელ-ფოსტაზე გადასვლა"
+    "go-to-email": "ელ-ფოსტაზე გადასვლა",
+    "your-account-has-been-activated": "შენი ანგარიში გააქტიურებულია",
+    "login-link-has-expired": "ბმულს გაუვიდა ვადა, რადგან არ გამოგიყენებიათ",
+    "link-expired": "ბმული ვადაგასულია!",
+    "request-another-link": "გააგზავნე ახალი ბმული",
+    "go-to-my-news-feed": "ნიუსებზე გადასვლა"
 }

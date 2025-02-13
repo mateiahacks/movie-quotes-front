@@ -3,8 +3,10 @@ import { InputProps } from "./types";
 import { CrossedEyeIcon } from "@/components/icons";
 import useInput from "./useInput";
 
-const Input: React.FC<InputProps> = ({ isPassword, ...props }) => {
-  const { t, errors, togglePasswordVisibility, register, type } = useInput();
+const Input: React.FC<InputProps> = ({ isPassword = false, ...props }) => {
+  const { t, errors, togglePasswordVisibility, register, type } = useInput(
+    props.type
+  );
 
   return (
     <div className="flex flex-col gap-2 relative">
