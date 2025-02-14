@@ -22,3 +22,15 @@ export const RegisterValidation = z
       path: ["password_confirmation"],
     }
   );
+
+export const LoginValidation = z.object({
+  login: z
+    .string()
+    .max(15, { message: `Name must be maximum 15 characters long` })
+    .min(3, { message: `Name must be at least 3 characters long` }),
+  password: z
+    .string()
+    .max(15, { message: `Password must be maximum 15 characters long` })
+    .min(8, { message: "Password must be at least 8 characters long" }),
+  remember: z.boolean(),
+});
