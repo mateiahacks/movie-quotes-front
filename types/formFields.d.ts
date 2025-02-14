@@ -1,4 +1,14 @@
-import { LoginValidation, RegisterValidation } from "@/schemas";
+import {
+  ForgotPasswordValidation,
+  LoginValidation,
+  RegisterValidation,
+  ResetPasswordValidation,
+} from "@/schemas";
+import * as zod from "zod";
 
-export type RegisterFormFields = z.infer<typeof RegisterValidation>;
-export type LoginFormFields = z.infer<typeof LoginValidation>;
+export type RegisterFormFields = zod.infer<typeof RegisterValidation>;
+export type LoginFormFields = zod.infer<typeof LoginValidation>;
+export type ForgotPasswordFormFields = zod.infer<
+  typeof ForgotPasswordValidation
+>;
+export type ResetPasswordValidation = zod.infer<typeof ResetPasswordValidation>;
