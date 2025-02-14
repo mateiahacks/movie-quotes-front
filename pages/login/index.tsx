@@ -1,11 +1,11 @@
-import { AuthModal, LandingPage } from "@/components";
+import { AuthModal, LandingPage, LoginForm } from "@/components";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 export default function Login() {
   return (
     <>
       <AuthModal>
-        <h2>Login</h2>
+        <LoginForm />
       </AuthModal>
       <LandingPage />
     </>

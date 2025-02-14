@@ -59,7 +59,7 @@ const RegisterForm = () => {
               />
               <Input
                 type="email"
-                placeholder={t("name-placeholder")}
+                placeholder={t("email-placeholder")}
                 label={t("email-label")}
                 name="email"
               />
@@ -72,7 +72,7 @@ const RegisterForm = () => {
               />
               <Input
                 type="password"
-                placeholder={t("name-placeholder")}
+                placeholder={t("confirm-password-placeholder")}
                 label={t("password-confirmation-label")}
                 name="password_confirmation"
                 isPassword={true}
