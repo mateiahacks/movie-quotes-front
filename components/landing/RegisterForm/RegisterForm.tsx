@@ -80,10 +80,12 @@ const RegisterForm = () => {
               <Button className="w-full h-10 mt-3" type="submit">
                 {isLoading ? <Loader /> : t("get-started")}
               </Button>
-              <Button className="w-full h-10" variant="dark">
-                <GoogleIcon />
-                <p className="ml-3">Sign up with Google</p>
-              </Button>
+              <a href={`${process.env.BACKEND_URL}/api/google/redirect`}>
+                <Button className="w-full h-10" variant="dark" type="button">
+                  <GoogleIcon />
+                  <p className="ml-3">Sign up with Google</p>
+                </Button>
+              </a>
             </div>
 
             <p className="text-text-gray text-md font-medium">
