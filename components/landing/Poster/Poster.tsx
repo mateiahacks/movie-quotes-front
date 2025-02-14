@@ -20,7 +20,7 @@ const Poster: React.FC<PosterProps> = ({
         )}
       >
         <div className="my-auto ml-10 md:ml-52 font-bold text-text-light flex flex-col gap-5 z-10 relative">
-          <div className="hidden md:block bg-text-light h-[0.15rem] w-16 absolute -left-2 top-10"></div>
+          <div className="hidden md:block bg-text-light h-[0.15rem] w-16 absolute -left-24 top-10"></div>
           <h1 className="text-lg md:text-5xl md:w-[50rem] md:leading-[4rem]">
             “{quote} “
           </h1>
