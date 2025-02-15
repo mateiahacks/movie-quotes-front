@@ -35,5 +35,6 @@
     "remember": "Remember me",
     "forgot-password": "Forgot password?",
     "forgot-password-placeholder": "Enter the email and we’ll send an email with instructions to reset your password",
-    "send-instructions": "Send instructions"
+    "send-instructions": "Send instructions",
+    "back-to-login": "Back to login"
 }

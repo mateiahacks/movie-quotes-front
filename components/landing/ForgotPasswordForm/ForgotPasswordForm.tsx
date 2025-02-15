@@ -1,7 +1,8 @@
 import { FormProvider, SubmitHandler } from "react-hook-form";
 import useForgotPasswordForm from "./useForgotPasswordForm";
 import { ForgotPasswordFormFields } from "@/types";
-import { Button, EmailSentIcon, Input, Loader } from "@/components";
+import { BackArrow, Button, EmailSentIcon, Input, Loader } from "@/components";
+import Link from "next/link";
 
 const ForgotPasswordForm = () => {
   const { t, formMethods, sendResetLink, handleSubmit, isLoading, isSent } =
@@ -52,6 +53,10 @@ const ForgotPasswordForm = () => {
                 {isLoading ? <Loader /> : t("send-instructions")}
               </Button>
             </div>
+            <Link href="/login" className="flex items-center gap-4">
+              <BackArrow />
+              <p className="text-text-gray text-lg">{t("back-to-login")}</p>
+            </Link>
           </form>
         </FormProvider>
       )}

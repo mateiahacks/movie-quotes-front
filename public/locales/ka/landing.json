@@ -36,5 +36,6 @@
     "remember": "დამახსოვრება",
     "forgot-password": "დაგავიწყდა პაროლი?",
     "forgot-password-placeholder": "ჩაწერე ელ-ფოსტა, რათა გამომგიგზავნოთ პაროლის აღდგენის ინსტრუქცია",
-    "send-instructions": "გააგზავნე ინსტრუქცია"
+    "send-instructions": "გააგზავნე ინსტრუქცია",
+    "back-to-login": "წინა გვერდი"
 }
