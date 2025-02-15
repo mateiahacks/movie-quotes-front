@@ -36,5 +36,10 @@
     "forgot-password": "Forgot password?",
     "forgot-password-placeholder": "Enter the email and we’ll send an email with instructions to reset your password",
     "send-instructions": "Send instructions",
-    "back-to-login": "Back to login"
+    "back-to-login": "Back to login",
+    "reset-password": "Reset password",
+    "create-new-password": "Create new password",
+    "create-new-password-placeholder": "Your new password must be different from previous used passwords",
+    "password-changed": "Your Password changed successfully"
+    
 }

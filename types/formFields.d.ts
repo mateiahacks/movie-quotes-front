@@ -11,4 +11,4 @@ export type LoginFormFields = zod.infer<typeof LoginValidation>;
 export type ForgotPasswordFormFields = zod.infer<
   typeof ForgotPasswordValidation
 >;
-export type ResetPasswordValidation = zod.infer<typeof ResetPasswordValidation>;
+export type ResetPasswordFormFields = zod.infer<typeof ResetPasswordValidation>;

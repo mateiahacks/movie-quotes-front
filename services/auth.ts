@@ -2,7 +2,7 @@ import {
   ForgotPasswordFormFields,
   LoginFormFields,
   RegisterFormFields,
-  ResetPasswordValidation,
+  ResetPasswordFormFields,
 } from "@/types";
 import axios from "./axios";
 import { AxiosResponse } from "axios";
@@ -52,7 +52,7 @@ export const forgotPassword = async (data: ForgotPasswordFormFields) => {
   return await axios.post("/api/forgot-password", data);
 };
 
-export const resetPassword = async (data: ResetPasswordValidation) => {
+export const resetPassword = async (data: ResetPasswordFormFields) => {
   await initializeCsrf();
 
   return await axios.post("/api/reset-password", data);

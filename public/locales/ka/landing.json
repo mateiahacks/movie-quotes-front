@@ -37,5 +37,9 @@
     "forgot-password": "დაგავიწყდა პაროლი?",
     "forgot-password-placeholder": "ჩაწერე ელ-ფოსტა, რათა გამომგიგზავნოთ პაროლის აღდგენის ინსტრუქცია",
     "send-instructions": "გააგზავნე ინსტრუქცია",
-    "back-to-login": "წინა გვერდი"
+    "back-to-login": "წინა გვერდი",
+    "reset-password": "შეცვალე პაროლი",
+    "create-new-password": "შექმენი ახალი პაროლი",
+    "create-new-password-placeholder": "შენი ახალი პაროლი უნდა განსხვავდებოდეს ძველისგან",
+    "password-changed": "პაროლი წარმატებით შეიცვალა"
 }

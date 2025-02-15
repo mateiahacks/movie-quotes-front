@@ -45,10 +45,7 @@ export const ResetPasswordValidation = z
       .string()
       .max(15, { message: `Password must be maximum 15 characters long` })
       .min(8, { message: "Password must be at least 8 characters long" }),
-    password_confirmation: z
-      .string()
-      .max(15, { message: `Password must be maximum 15 characters long` })
-      .min(8, { message: "Password must be at least 8 characters long" }),
+    password_confirmation: z.string(),
   })
   .refine(
     ({ password, password_confirmation }) => password === password_confirmation,
