@@ -1,8 +1,7 @@
 import { FormProvider, SubmitHandler } from "react-hook-form";
 import useRegisterForm from "./useRegisterForm";
-import { Button, Input, Loader, GoogleIcon } from "@/components";
+import { Button, Input, Loader, GoogleIcon, EmailSentIcon } from "@/components";
 import { RegisterFormFields } from "@/types";
-import EmailSentIcon from "@/components/icons/EmailSentIcon";
 
 const RegisterForm = () => {
   const {
@@ -24,7 +23,7 @@ const RegisterForm = () => {
   return (
     <>
       {isSuccess ? (
-        <div className="flex flex-col items-center gap-7 w-[24rem]">
+        <div className="flex flex-col items-center gap-7 w-[18rem] md:w-[24rem]">
           <EmailSentIcon />
           <h2 className="text-4xl text-white font-semibold">
             {t("thank-you")}
@@ -42,7 +41,7 @@ const RegisterForm = () => {
             className="flex flex-col gap-8 items-center"
             onSubmit={handleSubmit(onSubmit)}
           >
-            <div className="text-center space-y-5">
+            <div className="text-center space-y-5 w-[20rem] md:w-[23rem]">
               <h2 className="text-white text-3xl font-semibold">
                 {t("create-account")}
               </h2>
@@ -50,7 +49,7 @@ const RegisterForm = () => {
                 {t("start-journey")}
               </p>
             </div>
-            <div className="w-[23rem] flex flex-col gap-4">
+            <div className="w-[20rem] md:w-[23rem] flex flex-col gap-4">
               <Input
                 type="text"
                 placeholder={t("name-placeholder")}

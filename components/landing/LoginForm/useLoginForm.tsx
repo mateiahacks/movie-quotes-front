@@ -1,7 +1,7 @@
 import { AuthContext } from "@/contexts";
 import { LoginValidation } from "@/schemas";
 import { login } from "@/services";
-import { LoginFormFields, RegisterFormFields } from "@/types";
+import { LoginFormFields } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
@@ -24,7 +24,7 @@ export default function useLoginForm() {
   const { setError, handleSubmit } = formMethods;
 
   const mutationMethods = useMutation({
-    mutationFn: (data: RegisterFormFields) => login(data),
+    mutationFn: (data: LoginFormFields) => login(data),
     onSuccess: (res) => {
       storeUser(res.data);
       push("/");

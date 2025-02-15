@@ -10,6 +10,14 @@ import { register } from "@/services";
 import { useContext } from "react";
 import { AuthContext } from "@/contexts";
 
+type ErrorKey =
+  | "email"
+  | "root"
+  | `root.${string}`
+  | "name"
+  | "password"
+  | "password_confirmation";
+
 export default function useRegisterForm() {
   const { t } = useTranslation("landing");
   const { push, locale } = useRouter();
@@ -34,7 +42,7 @@ export default function useRegisterForm() {
       }
       const errors = error.response?.data.errors;
       Object.entries(errors).forEach(([key, message]) => {
-        setError(key, {
+        setError(key as ErrorKey, {
           type: "manual",
           message: message[0][locale ? locale : "en"],
         });
