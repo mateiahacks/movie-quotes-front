@@ -1,4 +1,11 @@
-import { Button, Input, Loader, BackArrow, SuccessIcon } from "@/components";
+import {
+  Button,
+  Input,
+  Loader,
+  BackArrow,
+  SuccessIcon,
+  AuthMessage,
+} from "@/components";
 import useResetPasswordForm from "./useResetPasswordForm";
 import { FormProvider, SubmitHandler } from "react-hook-form";
 import { ResetPasswordFormFields } from "@/types";
@@ -25,18 +32,13 @@ const ResetPasswordForm = () => {
   return (
     <>
       {isSuccess ? (
-        <div className="flex flex-col items-center gap-7 w-[24rem]">
-          <SuccessIcon />
-          <h2 className="text-4xl text-white font-semibold">{t("success")}</h2>
-          <p className="text-white text-center text-md">
-            {t("password-changed")}
-          </p>
-          <Link href="/login" className="w-full">
-            <Button className="w-full h-10 text-md font-medium">
-              {t("login")}
-            </Button>
-          </Link>
-        </div>
+        <AuthMessage
+          title={t("success")}
+          content={t("password-changed")}
+          icon={<SuccessIcon />}
+          navigateTo="/login"
+          buttonContent={t("login")}
+        />
       ) : (
         <FormProvider {...formMethods}>
           <form
