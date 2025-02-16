@@ -5,6 +5,7 @@ import {
   BackArrow,
   SuccessIcon,
   AuthMessage,
+  ExpiredIcon,
 } from "@/components";
 import useResetPasswordForm from "./useResetPasswordForm";
 import { FormProvider, SubmitHandler } from "react-hook-form";
@@ -21,6 +22,7 @@ const ResetPasswordForm = () => {
     email,
     token,
     isSuccess,
+    isError,
   } = useResetPasswordForm();
 
   const onSubmit: SubmitHandler<ResetPasswordFormFields> = (
@@ -31,13 +33,15 @@ const ResetPasswordForm = () => {
 
   return (
     <>
-      {isSuccess ? (
+      {isSuccess || isError ? (
         <AuthMessage
-          title={t("success")}
-          content={t("password-changed")}
-          icon={<SuccessIcon />}
-          navigateTo="/login"
-          buttonContent={t("login")}
+          title={isError ? t("link-expired") : t("success")}
+          content={
+            isError ? t("login-link-has-expired") : t("password-changed")
+          }
+          icon={isError ? <ExpiredIcon /> : <SuccessIcon />}
+          navigateTo={isError ? "/forgot-password" : "/login"}
+          buttonContent={isError ? t("request-another-link") : t("login")}
         />
       ) : (
         <FormProvider {...formMethods}>

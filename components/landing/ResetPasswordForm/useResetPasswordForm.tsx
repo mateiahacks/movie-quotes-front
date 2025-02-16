@@ -53,6 +53,7 @@ export default function useResetPasswordForm() {
     reset: mutatioMethods.mutate,
     isLoading: mutatioMethods.isPending,
     isSuccess: mutatioMethods.isSuccess,
+    isError: mutatioMethods.isError,
     email: params.get("email"),
     token: params.get("token"),
   };
