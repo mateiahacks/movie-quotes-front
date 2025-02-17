@@ -1,6 +1,8 @@
 import { useRouter } from "next/router";
 import Modal from "react-modal";
 import { Props } from "./types";
+import { XIcon } from "@/components/icons";
+import Link from "next/link";
 
 const AuthModal: React.FC<Props> = ({ children }) => {
   const { push } = useRouter();
@@ -19,6 +21,9 @@ const AuthModal: React.FC<Props> = ({ children }) => {
       }
     >
       {children}
+      <Link href={"/"} className="absolute right-5 top-5 cursor-pointer">
+        <XIcon />
+      </Link>
     </Modal>
   );
 };

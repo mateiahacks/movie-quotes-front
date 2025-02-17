@@ -17,6 +17,7 @@
     "Password must be maximum 15 characters long": "პაროლი უნდა იყოს მაქსიმუმ 15 სიმბოლო",
     "Password must be at least 8 characters long": "პაროლი უნდა იყოს მინიმუმ 8 სიმბოლო",
     "Passwords don't match": "პაროლები არ ემთხვევა",
+    "Must be email format": "უნდა იყოს ელ-ფოსტის ფორმატი",
     "thank-you": "Thank you!",
     "check-email": "გთხოვთ, შეამოწმოთ თქვენი ელფოსტა და მიჰყევით ინსტრუქციას ანგარიშის გასააქტიურებლად",
     "go-to-email": "ელ-ფოსტაზე გადასვლა",
@@ -33,5 +34,12 @@
     "login-placeholder": "ჩაწერე შენი სახელი ან ელ-ფოსტა",
     "Invalid credentials": "არასწორი მონაცემები",
     "remember": "დამახსოვრება",
-    "forgot-password": "დაგავიწყდა პაროლი?"
+    "forgot-password": "დაგავიწყდა პაროლი?",
+    "forgot-password-placeholder": "ჩაწერე ელ-ფოსტა, რათა გამომგიგზავნოთ პაროლის აღდგენის ინსტრუქცია",
+    "send-instructions": "გააგზავნე ინსტრუქცია",
+    "back-to-login": "წინა გვერდი",
+    "reset-password": "შეცვალე პაროლი",
+    "create-new-password": "შექმენი ახალი პაროლი",
+    "create-new-password-placeholder": "შენი ახალი პაროლი უნდა განსხვავდებოდეს ძველისგან",
+    "password-changed": "პაროლი წარმატებით შეიცვალა"
 }

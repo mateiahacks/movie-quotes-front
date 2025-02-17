@@ -6,6 +6,7 @@ import {
   ExpiredIcon,
   SuccessIcon,
   EmailSentIcon,
+  AuthMessage,
 } from "@/components";
 import { useVerify } from "@/hooks";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
@@ -18,18 +19,13 @@ export default function Verify() {
     <>
       {isSent && (
         <AuthModal>
-          <div className="flex flex-col items-center gap-7 w-[24rem]">
-            <EmailSentIcon />
-            <h2 className="text-4xl text-white font-semibold">
-              {t("thank-you")}
-            </h2>
-            <p className="text-white text-center text-md">{t("check-email")}</p>
-            <a href="https://gmail.com" target="_blank" className="w-full">
-              <Button className="w-full h-10 text-md font-medium">
-                {t("go-to-email")}
-              </Button>
-            </a>
-          </div>
+          <AuthMessage
+            icon={<EmailSentIcon />}
+            title={t("thank-you")}
+            content={t("check-email")}
+            navigateTo="https://gmail.com"
+            buttonContent={t("go-to-email")}
+          />
         </AuthModal>
       )}
       {!isSent && (

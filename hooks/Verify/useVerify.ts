@@ -9,7 +9,6 @@ export default function useVerify() {
   const { isError, isSuccess, isLoading } = useQuery({
     queryFn: () => verifyEmail(params.get("url") ?? ""),
     queryKey: [],
-    retry: false,
   });
   const {
     isSuccess: isSent,

@@ -4,3 +4,8 @@ export type User = {
   email: string;
   email_verified_at: string;
 };
+
+export type ResetPasswordDto = {
+  emai: string;
+  token: string;
+} & ResetPasswordFormFields;

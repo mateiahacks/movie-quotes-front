@@ -1,8 +1,14 @@
 import { FormProvider, SubmitHandler } from "react-hook-form";
 import useRegisterForm from "./useRegisterForm";
-import { Button, Input, Loader, GoogleIcon } from "@/components";
+import {
+  Button,
+  Input,
+  Loader,
+  GoogleIcon,
+  EmailSentIcon,
+  AuthMessage,
+} from "@/components";
 import { RegisterFormFields } from "@/types";
-import EmailSentIcon from "@/components/icons/EmailSentIcon";
 
 const RegisterForm = () => {
   const {
@@ -24,25 +30,20 @@ const RegisterForm = () => {
   return (
     <>
       {isSuccess ? (
-        <div className="flex flex-col items-center gap-7 w-[24rem]">
-          <EmailSentIcon />
-          <h2 className="text-4xl text-white font-semibold">
-            {t("thank-you")}
-          </h2>
-          <p className="text-white text-center text-md">{t("check-email")}</p>
-          <a href="https://gmail.com" target="_blank" className="w-full">
-            <Button className="w-full h-10 text-md font-medium">
-              {t("go-to-email")}
-            </Button>
-          </a>
-        </div>
+        <AuthMessage
+          icon={<EmailSentIcon />}
+          title={t("thank-you")}
+          content={t("check-email")}
+          navigateTo="https://gmail.com"
+          buttonContent={t("go-to-email")}
+        />
       ) : (
         <FormProvider {...formMethods}>
           <form
             className="flex flex-col gap-8 items-center"
             onSubmit={handleSubmit(onSubmit)}
           >
-            <div className="text-center space-y-5">
+            <div className="text-center space-y-5 w-[20rem] md:w-[23rem]">
               <h2 className="text-white text-3xl font-semibold">
                 {t("create-account")}
               </h2>
@@ -50,7 +51,7 @@ const RegisterForm = () => {
                 {t("start-journey")}
               </p>
             </div>
-            <div className="w-[23rem] flex flex-col gap-4">
+            <div className="w-[20rem] md:w-[23rem] flex flex-col gap-4">
               <Input
                 type="text"
                 placeholder={t("name-placeholder")}
@@ -80,10 +81,12 @@ const RegisterForm = () => {
               <Button className="w-full h-10 mt-3" type="submit">
                 {isLoading ? <Loader /> : t("get-started")}
               </Button>
-              <Button className="w-full h-10" variant="dark">
-                <GoogleIcon />
-                <p className="ml-3">Sign up with Google</p>
-              </Button>
+              <a href={`${process.env.BACKEND_URL}/api/google/redirect`}>
+                <Button className="w-full h-10" variant="dark" type="button">
+                  <GoogleIcon />
+                  <p className="ml-3">Sign up with Google</p>
+                </Button>
+              </a>
             </div>
 
             <p className="text-text-gray text-md font-medium">
