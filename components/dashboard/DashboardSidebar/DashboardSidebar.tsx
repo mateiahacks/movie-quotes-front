@@ -2,7 +2,7 @@ import Image from "next/image";
 import useSidebar from "./useSidebar";
 import Link from "next/link";
 import { NavigationItem } from "../NavigationItem";
-import { CameraIcon, HomeIcon } from "@/components/icons";
+import { CameraIcon, HomeIcon } from "@/components";
 
 const DashboardSidebar = () => {
   const { user, t } = useSidebar();

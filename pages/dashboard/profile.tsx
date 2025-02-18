@@ -1,15 +1,21 @@
-import { DashboardLayout } from "@/components";
+import { DashboardLayout, ProfileForm } from "@/components";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { useProfile } from "@/hooks";
 
-const profile = () => {
+const Profile = () => {
+  const { t } = useProfile();
+
   return (
     <DashboardLayout>
-      <h1 className="text-black">Profileeee</h1>
+      <div className="text-white mt-2 absolute-center-x w-1/2">
+        <h2 className="text-xl font-semibold ml-16">{t("my-profile")}</h2>
+        <ProfileForm />
+      </div>
     </DashboardLayout>
   );
 };
 
-export default profile;
+export default Profile;
 
 export async function getStaticProps({ locale }: { locale: string }) {
   return {
