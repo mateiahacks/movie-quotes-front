@@ -1,4 +1,5 @@
 import { DashboardLayout } from "@/components";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 const profile = () => {
   return (
@@ -9,3 +10,11 @@ const profile = () => {
 };
 
 export default profile;
+
+export async function getStaticProps({ locale }: { locale: string }) {
+  return {
+    props: {
+      ...(await serverSideTranslations(locale, ["profile", "landing"])),
+    },
+  };
+}
