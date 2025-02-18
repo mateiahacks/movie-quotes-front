@@ -29,6 +29,7 @@ jobs:
             cd apps
             cd mate-giorbelidze-movie-quotes-front
             git pull
+            export NODE_OPTIONS="--max-old-space-size=8192"
             npm ci
             npm run build
             pm2 restart nextjs-example
