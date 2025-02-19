@@ -1,6 +1,9 @@
 import { AuthContext } from "@/contexts";
+import { UpdateProfileValidation } from "@/schemas";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "next-i18next";
 import { ChangeEvent, useContext, useState } from "react";
+import { useForm } from "react-hook-form";
 
 export default function useProfileForm() {
   const { t } = useTranslation("profile");
@@ -9,10 +12,19 @@ export default function useProfileForm() {
     user?.avatar ?? "/images/default-avatar.png"
   );
 
+  const formMethods = useForm({
+    resolver: zodResolver(UpdateProfileValidation),
+    mode: "all",
+    reValidateMode: "onChange",
+  });
+
+  const { handleSubmit, register } = formMethods;
+
   const handleUpload = (event: ChangeEvent<HTMLInputElement>) => {
     if (!event.target.files) {
       return;
     }
+    register(event.target.name).onChange(event);
     const file = event?.target.files[0];
     setSelectedAvatar(URL.createObjectURL(file));
   };
@@ -22,5 +34,7 @@ export default function useProfileForm() {
     user,
     handleUpload,
     selectedAvatar,
+    formMethods,
+    handleSubmit,
   };
 }

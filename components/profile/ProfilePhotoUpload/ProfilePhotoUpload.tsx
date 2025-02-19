@@ -1,8 +1,11 @@
 import React from "react";
 import { Props } from "./types";
 import Image from "next/image";
+import { useFormContext } from "react-hook-form";
 
 const ProfilePhotoUpload: React.FC<Props> = ({ selectedImage, ...props }) => {
+  const { register } = useFormContext();
+
   return (
     <>
       <label
@@ -18,7 +21,13 @@ const ProfilePhotoUpload: React.FC<Props> = ({ selectedImage, ...props }) => {
         />
         <p>Upload new photo</p>
       </label>
-      <input type="file" accept="image/*" className="hidden" {...props} />
+      <input
+        type="file"
+        accept="image/*"
+        className="hidden"
+        {...register(props.name ?? "avatar")}
+        {...props}
+      />
     </>
   );
 };
