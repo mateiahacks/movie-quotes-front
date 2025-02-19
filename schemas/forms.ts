@@ -60,7 +60,7 @@ const ACCEPTED_FILE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export const UpdateProfileValidation = z
   .object({
-    username: z
+    name: z
       .string()
       .max(15, { message: `Username must be maximum 15 characters long` })
       .refine(

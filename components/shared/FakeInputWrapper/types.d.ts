@@ -1,3 +1,5 @@
 import { PropsWithChildren } from "react";
 
-export type FakeInputWrapperProps = {} & PropsWithChildren;
+export type FakeInputWrapperProps = {
+  onClickEdit: () => void;
+} & PropsWithChildren;

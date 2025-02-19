@@ -6,11 +6,18 @@ import { ChangeEvent, useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export default function useProfileForm() {
-  const { t } = useTranslation("profile");
+  const { t } = useTranslation(["landing", "profile"]);
   const { user } = useContext(AuthContext);
   const [selectedAvatar, setSelectedAvatar] = useState(
     user?.avatar ?? "/images/default-avatar.png"
   );
+  const [editingName, setEditingName] = useState<boolean>(false);
+  const [editingPassword, setEditingPassword] = useState<boolean>(false);
+
+  const isSubmitable =
+    editingName ||
+    editingPassword ||
+    selectedAvatar !== "/images/default-avatar.png";
 
   const formMethods = useForm({
     resolver: zodResolver(UpdateProfileValidation),
@@ -36,5 +43,10 @@ export default function useProfileForm() {
     selectedAvatar,
     formMethods,
     handleSubmit,
+    editingName,
+    setEditingName,
+    editingPassword,
+    setEditingPassword,
+    isSubmitable,
   };
 }
