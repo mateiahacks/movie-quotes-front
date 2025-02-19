@@ -7,3 +7,5 @@ export * from "./Input";
 export * from "./Loader";
 export * from "./Checkbox";
 export * from "./AuthMessage";
+export * from "./FakeInput";
+export * from "./FakeInputWrapper";

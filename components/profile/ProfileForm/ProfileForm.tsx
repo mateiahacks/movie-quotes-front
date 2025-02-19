@@ -2,7 +2,7 @@ import { FormProvider, SubmitHandler } from "react-hook-form";
 import { ProfilePhotoUpload } from "../ProfilePhotoUpload";
 import useProfileForm from "./useProfileForm";
 import { UpdateProfileFormFields } from "@/types";
-import { Button, Input } from "@/components";
+import { Button, FakeInput, FakeInputWrapper } from "@/components";
 
 const ProfileForm = () => {
   const { user, selectedAvatar, handleUpload, handleSubmit, formMethods } =
@@ -28,16 +28,25 @@ const ProfileForm = () => {
               selectedImage={selectedAvatar}
               onChange={handleUpload}
             />
-            {formMethods.formState.errors["avatar"]
-              ? (formMethods.formState.errors["avatar"].message as string)
-              : "test"}
-            <div className="mt-20 w-[60%] flex flex-col gap-10">
-              <Input type="password" placeholder="password" name="password" />
-              <Input
-                type="password"
-                placeholder="password"
-                name="password_confirmation"
-              />
+            <div className="mt-20 w-[60%] flex flex-col gap-8">
+              <FakeInputWrapper>
+                <FakeInput
+                  label="Username"
+                  placeholder="Username"
+                  defaultValue={user.name}
+                />
+              </FakeInputWrapper>
+              <div className="w-full">
+                <FakeInput label="Email" defaultValue={user.email} />
+              </div>
+              <FakeInputWrapper>
+                <FakeInput
+                  label="Password"
+                  defaultValue={"testpasword"}
+                  type={"password"}
+                  className="pt-1"
+                />
+              </FakeInputWrapper>
               <Button type="submit">Submit</Button>
             </div>
           </form>
