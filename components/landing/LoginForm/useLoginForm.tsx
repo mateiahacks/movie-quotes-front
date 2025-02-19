@@ -30,7 +30,7 @@ export default function useLoginForm() {
       push("/");
     },
     onError: (error: AxiosError) => {
-      if (error.status === 401) {
+      if (error.status === 401 || error.status === 422) {
         setError("password", {
           type: "manual",
           message: t("Invalid credentials"),

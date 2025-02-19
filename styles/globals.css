@@ -30,6 +30,10 @@ h1 {
        @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2
     }
 
+    .absolute-center-x {
+       @apply absolute left-1/2 transform -translate-x-1/2
+    }
+
     .lang-option {
         @apply text-center py-2 font-bold hover:bg-[#9747FF66]
     }

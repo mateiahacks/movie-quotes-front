@@ -54,3 +54,45 @@ export const ResetPasswordValidation = z
       path: ["password_confirmation"],
     }
   );
+
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const ACCEPTED_FILE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+export const UpdateProfileValidation = z
+  .object({
+    username: z
+      .string()
+      .max(15, { message: `Username must be maximum 15 characters long` })
+      .refine(
+        (val) => val === "" || val.length > 8,
+        "Password must be at least 8 characters long"
+      )
+      .optional(),
+    password: z
+      .string()
+      .max(15, { message: `Password must be maximum 15 characters long` })
+      .refine(
+        (val) => val === "" || val.length > 8,
+        "Password must be at least 8 characters long"
+      )
+      .optional(),
+    password_confirmation: z.string().optional(),
+    avatar: z
+      .any()
+      .refine(
+        (files) =>
+          files.length === 0 || ACCEPTED_FILE_TYPES.includes(files[0]?.type),
+        "Invalid file type. Only JPEG, PNG, and WEBP are allowed."
+      )
+      .refine(
+        (files) => files.length === 0 || files[0]?.size <= MAX_FILE_SIZE,
+        "File must be less than 5MB"
+      ),
+  })
+  .refine(
+    ({ password, password_confirmation }) => password === password_confirmation,
+    {
+      message: "Passwords don't match",
+      path: ["password_confirmation"],
+    }
+  );

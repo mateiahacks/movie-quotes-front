@@ -11,7 +11,7 @@ const Header = () => {
     <nav
       className={cn(
         "fixed top-0 left-0 w-full flex justify-between items-center text-white py-4 px-4 md:px-8 z-30",
-        !isActive("/") && "bg-background-dark"
+        !isActive("/") && "bg-dark-blue"
       )}
     >
       <Link href={"/"}>
