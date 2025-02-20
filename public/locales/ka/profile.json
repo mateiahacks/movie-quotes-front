@@ -5,5 +5,11 @@
     "my-profile": "ჩემი პროფილი",
     "new-name-label": "ახალი სახელი",
     "new-password-label": "ახალი პაროლი",
-    "new-confirm-password-label": "გაიმეორ ახალი პაროლი"
+    "new-confirm-password-label": "გაიმეორ ახალი პაროლი",
+    "username-label": "სახელი",
+    "email": "ელ-ფოსტა",
+    "password": "პაროლი",
+    "upload-new-photo": "ატვირთე ახალი ფოტო",
+    "submit": "შენახვა",
+    "cancel": "გაუქმება"
 }

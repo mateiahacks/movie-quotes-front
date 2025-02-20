@@ -41,5 +41,6 @@
     "reset-password": "შეცვალე პაროლი",
     "create-new-password": "შექმენი ახალი პაროლი",
     "create-new-password-placeholder": "შენი ახალი პაროლი უნდა განსხვავდებოდეს ძველისგან",
-    "password-changed": "პაროლი წარმატებით შეიცვალა"
+    "password-changed": "პაროლი წარმატებით შეიცვალა",
+    "logout": "გასვლა"
 }

@@ -11,7 +11,7 @@ import { ChangeEvent, SetStateAction, useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export default function useProfileForm() {
-  const { t } = useTranslation(["landing", "profile"]);
+  const { t } = useTranslation(["profile", "landing"]);
   const { user } = useContext(AuthContext);
   const { locale } = useRouter();
   const [selectedAvatar, setSelectedAvatar] = useState("");

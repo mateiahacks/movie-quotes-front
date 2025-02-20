@@ -5,5 +5,11 @@
     "my-profile": "My profile",
     "new-name-label": "New username",
     "new-password-label": "New password",
-    "new-confirm-password-label": "Confirm new password"
+    "new-confirm-password-label": "Confirm new password",
+    "username-label": "Username",
+    "email": "Email",
+    "password": "Password",
+    "upload-new-photo": "Upload new photo",
+    "submit": "Submit",
+    "cancel": "Cancel"
 }
