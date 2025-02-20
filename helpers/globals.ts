@@ -32,5 +32,8 @@ export const objectToFormData = (
 };
 
 export function storageImgUrl(image: string) {
+  if (!image) {
+    return undefined;
+  }
   return `${process.env.BACKEND_URL}${image}`;
 }

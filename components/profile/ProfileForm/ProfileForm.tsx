@@ -10,6 +10,7 @@ import {
   Loader,
 } from "@/components";
 import { objectToFormData, storageImgUrl } from "@/helpers";
+import { PasswordValidationBox } from "../PasswordValidationBox";
 
 const ProfileForm = () => {
   const {
@@ -33,6 +34,8 @@ const ProfileForm = () => {
   ) => {
     update(objectToFormData({ ...data, avatar: data.avatar[0] }));
   };
+
+  console.log(formMethods.formState.errors);
 
   return (
     user && (
@@ -89,6 +92,9 @@ const ProfileForm = () => {
               </FakeInputWrapper>
               {editingPassword && (
                 <div className="w-[90%] space-y-8 text-black">
+                  <PasswordValidationBox
+                    errors={formMethods.formState.errors}
+                  />
                   <Input
                     name="password"
                     placeholder={t("new-password-label")}
