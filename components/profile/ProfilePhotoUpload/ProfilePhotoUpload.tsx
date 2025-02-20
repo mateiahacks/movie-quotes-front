@@ -3,7 +3,11 @@ import { Props } from "./types";
 import Image from "next/image";
 import { useFormContext } from "react-hook-form";
 
-const ProfilePhotoUpload: React.FC<Props> = ({ selectedImage, ...props }) => {
+const ProfilePhotoUpload: React.FC<Props> = ({
+  errorMessage,
+  selectedImage,
+  ...props
+}) => {
   const { register } = useFormContext();
 
   return (
@@ -20,6 +24,9 @@ const ProfilePhotoUpload: React.FC<Props> = ({ selectedImage, ...props }) => {
           className="rounded-full w-36 h-36 object-cover object-center"
         />
         <p>Upload new photo</p>
+        {errorMessage && (
+          <p className="text-sm text-danger ml-1 -mt-3">{errorMessage}</p>
+        )}
       </label>
       <input
         type="file"

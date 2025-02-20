@@ -2,7 +2,14 @@ import { FormProvider, SubmitHandler } from "react-hook-form";
 import { ProfilePhotoUpload } from "../ProfilePhotoUpload";
 import useProfileForm from "./useProfileForm";
 import { UpdateProfileFormFields } from "@/types";
-import { Button, FakeInput, FakeInputWrapper, Input } from "@/components";
+import {
+  Button,
+  FakeInput,
+  FakeInputWrapper,
+  Input,
+  Loader,
+} from "@/components";
+import { objectToFormData } from "@/helpers";
 
 const ProfileForm = () => {
   const {
@@ -17,12 +24,14 @@ const ProfileForm = () => {
     editingPassword,
     setEditingPassword,
     isSubmitable,
+    update,
+    isLoading,
   } = useProfileForm();
 
-  const onSubmit: SubmitHandler<UpdateProfileFormFields> = (
+  const onSubmit: SubmitHandler<UpdateProfileFormFields> = async (
     data: UpdateProfileFormFields
   ) => {
-    console.log(data);
+    update(objectToFormData({ ...data, avatar: data.avatar[0] }));
   };
 
   return (
@@ -39,6 +48,10 @@ const ProfileForm = () => {
               id="avatar"
               selectedImage={selectedAvatar}
               onChange={handleUpload}
+              errorMessage={
+                (formMethods.formState.errors["avatar"]?.message as string) ??
+                undefined
+              }
             />
             <div className="mt-20 w-[60%] flex flex-col gap-8">
               <FakeInputWrapper
@@ -47,11 +60,11 @@ const ProfileForm = () => {
                 <FakeInput
                   label="Username"
                   placeholder="Username"
-                  defaultValue={user.name}
+                  value={user.name}
                 />
               </FakeInputWrapper>
               {editingName && (
-                <div className="w-[90%]">
+                <div className="w-[90%] text-black">
                   <Input
                     placeholder={t("name-placeholder")}
                     name="name"
@@ -60,7 +73,7 @@ const ProfileForm = () => {
                 </div>
               )}
               <div className="w-full">
-                <FakeInput label="Email" defaultValue={user.email} />
+                <FakeInput label="Email" value={user.email} />
               </div>
               <FakeInputWrapper
                 onClickEdit={() => setEditingPassword((prev) => !prev)}
@@ -99,7 +112,7 @@ const ProfileForm = () => {
               Cancel
             </Button>
             <Button type="submit" form="profileForm">
-              Submit
+              {isLoading ? <Loader /> : "Submit"}
             </Button>
           </div>
         )}

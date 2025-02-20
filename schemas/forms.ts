@@ -64,8 +64,8 @@ export const UpdateProfileValidation = z
       .string()
       .max(15, { message: `Username must be maximum 15 characters long` })
       .refine(
-        (val) => val === "" || val.length > 8,
-        "Password must be at least 8 characters long"
+        (val) => val === "" || val.length > 3,
+        "Username must be at least 3 characters long"
       )
       .optional(),
     password: z

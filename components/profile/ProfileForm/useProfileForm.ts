@@ -1,18 +1,30 @@
+import { GET_USER_QUERY_KEY } from "@/config";
 import { AuthContext } from "@/contexts";
+import { storageImgUrl } from "@/helpers";
 import { UpdateProfileValidation } from "@/schemas";
+import { updateProfile } from "@/services";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { AxiosError } from "axios";
 import { useTranslation } from "next-i18next";
-import { ChangeEvent, useContext, useState } from "react";
+import { useRouter } from "next/router";
+import {
+  ChangeEvent,
+  SetStateAction,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { useForm } from "react-hook-form";
 
 export default function useProfileForm() {
   const { t } = useTranslation(["landing", "profile"]);
   const { user } = useContext(AuthContext);
-  const [selectedAvatar, setSelectedAvatar] = useState(
-    user?.avatar ?? "/images/default-avatar.png"
-  );
+  const { locale } = useRouter();
+  const [selectedAvatar, setSelectedAvatar] = useState("");
   const [editingName, setEditingName] = useState<boolean>(false);
   const [editingPassword, setEditingPassword] = useState<boolean>(false);
+  const queryClient = useQueryClient();
 
   const isSubmitable =
     editingName ||
@@ -25,7 +37,28 @@ export default function useProfileForm() {
     reValidateMode: "onChange",
   });
 
-  const { handleSubmit, register } = formMethods;
+  const { handleSubmit, register, setError, resetField } = formMethods;
+
+  const { isPending, mutate } = useMutation({
+    mutationFn: (data: FormData) => updateProfile(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [GET_USER_QUERY_KEY] });
+      setEditingName(false);
+      setEditingPassword(false);
+    },
+    onError: (error: AxiosError<{ errors: Record<string, never> }>) => {
+      if (!error.response?.data?.errors) {
+        return;
+      }
+      const errors = error.response?.data.errors;
+      Object.entries(errors).forEach(([key, message]) => {
+        setError(key, {
+          type: "manual",
+          message: message[0][locale ? locale : "en"],
+        });
+      });
+    },
+  });
 
   const handleUpload = (event: ChangeEvent<HTMLInputElement>) => {
     if (!event.target.files) {
@@ -36,6 +69,12 @@ export default function useProfileForm() {
     setSelectedAvatar(URL.createObjectURL(file));
   };
 
+  useEffect(() => {
+    setSelectedAvatar(
+      user?.avatar ? storageImgUrl(user.avatar) : "/images/default-avatar.png"
+    );
+  }, [user]);
+
   return {
     t,
     user,
@@ -44,9 +83,18 @@ export default function useProfileForm() {
     formMethods,
     handleSubmit,
     editingName,
-    setEditingName,
+    setEditingName: (value: SetStateAction<boolean>) => {
+      setEditingName(value);
+      resetField("name");
+    },
+    setEditingPassword: (value: SetStateAction<boolean>) => {
+      setEditingPassword(value);
+      resetField("password");
+      resetField("password_confirmation");
+    },
     editingPassword,
-    setEditingPassword,
     isSubmitable,
+    update: mutate,
+    isLoading: isPending,
   };
 }

@@ -57,3 +57,11 @@ export const resetPassword = async (data: ResetPasswordFormFields) => {
 
   return await axios.post("/api/reset-password", data);
 };
+
+export const updateProfile = async (data: FormData) => {
+  await initializeCsrf();
+
+  return await axios.post("/api/profile/update", data, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+};
