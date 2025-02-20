@@ -2,5 +2,8 @@
     "edit-your-profile": "შეცვალე პროფილი",
     "news-feed": "სიახლეები",
     "list-of-movies": "ფილმების სია",
-    "my-profile": "ჩემი პროფილი"
+    "my-profile": "ჩემი პროფილი",
+    "new-name-label": "ახალი სახელი",
+    "new-password-label": "ახალი პაროლი",
+    "new-confirm-password-label": "გაიმეორ ახალი პაროლი"
 }

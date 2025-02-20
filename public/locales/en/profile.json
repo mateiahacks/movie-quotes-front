@@ -2,5 +2,8 @@
     "edit-your-profile": "Edit your profile",
     "news-feed": "News feed",
     "list-of-movies": "List of movies",
-    "my-profile": "My profile"
+    "my-profile": "My profile",
+    "new-name-label": "New username",
+    "new-password-label": "New password",
+    "new-confirm-password-label": "Confirm new password"
 }

@@ -3,6 +3,7 @@ import useSidebar from "./useSidebar";
 import Link from "next/link";
 import { NavigationItem } from "../NavigationItem";
 import { CameraIcon, HomeIcon } from "@/components";
+import { storageImgUrl } from "@/helpers";
 
 const DashboardSidebar = () => {
   const { user, t } = useSidebar();
@@ -14,8 +15,12 @@ const DashboardSidebar = () => {
           <div className="flex gap-7 items-center cursor-pointer w-48">
             <Image
               alt="profile"
-              className="rounded-full object-contain object-center"
-              src={user.avatar ? user.avatar : "/images/default-avatar.png"}
+              className="rounded-full object-contain object-center w-16 h-16"
+              src={
+                user.avatar
+                  ? storageImgUrl(user.avatar)
+                  : "/images/default-avatar.png"
+              }
               width={50}
               height={50}
             />
