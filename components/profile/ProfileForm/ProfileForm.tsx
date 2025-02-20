@@ -9,7 +9,7 @@ import {
   Input,
   Loader,
 } from "@/components";
-import { objectToFormData } from "@/helpers";
+import { objectToFormData, storageImgUrl } from "@/helpers";
 
 const ProfileForm = () => {
   const {
@@ -46,7 +46,9 @@ const ProfileForm = () => {
             <ProfilePhotoUpload
               name="avatar"
               id="avatar"
-              selectedImage={selectedAvatar}
+              selectedImage={
+                selectedAvatar ? selectedAvatar : storageImgUrl(user.avatar)
+              }
               onChange={handleUpload}
               errorMessage={
                 (formMethods.formState.errors["avatar"]?.message as string) ??

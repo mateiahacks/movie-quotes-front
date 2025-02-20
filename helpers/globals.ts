@@ -7,7 +7,7 @@ export const objectToFormData = (
   Object.entries(obj).forEach(([key, value]) => {
     const fieldName = parentKey ? `${parentKey}[${key}]` : key;
 
-    if (value === "" || value === null || value === undefined) {
+    if (!value) {
       return;
     }
 

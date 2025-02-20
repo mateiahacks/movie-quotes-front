@@ -1,6 +1,5 @@
 import { GET_USER_QUERY_KEY } from "@/config";
 import { AuthContext } from "@/contexts";
-import { storageImgUrl } from "@/helpers";
 import { UpdateProfileValidation } from "@/schemas";
 import { updateProfile } from "@/services";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,13 +7,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
-import {
-  ChangeEvent,
-  SetStateAction,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { ChangeEvent, SetStateAction, useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export default function useProfileForm() {
@@ -68,12 +61,6 @@ export default function useProfileForm() {
     const file = event?.target.files[0];
     setSelectedAvatar(URL.createObjectURL(file));
   };
-
-  useEffect(() => {
-    setSelectedAvatar(
-      user?.avatar ? storageImgUrl(user.avatar) : "/images/default-avatar.png"
-    );
-  }, [user]);
 
   return {
     t,
