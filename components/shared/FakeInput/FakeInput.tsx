@@ -8,8 +8,8 @@ const Input: React.FC<FakeInputProps> = ({ className, ...props }) => {
       <input
         {...props}
         className={cn(
-          "w-full h-[2.4rem] px-3 border border-light-gray rounded-[0.25rem]",
-          "text-md bg-light-blue text-text-gray",
+          "w-full h-[2.4rem] md:px-3 md:border border-light-gray md:rounded-[0.25rem]",
+          "text-md bg-grayish-blue md:bg-light-blue text-text-gray",
           className
         )}
         disabled

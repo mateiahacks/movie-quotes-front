@@ -104,8 +104,12 @@ const MobileProfileForm: React.FC<Props> = ({
                 value={user.name}
               />
             </FakeInputWrapper>
-            <div className="w-full">
-              <FakeInput label={t("email")} value={user.email} />
+            <div className="w-full border-b border-light-gray md:border-none">
+              <FakeInput
+                label={t("email")}
+                value={user.email}
+                placeholder={t("email-placeholder")}
+              />
             </div>
             <FakeInputWrapper
               onClickEdit={() => setEditingPassword((prev: boolean) => !prev)}

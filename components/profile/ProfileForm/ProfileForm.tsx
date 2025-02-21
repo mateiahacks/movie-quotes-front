@@ -29,6 +29,7 @@ const ProfileForm = () => {
     isSubmitable,
     update,
     isLoading,
+    isMobile,
   } = useProfileForm();
 
   const onSubmit: SubmitHandler<UpdateProfileFormFields> = async (
@@ -36,11 +37,6 @@ const ProfileForm = () => {
   ) => {
     update(objectToFormData({ ...data, avatar: data.avatar[0] }));
   };
-
-  let isMobile;
-  if (typeof window !== "undefined") {
-    isMobile = window.matchMedia("(max-width: 767px)").matches;
-  }
 
   return (
     user && (
