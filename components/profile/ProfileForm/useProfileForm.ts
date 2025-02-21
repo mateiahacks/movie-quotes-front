@@ -19,6 +19,11 @@ export default function useProfileForm() {
   const [editingPassword, setEditingPassword] = useState<boolean>(false);
   const queryClient = useQueryClient();
 
+  let isMobile;
+  if (typeof window !== "undefined") {
+    isMobile = window.matchMedia("(max-width: 767px)").matches;
+  }
+
   const isSubmitable =
     editingName ||
     editingPassword ||
@@ -83,5 +88,6 @@ export default function useProfileForm() {
     isSubmitable,
     update: mutate,
     isLoading: isPending,
+    isMobile,
   };
 }

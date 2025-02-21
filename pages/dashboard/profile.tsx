@@ -8,7 +8,9 @@ const Profile = () => {
   return (
     <DashboardLayout>
       <div className="text-white mt-2 ml-56 w-1/2">
-        <h2 className="text-xl font-semibold ml-16">{t("my-profile")}</h2>
+        <h2 className="hidden md:block text-xl font-semibold ml-16">
+          {t("my-profile")}
+        </h2>
         <ProfileForm />
       </div>
     </DashboardLayout>
