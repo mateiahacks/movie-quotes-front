@@ -10,6 +10,8 @@ import {
   Loader,
 } from "@/components";
 import { objectToFormData, storageImgUrl } from "@/helpers";
+import { PasswordValidationBox } from "../PasswordValidationBox";
+import Link from "next/link";
 
 const ProfileForm = () => {
   const {
@@ -46,6 +48,7 @@ const ProfileForm = () => {
             <ProfilePhotoUpload
               name="avatar"
               id="avatar"
+              text={t("upload-new-photo")}
               selectedImage={
                 selectedAvatar ? selectedAvatar : storageImgUrl(user.avatar)
               }
@@ -60,28 +63,28 @@ const ProfileForm = () => {
                 onClickEdit={() => setEditingName((prev) => !prev)}
               >
                 <FakeInput
-                  label="Username"
-                  placeholder="Username"
+                  label={t("username-label")}
+                  placeholder={t("new-name-label")}
                   value={user.name}
                 />
               </FakeInputWrapper>
               {editingName && (
                 <div className="w-[90%] text-black">
                   <Input
-                    placeholder={t("name-placeholder")}
+                    placeholder={t("new-name-label")}
                     name="name"
                     label={t("new-name-label")}
                   />
                 </div>
               )}
               <div className="w-full">
-                <FakeInput label="Email" value={user.email} />
+                <FakeInput label={t("email")} value={user.email} />
               </div>
               <FakeInputWrapper
                 onClickEdit={() => setEditingPassword((prev) => !prev)}
               >
                 <FakeInput
-                  label="Password"
+                  label={t("password")}
                   defaultValue={"testpasword"}
                   type={"password"}
                   className="pt-1"
@@ -89,6 +92,9 @@ const ProfileForm = () => {
               </FakeInputWrapper>
               {editingPassword && (
                 <div className="w-[90%] space-y-8 text-black">
+                  <PasswordValidationBox
+                    errors={formMethods.formState.errors}
+                  />
                   <Input
                     name="password"
                     placeholder={t("new-password-label")}
@@ -110,11 +116,13 @@ const ProfileForm = () => {
         </FormProvider>
         {isSubmitable && (
           <div className="flex items-center gap-4">
-            <Button className="border-none font-semibold" variant="dark">
-              Cancel
-            </Button>
+            <Link href={"/"}>
+              <Button className="border-none font-semibold" variant="dark">
+                {t("cancel")}
+              </Button>
+            </Link>
             <Button type="submit" form="profileForm">
-              {isLoading ? <Loader /> : "Submit"}
+              {isLoading ? <Loader /> : t("submit")}
             </Button>
           </div>
         )}

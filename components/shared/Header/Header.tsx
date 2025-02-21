@@ -31,7 +31,7 @@ const Header = () => {
         )}
         {user && (
           <Button variant="dark" onClick={logout}>
-            Logout
+            {t("logout")}
           </Button>
         )}
       </div>

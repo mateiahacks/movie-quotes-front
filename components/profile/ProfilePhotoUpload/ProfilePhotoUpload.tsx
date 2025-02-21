@@ -6,6 +6,7 @@ import { useFormContext } from "react-hook-form";
 const ProfilePhotoUpload: React.FC<Props> = ({
   errorMessage,
   selectedImage,
+  text,
   ...props
 }) => {
   const { register } = useFormContext();
@@ -23,7 +24,7 @@ const ProfilePhotoUpload: React.FC<Props> = ({
           height={150}
           className="rounded-full w-36 h-36 object-cover object-center"
         />
-        <p>Upload new photo</p>
+        <p>{text}</p>
         {errorMessage && (
           <p className="text-sm text-danger ml-1 -mt-3">{errorMessage}</p>
         )}
