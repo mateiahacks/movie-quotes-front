@@ -1,4 +1,4 @@
-import { DashboardLayout } from "@/components";
+import { DashboardLayout, MoviePageHeader } from "@/components";
 import { useMovies } from "@/hooks";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
@@ -8,11 +8,7 @@ const Movies = () => {
   return (
     <DashboardLayout>
       <div className="mt-6 ml-10">
-        <div>
-          <h2 className="text-lg font-semibold">{`${t(
-            "my-list-of-movies"
-          )} (${t("total")} ${movies.length})`}</h2>
-        </div>
+        <MoviePageHeader t={t} movieCount={movies.length} />
       </div>
     </DashboardLayout>
   );
