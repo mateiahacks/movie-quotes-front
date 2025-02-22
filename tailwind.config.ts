@@ -15,6 +15,7 @@ export default {
         "sky-blue": "#0D6EFD",
         "text-light": "#DDCCAA",
         "text-gray": "#6C757D",
+        "grayish-blue": "#24222F",
         danger: "#DC3545",
         red: "#E31221",
       },

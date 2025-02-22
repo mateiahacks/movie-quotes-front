@@ -15,7 +15,7 @@ const ProfilePhotoUpload: React.FC<Props> = ({
     <>
       <label
         htmlFor={props.id}
-        className="absolute-center top-10 flex flex-col items-center gap-5 cursor-pointer"
+        className="absolute-center top-28 md:top-10 flex flex-col items-center gap-5 cursor-pointer"
       >
         <Image
           alt="photo"
