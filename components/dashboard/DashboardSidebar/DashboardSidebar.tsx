@@ -33,7 +33,7 @@ const DashboardSidebar = () => {
             />
           }
           content={t("news-feed")}
-          navigateTo="/"
+          navigateTo="/dashboard/news-feed"
         />
         <NavigationItem
           icon={
@@ -43,7 +43,7 @@ const DashboardSidebar = () => {
             />
           }
           content={t("list-of-movies")}
-          navigateTo="/"
+          navigateTo="/dashboard/movies"
         />
       </div>
     )

@@ -8,11 +8,12 @@ import { useRouter } from "next/router";
 
 const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
-  const { pathname } = useRouter();
+  const { pathname, push } = useRouter();
   const { mutate: mutateLogout } = useMutation({
     mutationFn: () => logout(),
     onSuccess: () => {
       setUser(null);
+      push("/");
     },
   });
   const {
