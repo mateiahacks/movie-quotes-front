@@ -42,17 +42,19 @@ const ProfileForm = () => {
     user && (
       <div className="h-full flex flex-col items-end gap-8 mb-20">
         <FormProvider {...formMethods}>
-          <MobileProfileForm
-            user={user}
-            selectedAvatar={selectedAvatar ? selectedAvatar : user.avatar}
-            onUpload={handleUpload}
-            editingName={editingName}
-            setEditingName={setEditingName}
-            editingPassword={editingPassword}
-            setEditingPassword={setEditingPassword}
-            onSubmit={handleSubmit(onSubmit)}
-            t={t}
-          />
+          {isMobile && (
+            <MobileProfileForm
+              user={user}
+              selectedAvatar={selectedAvatar ? selectedAvatar : user.avatar}
+              onUpload={handleUpload}
+              editingName={editingName}
+              setEditingName={setEditingName}
+              editingPassword={editingPassword}
+              setEditingPassword={setEditingPassword}
+              onSubmit={handleSubmit(onSubmit)}
+              t={t}
+            />
+          )}
           {!isMobile && (
             <form
               id="profileForm"

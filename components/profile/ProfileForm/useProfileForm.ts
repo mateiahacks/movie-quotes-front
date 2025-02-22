@@ -1,5 +1,6 @@
 import { GET_USER_QUERY_KEY } from "@/config";
 import { AuthContext } from "@/contexts";
+import { useIsMobile } from "@/hooks";
 import { UpdateProfileValidation } from "@/schemas";
 import { updateProfile } from "@/services";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,10 +20,7 @@ export default function useProfileForm() {
   const [editingPassword, setEditingPassword] = useState<boolean>(false);
   const queryClient = useQueryClient();
 
-  let isMobile;
-  if (typeof window !== "undefined") {
-    isMobile = window.matchMedia("(max-width: 767px)").matches;
-  }
+  const isMobile = useIsMobile();
 
   const isSubmitable =
     editingName ||
