@@ -4,3 +4,4 @@ export { default as useIsMobile } from "./useIsMobile";
 export * from "./Landing";
 export * from "./Verify";
 export * from "./Profile";
+export * from "./Movies";
