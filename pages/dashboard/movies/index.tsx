@@ -7,7 +7,7 @@ const Movies = () => {
 
   return (
     <DashboardLayout>
-      <div className="mt-6 ml-10 space-y-10">
+      <div className="mt-6 ml-10 space-y-10 mb-20">
         <MoviePageHeader t={t} movieCount={movies.length} />
         <MovieList items={movies} />
       </div>

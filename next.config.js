@@ -6,7 +6,6 @@ module.exports = {
     BACKEND_URL: process.env.BACKEND_URL,
   },
   images: {
-    domains: ["placehold.co"],
-    domains: ["localhost"],
+    domains: ["localhost", "picsum.photos"],
   },
 };
