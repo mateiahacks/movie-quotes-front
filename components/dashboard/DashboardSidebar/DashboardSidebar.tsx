@@ -21,7 +21,7 @@ const DashboardSidebar = () => {
             />
             <div>
               <h2 className="text-xl">{user.name}</h2>
-              <p className="text-xs">{t("edit-your-profile")}</p>
+              <p className="text-xs text-nowrap">{t("edit-your-profile")}</p>
             </div>
           </div>
         </Link>

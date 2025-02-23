@@ -1,11 +1,19 @@
 import React from "react";
-import { Button, LangDropdown } from "@/components";
+import { Button, DashboardSidebar, LangDropdown, MenuIcon } from "@/components";
 import Link from "next/link";
 import useHeader from "./useHeader";
 import { cn } from "@/helpers";
 
 const Header = () => {
-  const { isActive, t, user, logout } = useHeader();
+  const {
+    isActive,
+    t,
+    user,
+    logout,
+    sidebarRef,
+    showSidebar,
+    toggleShowSidebar,
+  } = useHeader();
 
   return (
     <nav
@@ -14,9 +22,18 @@ const Header = () => {
         !isActive("/") && "bg-dark-blue"
       )}
     >
-      <Link href={"/"}>
+      <Link href={"/"} className="hidden md:block">
         <h2 className="text-sm font-bold text-text-light">MOVIE QUOTES</h2>
       </Link>
+      <MenuIcon className="block md:hidden" onClick={toggleShowSidebar} />
+      {showSidebar && (
+        <div
+          className="absolute left-0 top-0 bg-background-dark pl-12 pr-32 py-10 pb-52 rounded-r-lg"
+          ref={sidebarRef}
+        >
+          <DashboardSidebar />
+        </div>
+      )}
       <div className="flex gap-10">
         <LangDropdown />
         {!user && (

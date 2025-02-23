@@ -14,7 +14,7 @@ const MoviePageHeader: React.FC<Props> = ({ movieCount, t }) => {
         "total"
       )} ${movieCount})`}</h2>
 
-      <div className="flex items-center gap-3">
+      <div className="hidden md:flex items-center gap-3">
         {!showSearch && (
           <div className="flex items-center gap-3" onClick={toggleShowSearch}>
             <SearchIcon className="w-4 h-4" />
