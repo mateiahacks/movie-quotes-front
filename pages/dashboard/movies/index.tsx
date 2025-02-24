@@ -1,14 +1,26 @@
-import { DashboardLayout, MovieList, MoviePageHeader } from "@/components";
+import {
+  DashboardLayout,
+  FormWrapperModal,
+  MovieList,
+  MoviePageHeader,
+} from "@/components";
 import { useMovies } from "@/hooks";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 const Movies = () => {
-  const { t, movies } = useMovies();
+  const { t, movies, showMovieForm, toggleShowMovieForm } = useMovies();
 
   return (
     <DashboardLayout>
+      <FormWrapperModal show={showMovieForm} toggleShow={toggleShowMovieForm}>
+        <h1>Movie form</h1>
+      </FormWrapperModal>
       <div className="mt-6 ml-10 space-y-10 mb-20 md:pr-64">
-        <MoviePageHeader t={t} movieCount={movies.length} />
+        <MoviePageHeader
+          t={t}
+          movieCount={movies.length}
+          toggleShowMovieForm={toggleShowMovieForm}
+        />
         <MovieList items={movies} />
       </div>
     </DashboardLayout>

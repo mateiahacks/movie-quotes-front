@@ -1,10 +1,14 @@
 import React from "react";
 import { Props } from "./types";
-import { SearchIcon } from "@/components";
+import { Button, SearchIcon, SquarePlusIcon } from "@/components";
 import useMoviePageHeader from "./useMoviePageHeader";
 import { useMovieSearch } from "@/hooks";
 
-const MoviePageHeader: React.FC<Props> = ({ movieCount, t }) => {
+const MoviePageHeader: React.FC<Props> = ({
+  movieCount,
+  t,
+  toggleShowMovieForm,
+}) => {
   const { showSearch, toggleShowSearch, ref } = useMoviePageHeader();
   const { handleSearch } = useMovieSearch();
 
@@ -14,7 +18,7 @@ const MoviePageHeader: React.FC<Props> = ({ movieCount, t }) => {
         "total"
       )} ${movieCount})`}</h2>
 
-      <div className="hidden md:flex items-center gap-3">
+      <div className="hidden md:flex items-center gap-5">
         {!showSearch && (
           <div className="flex items-center gap-3" onClick={toggleShowSearch}>
             <SearchIcon className="w-4 h-4" />
@@ -36,6 +40,13 @@ const MoviePageHeader: React.FC<Props> = ({ movieCount, t }) => {
             />
           </div>
         )}
+        <Button
+          className="flex gap-2 items-center h-9"
+          onClick={toggleShowMovieForm}
+        >
+          <SquarePlusIcon />
+          <p>Add movie</p>
+        </Button>
       </div>
     </div>
   );
