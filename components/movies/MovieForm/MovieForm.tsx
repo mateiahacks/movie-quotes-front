@@ -1,0 +1,51 @@
+import Image from "next/image";
+import useMovieForm from "./useMovieForm";
+import { FormProvider, SubmitHandler } from "react-hook-form";
+import { Button, Input, Textarea } from "@/components";
+import { MovieFormFields } from "@/types";
+
+const MovieForm = () => {
+  const { user, formMethods, handleSubmit } = useMovieForm();
+
+  const onSubmit: SubmitHandler<MovieFormFields> = (data: MovieFormFields) => {
+    console.log(data);
+  };
+
+  return (
+    user && (
+      <div className="w-full">
+        <div className="h-16 border-b border-[#EFEFEF33] flex items-center justify-center w-full mb-6">
+          <h2 className="text-xl font-bold">Add form</h2>
+        </div>
+        <div className="flex gap-7 items-center cursor-pointer w-48 px-6 mb-6">
+          <Image
+            alt="profile"
+            className="rounded-full object-contain object-center w-16 h-16"
+            src={user.avatar ? user.avatar : "/images/default-avatar.png"}
+            width={50}
+            height={50}
+          />
+          <h2 className="text-xl">{user.name}</h2>
+        </div>
+        <FormProvider {...formMethods}>
+          <form
+            className="px-6 flex flex-col gap-5"
+            onSubmit={handleSubmit(onSubmit)}
+          >
+            <Input isPosting={true} name="title_en" label="Movie name" />
+            <Input isPosting={true} name="title_ka" label="ფილმის სახელი" />
+            <Input isPosting={true} name="director_en" label="Director" />
+            <Input isPosting={true} name="director_ka" label="რეჟისორი" />
+            <Textarea name="description_en" label="Description" />
+            <Textarea name="description_ka" label="ფილმის აღწერა" />
+            <Button type="submit" className="w-full">
+              Submit
+            </Button>
+          </form>
+        </FormProvider>
+      </div>
+    )
+  );
+};
+
+export default MovieForm;

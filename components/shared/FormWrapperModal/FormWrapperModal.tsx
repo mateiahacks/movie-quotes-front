@@ -14,11 +14,14 @@ const FormWrapperModal: React.FC<Props> = ({ children, show, toggleShow }) => {
       onRequestClose={toggleShow}
       ariaHideApp={false}
       className={
-        "px-10 md:px-28 rounded-lg py-14 flex flex-col gap-4 bg-dark-blue absolute-center"
+        "w-[45%] rounded-lg pb-14 flex flex-col gap-4 bg-background-dark absolute-center text-white"
       }
     >
       {children}
-      <XIcon className="absolute right-5 top-5 cursor-pointer" />
+      <XIcon
+        className="absolute right-5 top-5 cursor-pointer"
+        onClick={toggleShow}
+      />
     </Modal>
   );
 };
