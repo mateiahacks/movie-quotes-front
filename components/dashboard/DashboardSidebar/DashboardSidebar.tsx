@@ -5,7 +5,7 @@ import { NavigationItem } from "../NavigationItem";
 import { CameraIcon, HomeIcon } from "@/components";
 
 const DashboardSidebar = () => {
-  const { user, t } = useSidebar();
+  const { user, t, isActive } = useSidebar();
 
   return (
     user && (
@@ -21,19 +21,29 @@ const DashboardSidebar = () => {
             />
             <div>
               <h2 className="text-xl">{user.name}</h2>
-              <p className="text-xs">{t("edit-your-profile")}</p>
+              <p className="text-xs text-nowrap">{t("edit-your-profile")}</p>
             </div>
           </div>
         </Link>
         <NavigationItem
-          icon={<HomeIcon className="w-7" />}
+          icon={
+            <HomeIcon
+              className="w-7"
+              fill={isActive("/dashboard/news-feed") ? "red" : undefined}
+            />
+          }
           content={t("news-feed")}
-          navigateTo="/"
+          navigateTo="/dashboard/news-feed"
         />
         <NavigationItem
-          icon={<CameraIcon className="w-7" />}
+          icon={
+            <CameraIcon
+              className="w-7"
+              fill={isActive("/dashboard/movies") ? "red" : undefined}
+            />
+          }
           content={t("list-of-movies")}
-          navigateTo="/"
+          navigateTo="/dashboard/movies"
         />
       </div>
     )

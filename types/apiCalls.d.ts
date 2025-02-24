@@ -1,3 +1,5 @@
+export type Translatable = Record<string, string>;
+
 export type User = {
   id: number;
   name: string;
@@ -5,6 +7,22 @@ export type User = {
   avatar: string;
   google_id: string | number;
   email_verified_at: string;
+};
+
+export type Movie = {
+  id: number;
+  title: Translatable;
+  description: Translatable;
+  image: string;
+  director: Translatable;
+  release_date: string;
+  quotes: Quote[];
+};
+
+export type Quote = {
+  id: number;
+  movie_id: number;
+  content: Translatable;
 };
 
 export type ResetPasswordDto = {

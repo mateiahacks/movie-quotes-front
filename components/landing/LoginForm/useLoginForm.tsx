@@ -27,7 +27,7 @@ export default function useLoginForm() {
     mutationFn: (data: LoginFormFields) => login(data),
     onSuccess: (res) => {
       storeUser(res.data);
-      push("/");
+      push("/dashboard/news-feed");
     },
     onError: (error: AxiosError) => {
       if (error.status === 401 || error.status === 422) {
