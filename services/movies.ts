@@ -13,3 +13,7 @@ export const getMovies = async (
 export const getGenres = async (): Promise<AxiosResponse<Genre[]>> => {
   return await axios.get("/api/genres");
 };
+
+export const createMovie = async (data: FormData): Promise<AxiosResponse> => {
+  return await axios.post("/api/movies", data);
+};

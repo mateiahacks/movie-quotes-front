@@ -1,15 +1,15 @@
 import { GET_GENRES_QUERY_KEY } from "@/config";
 import { AuthContext } from "@/contexts";
 import { MovieValidation } from "@/schemas";
-import { getGenres } from "@/services";
+import { createMovie, getGenres } from "@/services";
 import { Genre } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { ChangeEvent, useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-export default function useMovieForm() {
+export default function useMovieForm(toggleShowForm: () => void) {
   const { t } = useTranslation("movies");
   const { user } = useContext(AuthContext);
   const [selectedImage, setSelectedImage] = useState("");
@@ -27,6 +27,13 @@ export default function useMovieForm() {
   });
 
   const { handleSubmit, register } = formMethods;
+
+  const { isPending, mutate } = useMutation({
+    mutationFn: (data: FormData) => createMovie(data),
+    onSuccess: () => {
+      toggleShowForm();
+    },
+  });
 
   const handleGenreSelect = (newGenre: Genre) => {
     setSelectedGenres((prev) => {
@@ -63,6 +70,8 @@ export default function useMovieForm() {
     handleGenreSelect,
     handleGenreRemove,
     selectedGenres,
+    createMovie: mutate,
+    isLoading: isPending,
     genres: genresResponse?.data ?? [],
   };
 }

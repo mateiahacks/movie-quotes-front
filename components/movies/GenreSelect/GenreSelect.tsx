@@ -15,6 +15,9 @@ const GenreSelect: React.FC<Props> = ({
       className="relative px-2 h-[2.5rem] flex items-center w-full border border-text-gray bg-inherit rounded-md cursor-pointer"
       onClick={toggleShowDropdown}
     >
+      {selectedGenres.length === 0 && (
+        <label className="text-text-gray text-sm">Select genre</label>
+      )}
       <div className="flex gap-1 items-center">
         {selectedGenres.map((genre) => (
           <div

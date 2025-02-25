@@ -14,7 +14,7 @@ const Movies = () => {
   return (
     <DashboardLayout>
       <FormWrapperModal show={showMovieForm} toggleShow={toggleShowMovieForm}>
-        <MovieForm />
+        <MovieForm toggleShowForm={toggleShowMovieForm} />
       </FormWrapperModal>
       <div className="mt-6 ml-10 space-y-10 mb-20 md:pr-64">
         <MoviePageHeader
