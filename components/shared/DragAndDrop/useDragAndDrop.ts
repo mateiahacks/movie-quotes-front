@@ -1,6 +1,7 @@
 import { Dispatch, useCallback } from "react";
 import { useDropzone } from "react-dropzone";
 import { useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 export default function useDragAndDrop(
   setSelectedImage: Dispatch<string | ArrayBuffer | null>
@@ -9,6 +10,8 @@ export default function useDragAndDrop(
     formState: { errors },
     setValue,
   } = useFormContext();
+
+  const { t } = useTranslation("movies");
 
   const onDrop = useCallback(
     (acceptedFiles: File[]) => {
@@ -35,5 +38,6 @@ export default function useDragAndDrop(
     isDragActive,
     getRootProps,
     getInputProps,
+    t,
   };
 }

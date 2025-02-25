@@ -8,7 +8,7 @@ const GenreSelect: React.FC<Props> = ({
   handleSelect,
   handleRemove,
 }) => {
-  const { ref, showDropdown, locale, toggleShowDropdown } = useGenreSelect();
+  const { ref, showDropdown, locale, toggleShowDropdown, t } = useGenreSelect();
 
   return (
     <div
@@ -16,7 +16,7 @@ const GenreSelect: React.FC<Props> = ({
       onClick={toggleShowDropdown}
     >
       {selectedGenres.length === 0 && (
-        <label className="text-text-gray text-sm">Select genre</label>
+        <label className="text-text-gray text-sm">{t("select-genres")}</label>
       )}
       <div className="flex gap-1 items-center">
         {selectedGenres.map((genre) => (

@@ -1,4 +1,9 @@
 {
     "my-list-of-movies": "My list of movies",
-    "total": "Total"
+    "total": "Total",
+    "add-movie": "Add Movie",
+    "search": "Search",
+    "drag-and-drop": "Drag & drop your image here or",
+    "choose-file": "Choose file",
+    "select-genres": "Select genres"
 }
