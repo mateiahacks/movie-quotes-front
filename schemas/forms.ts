@@ -1,5 +1,9 @@
 import * as z from "zod";
 
+export const MovieValidation = z.object({
+  title_en: z.string().min(5, { message: "Title" }),
+});
+
 export const RegisterValidation = z
   .object({
     name: z

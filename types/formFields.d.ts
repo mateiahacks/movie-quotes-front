@@ -4,6 +4,7 @@ import {
   RegisterValidation,
   ResetPasswordValidation,
   UpdateProfileValidation,
+  MovieValidation,
 } from "@/schemas";
 import * as zod from "zod";
 
@@ -14,3 +15,4 @@ export type ForgotPasswordFormFields = zod.infer<
 >;
 export type ResetPasswordFormFields = zod.infer<typeof ResetPasswordValidation>;
 export type UpdateProfileFormFields = zod.infer<typeof UpdateProfileValidation>;
+export type MovieFormFields = zod.infer<MovieValidation>;

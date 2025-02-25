@@ -9,3 +9,5 @@ export * from "./Checkbox";
 export * from "./AuthMessage";
 export * from "./FakeInput";
 export * from "./FakeInputWrapper";
+export * from "./FormWrapperModal";
+export * from "./Textarea";

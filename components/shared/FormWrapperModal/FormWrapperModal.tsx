@@ -1,0 +1,29 @@
+import React from "react";
+import Modal from "react-modal";
+import { Props } from "./types";
+import { XIcon } from "@/components/icons";
+
+const FormWrapperModal: React.FC<Props> = ({ children, show, toggleShow }) => {
+  return (
+    <Modal
+      isOpen={show}
+      overlayClassName={"modal-overlay"}
+      onAfterOpen={() => (document.body.style.overflow = "hidden")}
+      shouldCloseOnOverlayClick={true}
+      onAfterClose={() => (document.body.style.overflow = "auto")}
+      onRequestClose={toggleShow}
+      ariaHideApp={false}
+      className={
+        "w-[45%] rounded-lg pb-14 flex flex-col gap-4 bg-background-dark absolute-center text-white"
+      }
+    >
+      {children}
+      <XIcon
+        className="absolute right-5 top-5 cursor-pointer"
+        onClick={toggleShow}
+      />
+    </Modal>
+  );
+};
+
+export default FormWrapperModal;
