@@ -1,7 +1,26 @@
 import * as z from "zod";
 
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const ACCEPTED_FILE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
 export const MovieValidation = z.object({
-  title_en: z.string().min(5, { message: "Title" }),
+  title_en: z.string().nonempty(),
+  title_ka: z.string().nonempty(),
+  director_en: z.string().nonempty(),
+  director_ka: z.string().nonempty(),
+  description_en: z.string().nonempty(),
+  description_ka: z.string().nonempty(),
+  image: z
+    .any()
+    .refine(
+      (files) =>
+        files?.length === 0 || ACCEPTED_FILE_TYPES.includes(files[0]?.type),
+      "Invalid file type. Only JPEG, PNG, and WEBP are allowed."
+    )
+    .refine(
+      (files) => files?.length === 0 || files[0]?.size <= MAX_FILE_SIZE,
+      "File must be less than 5MB"
+    ),
 });
 
 export const RegisterValidation = z
@@ -57,9 +76,6 @@ export const ResetPasswordValidation = z
       path: ["password_confirmation"],
     }
   );
-
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
-const ACCEPTED_FILE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export const UpdateProfileValidation = z
   .object({
