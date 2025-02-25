@@ -31,9 +31,9 @@ const DragAndDrop: React.FC<Props> = ({ selectedImage, setSelectedImage }) => {
         className={cn("flex gap-5 items-center", selectedImage && "flex-col")}
       >
         <div>
-          <p>{t("drag-and-drop")}</p>
+          <p className="text-sm md:text-md">{t("drag-and-drop")}</p>
         </div>
-        <div className="bg-purple p-2 rounded-sm hover:bg-purple-700 cursor-pointer">
+        <div className="bg-purple p-2 rounded-sm hover:bg-purple-700 cursor-pointer text-sm md:text-md">
           {t("choose-file")}
         </div>
         <input

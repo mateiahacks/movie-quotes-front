@@ -14,7 +14,7 @@ const FormWrapperModal: React.FC<Props> = ({ children, show, toggleShow }) => {
       onRequestClose={toggleShow}
       ariaHideApp={false}
       className={
-        "w-[45%] rounded-lg pb-8 flex flex-col gap-4 bg-background-dark absolute-center text-white"
+        "md:w-[45%] rounded-lg pb-8 flex flex-col gap-4 bg-background-dark absolute top-0 left-0 w-full md:absolute-center text-white"
       }
     >
       {children}
