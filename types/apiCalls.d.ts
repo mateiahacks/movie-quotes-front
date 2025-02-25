@@ -9,6 +9,11 @@ export type User = {
   email_verified_at: string;
 };
 
+export type Genre = {
+  id: number;
+  name: Translatabl;
+};
+
 export type Movie = {
   id: number;
   title: Translatable;
