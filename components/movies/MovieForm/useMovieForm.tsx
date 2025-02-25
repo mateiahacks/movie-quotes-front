@@ -1,6 +1,10 @@
+import { GET_GENRES_QUERY_KEY } from "@/config";
 import { AuthContext } from "@/contexts";
 import { MovieValidation } from "@/schemas";
+import { getGenres } from "@/services";
+import { Genre } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery } from "@tanstack/react-query";
 import { ChangeEvent, useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -9,6 +13,7 @@ export default function useMovieForm() {
   const { t } = useTranslation("movies");
   const { user } = useContext(AuthContext);
   const [selectedImage, setSelectedImage] = useState("");
+  const [selectedGenres, setSelectedGenres] = useState<Genre[]>([]);
 
   const formMethods = useForm({
     resolver: zodResolver(MovieValidation),
@@ -16,7 +21,27 @@ export default function useMovieForm() {
     reValidateMode: "onChange",
   });
 
+  const { data: genresResponse } = useQuery({
+    queryFn: getGenres,
+    queryKey: [GET_GENRES_QUERY_KEY],
+  });
+
   const { handleSubmit, register } = formMethods;
+
+  const handleGenreSelect = (newGenre: Genre) => {
+    setSelectedGenres((prev) => {
+      if (prev.find((e) => e.id === newGenre.id)) {
+        return prev;
+      }
+      return [...prev, newGenre];
+    });
+  };
+
+  const handleGenreRemove = (genre: Genre) => {
+    setSelectedGenres((prev) => {
+      return prev.filter((e) => e.id !== genre.id);
+    });
+  };
 
   const handleUpload = (event: ChangeEvent<HTMLInputElement>) => {
     if (!event.target.files) {
@@ -35,5 +60,9 @@ export default function useMovieForm() {
     handleUpload,
     setSelectedImage,
     selectedImage,
+    handleGenreSelect,
+    handleGenreRemove,
+    selectedGenres,
+    genres: genresResponse?.data ?? [],
   };
 }

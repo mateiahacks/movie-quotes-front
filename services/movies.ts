@@ -1,6 +1,6 @@
 import { AxiosResponse } from "axios";
 import axios from "./axios";
-import { Movie } from "@/types";
+import { Genre, Movie } from "@/types";
 
 export const getMovies = async (
   word: string
@@ -8,4 +8,8 @@ export const getMovies = async (
   return await axios
     .get("/api/movies", { params: { "filter[title]": word } })
     .then((res) => res.data);
+};
+
+export const getGenres = async (): Promise<AxiosResponse<Genre[]>> => {
+  return await axios.get("/api/genres");
 };

@@ -3,6 +3,7 @@ import useMovieForm from "./useMovieForm";
 import { FormProvider, SubmitHandler } from "react-hook-form";
 import { Button, DragAndDrop, Input, Textarea } from "@/components";
 import { MovieFormFields } from "@/types";
+import { GenreSelect } from "../GenreSelect";
 
 const MovieForm = () => {
   const {
@@ -12,6 +13,10 @@ const MovieForm = () => {
     handleUpload,
     selectedImage,
     setSelectedImage,
+    genres,
+    selectedGenres,
+    handleGenreRemove,
+    handleGenreSelect,
   } = useMovieForm();
 
   const onSubmit: SubmitHandler<MovieFormFields> = (data: MovieFormFields) => {
@@ -50,6 +55,12 @@ const MovieForm = () => {
               name="title_ka"
               label="ფილმის სახელი"
               language="ka"
+            />
+            <GenreSelect
+              genres={genres}
+              selectedGenres={selectedGenres}
+              handleRemove={handleGenreRemove}
+              handleSelect={handleGenreSelect}
             />
             <Input
               isPosting={true}
