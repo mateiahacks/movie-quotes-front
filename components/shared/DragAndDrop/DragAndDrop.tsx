@@ -1,34 +1,11 @@
 import Image from "next/image";
 import { Props } from "./types";
 import { cn } from "@/helpers";
-import { useDropzone } from "react-dropzone";
-import { useCallback } from "react";
-import { useFormContext } from "react-hook-form";
+import useDragAndDrop from "./useDragAndDrop";
 
 const DragAndDrop: React.FC<Props> = ({ selectedImage, setSelectedImage }) => {
-  const {
-    formState: { errors },
-    setValue,
-  } = useFormContext();
-
-  const onDrop = useCallback(
-    (acceptedFiles: File[]) => {
-      setValue("image", acceptedFiles);
-      acceptedFiles.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const binaryStr = reader.result;
-          setSelectedImage(binaryStr);
-        };
-        reader.readAsDataURL(file);
-      });
-    },
-    [setSelectedImage, setValue]
-  );
-
-  const { isDragActive, getRootProps, getInputProps } = useDropzone({
-    onDrop,
-  });
+  const { errors, getRootProps, getInputProps, isDragActive } =
+    useDragAndDrop(setSelectedImage);
 
   return (
     <div
