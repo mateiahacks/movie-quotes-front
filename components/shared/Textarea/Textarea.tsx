@@ -3,7 +3,7 @@ import React from "react";
 import { useFormContext } from "react-hook-form";
 import { Props } from "./types";
 
-const Textarea: React.FC<Props> = ({ ...props }) => {
+const Textarea: React.FC<Props> = ({ language, ...props }) => {
   const {
     formState: { errors },
     register,
@@ -14,11 +14,17 @@ const Textarea: React.FC<Props> = ({ ...props }) => {
       <div className="text-sm absolute left-3 top-3 text-text-gray">
         {props.label}:
       </div>
+      {language && (
+        <div className="absolute right-3 top-[0.6rem] text-sm text-text-gray">
+          {language === "en" ? "Eng" : "ქარ"}
+        </div>
+      )}
       <textarea
         {...register(props.name)}
         className={cn(
-          "indent-24 p-2 h-[6rem] flex items-center gap-1 w-full border border-text-gray bg-inherit rounded-md",
-          errors[props.name] && "border-red"
+          "p-2 h-[6rem] flex items-center gap-1 w-full border border-text-gray bg-inherit rounded-md",
+          errors[props.name] && "border-red",
+          language === "en" ? "indent-[8.5rem]" : "indent-[5.5rem]"
         )}
       />
     </div>

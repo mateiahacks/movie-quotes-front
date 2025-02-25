@@ -32,13 +32,37 @@ const MovieForm = () => {
             className="px-6 flex flex-col gap-5"
             onSubmit={handleSubmit(onSubmit)}
           >
-            <Input isPosting={true} name="title_en" label="Movie name" />
-            <Input isPosting={true} name="title_ka" label="ფილმის სახელი" />
-            <Input isPosting={true} name="director_en" label="Director" />
-            <Input isPosting={true} name="director_ka" label="რეჟისორი" />
-            <Textarea name="description_en" label="Description" />
-            <Textarea name="description_ka" label="ფილმის აღწერა" />
-            <Button type="submit" className="w-full">
+            <Input
+              isPosting={true}
+              name="title_en"
+              label="Movie name"
+              language="en"
+            />
+            <Input
+              isPosting={true}
+              name="title_ka"
+              label="ფილმის სახელი"
+              language="ka"
+            />
+            <Input
+              isPosting={true}
+              name="director_en"
+              label="Director"
+              language="en"
+            />
+            <Input
+              isPosting={true}
+              name="director_ka"
+              label="რეჟისორი"
+              language="ka"
+            />
+            <Textarea name="description_en" label="Description" language="ka" />
+            <Textarea
+              name="description_ka"
+              label="ფილმის აღწერა"
+              language="en"
+            />
+            <Button type="submit" className="w-full h-10 text-md">
               Submit
             </Button>
           </form>

@@ -3,6 +3,7 @@ export type InputProps = {
   name: string;
   isPassword?: boolean;
   isPosting?: boolean;
+  language?: string;
 } & HTMLProps<HTMLInputElement>;
 
 export type EyeIconProps = {

@@ -6,6 +6,7 @@ import useInput from "./useInput";
 const Input: React.FC<InputProps> = ({
   isPosting = false,
   isPassword = false,
+  language,
   ...props
 }) => {
   const { t, errors, togglePasswordVisibility, register, type } = useInput(
@@ -16,13 +17,18 @@ const Input: React.FC<InputProps> = ({
     return (
       <div
         className={cn(
-          "h-[2.5rem] flex items-center gap-1 w-full border border-text-gray bg-inherit rounded-md",
+          "h-[2.5rem] flex items-center gap-1 w-full border border-text-gray bg-inherit rounded-md relative",
           errors[props.name] && "border-danger"
         )}
       >
         <div className="text-sm h-full w-fit text-nowrap flex items-center justify-center px-3 text-text-gray">
           {props.label}:
         </div>
+        {language && (
+          <div className="absolute right-3 top-[0.6rem] text-sm text-text-gray">
+            {language === "en" ? "Eng" : "ქარ"}
+          </div>
+        )}
         <input
           {...props}
           {...register(props.name)}
