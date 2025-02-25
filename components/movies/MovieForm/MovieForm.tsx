@@ -1,11 +1,18 @@
 import Image from "next/image";
 import useMovieForm from "./useMovieForm";
 import { FormProvider, SubmitHandler } from "react-hook-form";
-import { Button, Input, Textarea } from "@/components";
+import { Button, DragAndDrop, Input, Textarea } from "@/components";
 import { MovieFormFields } from "@/types";
 
 const MovieForm = () => {
-  const { user, formMethods, handleSubmit } = useMovieForm();
+  const {
+    user,
+    formMethods,
+    handleSubmit,
+    handleUpload,
+    selectedImage,
+    setSelectedImage,
+  } = useMovieForm();
 
   const onSubmit: SubmitHandler<MovieFormFields> = (data: MovieFormFields) => {
     console.log(data);
@@ -61,6 +68,11 @@ const MovieForm = () => {
               name="description_ka"
               label="ფილმის აღწერა"
               language="en"
+            />
+            <DragAndDrop
+              selectedImage={selectedImage}
+              handleUpload={handleUpload}
+              setSelectedImage={setSelectedImage}
             />
             <Button type="submit" className="w-full h-10 text-md">
               Submit

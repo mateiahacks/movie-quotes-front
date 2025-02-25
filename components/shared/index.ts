@@ -11,3 +11,4 @@ export * from "./FakeInput";
 export * from "./FakeInputWrapper";
 export * from "./FormWrapperModal";
 export * from "./Textarea";
+export * from "./DragAndDrop";
