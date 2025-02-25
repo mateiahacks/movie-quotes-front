@@ -4,7 +4,12 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_FILE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export const MovieValidation = z.object({
-  title_en: z.string().min(5, { message: "Title" }),
+  title_en: z.string().nonempty(),
+  title_ka: z.string().nonempty(),
+  director_en: z.string().nonempty(),
+  director_ka: z.string().nonempty(),
+  description_en: z.string().nonempty(),
+  description_ka: z.string().nonempty(),
   image: z
     .any()
     .refine(
