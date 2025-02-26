@@ -1,12 +1,19 @@
 import { Movie } from "@/types";
 import React from "react";
 import { MovieCard } from "../MovieCard";
+import Link from "next/link";
 
 const MovieList: React.FC<{ items: Movie[] }> = ({ items }) => {
   return (
     <div className="flex flex-wrap gap-10">
       {items.map((movie) => (
-        <MovieCard key={movie.id} movie={movie} />
+        <Link
+          href={`/dashboard/movies/${movie.id}`}
+          key={movie.id}
+          className="cursor-pointer"
+        >
+          <MovieCard movie={movie} />
+        </Link>
       ))}
     </div>
   );

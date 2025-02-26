@@ -11,7 +11,7 @@ export type User = {
 
 export type Genre = {
   id: number;
-  name: Translatabl;
+  name: Translatable;
 };
 
 export type Movie = {
@@ -22,6 +22,7 @@ export type Movie = {
   director: Translatable;
   release_date: string;
   quotes: Quote[];
+  genres: Genre[];
 };
 
 export type Quote = {
