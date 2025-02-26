@@ -1,11 +1,11 @@
-import { DashboardLayout } from "@/components";
+import { DashboardLayout, MovieInfo } from "@/components";
 import { useMovie } from "@/hooks";
 import { GetStaticPaths } from "next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import Image from "next/image";
 
 const Movie = () => {
-  const { movie, locale } = useMovie();
+  const { movie, locale, t } = useMovie();
 
   return (
     movie && (
@@ -24,26 +24,7 @@ const Movie = () => {
               height={350}
               className="object-contain w-[50rem] h-[25rem] rounded-lg"
             />
-            <div className="flex flex-col gap-4">
-              <h2 className="text-2xl font-semibold text-text-light">{`${movie.title[locale]} (${movie.release_date})`}</h2>
-              <div className="flex items-center gap-2">
-                {movie.genres.map((genre) => (
-                  <div
-                    key={genre.id}
-                    className="flex gap-2 items-center text-sm font-bold bg-text-gray px-2 py-[0.15rem] pt-1 rounded-sm"
-                  >
-                    {genre.name[locale]}
-                  </div>
-                ))}
-              </div>
-              <div className="flex items-center gap-3">
-                <p className="text-light-blue font-bold">Director:</p>
-                <span className="text-white font-bold">
-                  {movie.director[locale]}
-                </span>
-              </div>
-              <p>{movie.description[locale]}</p>
-            </div>
+            <MovieInfo movie={movie} locale={locale} t={t} />
           </div>
         </div>
       </DashboardLayout>
