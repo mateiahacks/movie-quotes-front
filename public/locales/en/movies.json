@@ -5,5 +5,9 @@
     "search": "Search",
     "drag-and-drop": "Drag & drop your image here or",
     "choose-file": "Choose file",
-    "select-genres": "Select genres"
+    "select-genres": "Select genres",
+    "edit-movie": "Edit movie",
+    "save": "Save",
+    "director": "Director",
+    "movie-description": "Movie description"
 }

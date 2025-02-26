@@ -1,24 +1,54 @@
-import { GET_GENRES_QUERY_KEY } from "@/config";
+import {
+  GET_GENRES_QUERY_KEY,
+  GET_MOVIE_QUERY_KEY,
+  GET_MOVIES_QUERY_KEY,
+} from "@/config";
 import { AuthContext } from "@/contexts";
 import { MovieValidation } from "@/schemas";
-import { createMovie, getGenres } from "@/services";
-import { Genre } from "@/types";
+import { createMovie, getGenres, updateMovie } from "@/services";
+import { Genre, Movie } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChangeEvent, useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-export default function useMovieForm(toggleShowForm: () => void) {
+type SingleFormField =
+  | "title_en"
+  | "title_ka"
+  | "release_date"
+  | "director_en"
+  | "director_ka"
+  | "description_en"
+  | "description_ka";
+
+export default function useMovieForm(
+  toggleShowForm: () => void,
+  movie?: Movie
+) {
   const { t } = useTranslation("movies");
   const { user } = useContext(AuthContext);
-  const [selectedImage, setSelectedImage] = useState("");
-  const [selectedGenres, setSelectedGenres] = useState<Genre[]>([]);
+  const [selectedImage, setSelectedImage] = useState(movie ? movie.image : "");
+  const [selectedGenres, setSelectedGenres] = useState<Genre[]>(
+    movie ? movie.genres : []
+  );
+  const queryClient = useQueryClient();
 
   const formMethods = useForm({
     resolver: zodResolver(MovieValidation),
     mode: "all",
     reValidateMode: "onChange",
+    defaultValues: movie
+      ? {
+          title_en: movie.title.en,
+          title_ka: movie.title.ka,
+          release_date: movie.release_date,
+          director_en: movie.director.ka,
+          director_ka: movie.director.ka,
+          description_en: movie.description.en,
+          description_ka: movie.description.ka,
+        }
+      : {},
   });
 
   const { data: genresResponse } = useQuery({
@@ -29,8 +59,13 @@ export default function useMovieForm(toggleShowForm: () => void) {
   const { handleSubmit, register } = formMethods;
 
   const { isPending, mutate } = useMutation({
-    mutationFn: (data: FormData) => createMovie(data),
+    mutationFn: (data: FormData) =>
+      movie ? updateMovie(movie.id, data) : createMovie(data),
     onSuccess: () => {
+      if (movie) {
+        queryClient.invalidateQueries({ queryKey: [GET_MOVIE_QUERY_KEY] });
+      }
+      queryClient.invalidateQueries({ queryKey: [GET_MOVIES_QUERY_KEY] });
       toggleShowForm();
     },
   });
@@ -54,7 +89,7 @@ export default function useMovieForm(toggleShowForm: () => void) {
     if (!event.target.files) {
       return;
     }
-    register(event.target.name).onChange(event);
+    register(event.target.name as SingleFormField).onChange(event);
     const file = event?.target.files[0];
     setSelectedImage(URL.createObjectURL(file));
   };

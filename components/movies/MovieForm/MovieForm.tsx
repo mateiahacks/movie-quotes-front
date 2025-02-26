@@ -2,12 +2,13 @@ import Image from "next/image";
 import useMovieForm from "./useMovieForm";
 import { FormProvider, SubmitHandler } from "react-hook-form";
 import { Button, DragAndDrop, Input, Loader, Textarea } from "@/components";
-import { MovieFormFields } from "@/types";
+import { Movie, MovieFormFields } from "@/types";
 import { GenreSelect } from "../GenreSelect";
 import { objectToFormData } from "@/helpers";
 
-const MovieForm: React.FC<{ toggleShowForm: () => void }> = ({
+const MovieForm: React.FC<{ toggleShowForm: () => void; movie?: Movie }> = ({
   toggleShowForm,
+  movie,
 }) => {
   const {
     user,
@@ -23,7 +24,7 @@ const MovieForm: React.FC<{ toggleShowForm: () => void }> = ({
     createMovie,
     isLoading,
     t,
-  } = useMovieForm(toggleShowForm);
+  } = useMovieForm(toggleShowForm, movie);
 
   const onSubmit: SubmitHandler<MovieFormFields> = (data: MovieFormFields) => {
     const result = {
@@ -40,7 +41,7 @@ const MovieForm: React.FC<{ toggleShowForm: () => void }> = ({
         ka: data.director_ka,
       },
       release_date: data.release_date,
-      image: data.image[0],
+      image: data.image ? data.image[0] : null,
       genres: selectedGenres,
     };
     createMovie(objectToFormData(result));
@@ -50,7 +51,9 @@ const MovieForm: React.FC<{ toggleShowForm: () => void }> = ({
     user && (
       <div className="w-full">
         <div className="h-16 border-b border-[#EFEFEF33] flex items-center justify-center w-full mb-5">
-          <h2 className="text-xl font-bold">{t("add-movie")}</h2>
+          <h2 className="text-xl font-bold">
+            {movie ? t("edit-movie") : t("add-movie")}
+          </h2>
         </div>
         <div className="flex gap-7 items-center cursor-pointer w-48 px-6 mb-6">
           <Image
@@ -110,7 +113,7 @@ const MovieForm: React.FC<{ toggleShowForm: () => void }> = ({
               setSelectedImage={setSelectedImage}
             />
             <Button type="submit" className="w-full h-10 text-md">
-              {isLoading ? <Loader /> : t("add-movie")}
+              {isLoading ? <Loader /> : movie ? t("save") : t("add-movie")}
             </Button>
           </form>
         </FormProvider>
