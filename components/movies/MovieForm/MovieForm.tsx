@@ -2,12 +2,13 @@ import Image from "next/image";
 import useMovieForm from "./useMovieForm";
 import { FormProvider, SubmitHandler } from "react-hook-form";
 import { Button, DragAndDrop, Input, Loader, Textarea } from "@/components";
-import { MovieFormFields } from "@/types";
+import { Movie, MovieFormFields } from "@/types";
 import { GenreSelect } from "../GenreSelect";
 import { objectToFormData } from "@/helpers";
 
-const MovieForm: React.FC<{ toggleShowForm: () => void }> = ({
+const MovieForm: React.FC<{ toggleShowForm: () => void; movie?: Movie }> = ({
   toggleShowForm,
+  movie,
 }) => {
   const {
     user,
@@ -23,7 +24,7 @@ const MovieForm: React.FC<{ toggleShowForm: () => void }> = ({
     createMovie,
     isLoading,
     t,
-  } = useMovieForm(toggleShowForm);
+  } = useMovieForm(toggleShowForm, movie);
 
   const onSubmit: SubmitHandler<MovieFormFields> = (data: MovieFormFields) => {
     const result = {
@@ -40,7 +41,7 @@ const MovieForm: React.FC<{ toggleShowForm: () => void }> = ({
         ka: data.director_ka,
       },
       release_date: data.release_date,
-      image: data.image[0],
+      image: data.image ? data.image[0] : null,
       genres: selectedGenres,
     };
     createMovie(objectToFormData(result));

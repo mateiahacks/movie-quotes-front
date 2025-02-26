@@ -11,20 +11,7 @@ export const MovieValidation = z.object({
   director_ka: z.string().nonempty(),
   description_en: z.string().nonempty(),
   description_ka: z.string().nonempty(),
-  image: z
-    .any()
-    .refine(
-      (files) =>
-        files &&
-        (files?.length === 0 ||
-          ACCEPTED_FILE_TYPES.includes(files[0]?.type as never)),
-      "Invalid file type. Only JPEG, PNG, and WEBP are allowed."
-    )
-    .refine(
-      (files) =>
-        files && (files?.length === 0 || files[0]?.size <= MAX_FILE_SIZE),
-      "File must be less than 5MB"
-    ),
+  image: z.any(),
 });
 
 export const RegisterValidation = z

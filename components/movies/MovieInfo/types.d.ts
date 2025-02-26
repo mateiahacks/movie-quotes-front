@@ -6,4 +6,5 @@ export type Props = {
   t: function;
   isDeleting: boolean;
   deleteMovie: function;
+  toggleShowEditForm: () => void;
 };

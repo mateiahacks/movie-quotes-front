@@ -17,7 +17,7 @@ export const getGenres = async (): Promise<AxiosResponse<Genre[]>> => {
 export const createMovie = async (data: FormData): Promise<AxiosResponse> => {
   return await axios.post("/api/movies", data);
 };
-export const update = async (
+export const updateMovie = async (
   id: number,
   data: FormData
 ): Promise<AxiosResponse> => {

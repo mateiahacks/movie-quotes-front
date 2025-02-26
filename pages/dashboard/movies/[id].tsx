@@ -1,15 +1,31 @@
-import { DashboardLayout, MovieInfo } from "@/components";
+import {
+  DashboardLayout,
+  FormWrapperModal,
+  MovieForm,
+  MovieInfo,
+} from "@/components";
 import { useMovie } from "@/hooks";
 import { GetStaticPaths } from "next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import Image from "next/image";
 
 const Movie = () => {
-  const { movie, locale, t, deleteMovie, isDeleting } = useMovie();
+  const {
+    movie,
+    locale,
+    t,
+    deleteMovie,
+    isDeleting,
+    toggleShowEditForm,
+    showEditForm,
+  } = useMovie();
 
   return (
     movie && (
       <DashboardLayout>
+        <FormWrapperModal show={showEditForm} toggleShow={toggleShowEditForm}>
+          <MovieForm toggleShowForm={toggleShowEditForm} movie={movie} />
+        </FormWrapperModal>
         <div className="mt-6 ml-10 space-y-10 mb-20 md:pr-64">
           <h2 className="text-xl font-semibold">Movie description</h2>
           <div className="flex gap-5">
@@ -30,6 +46,7 @@ const Movie = () => {
               t={t}
               deleteMovie={deleteMovie}
               isDeleting={isDeleting}
+              toggleShowEditForm={toggleShowEditForm}
             />
           </div>
         </div>
