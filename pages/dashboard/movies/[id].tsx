@@ -28,7 +28,7 @@ const Movie = () => {
         </FormWrapperModal>
         <div className="mt-6 ml-10 space-y-10 mb-20 md:pr-64">
           <h2 className="text-xl font-semibold">{t("movie-description")}</h2>
-          <div className="flex gap-5">
+          <div className="md:flex gap-5">
             <Image
               alt="movie-image"
               src={
@@ -38,7 +38,7 @@ const Movie = () => {
               }
               width={800}
               height={350}
-              className="object-contain w-[50rem] h-[25rem] rounded-lg"
+              className="object-contain w-[50rem] h-[12rem] md:h-[25rem] rounded-lg"
             />
             <MovieInfo
               movie={movie}
