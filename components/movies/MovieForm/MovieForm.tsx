@@ -1,11 +1,14 @@
 import Image from "next/image";
 import useMovieForm from "./useMovieForm";
 import { FormProvider, SubmitHandler } from "react-hook-form";
-import { Button, DragAndDrop, Input, Textarea } from "@/components";
+import { Button, DragAndDrop, Input, Loader, Textarea } from "@/components";
 import { MovieFormFields } from "@/types";
 import { GenreSelect } from "../GenreSelect";
+import { objectToFormData } from "@/helpers";
 
-const MovieForm = () => {
+const MovieForm: React.FC<{ toggleShowForm: () => void }> = ({
+  toggleShowForm,
+}) => {
   const {
     user,
     formMethods,
@@ -17,17 +20,37 @@ const MovieForm = () => {
     selectedGenres,
     handleGenreRemove,
     handleGenreSelect,
-  } = useMovieForm();
+    createMovie,
+    isLoading,
+    t,
+  } = useMovieForm(toggleShowForm);
 
   const onSubmit: SubmitHandler<MovieFormFields> = (data: MovieFormFields) => {
-    console.log(data);
+    const result = {
+      title: {
+        en: data.title_en,
+        ka: data.title_ka,
+      },
+      description: {
+        en: data.description_en,
+        ka: data.description_ka,
+      },
+      director: {
+        en: data.director_en,
+        ka: data.director_ka,
+      },
+      release_date: data.release_date,
+      image: data.image[0],
+      genres: selectedGenres,
+    };
+    createMovie(objectToFormData(result));
   };
 
   return (
     user && (
       <div className="w-full">
-        <div className="h-16 border-b border-[#EFEFEF33] flex items-center justify-center w-full mb-6">
-          <h2 className="text-xl font-bold">Add form</h2>
+        <div className="h-16 border-b border-[#EFEFEF33] flex items-center justify-center w-full mb-5">
+          <h2 className="text-xl font-bold">{t("add-movie")}</h2>
         </div>
         <div className="flex gap-7 items-center cursor-pointer w-48 px-6 mb-6">
           <Image
@@ -62,6 +85,7 @@ const MovieForm = () => {
               handleRemove={handleGenreRemove}
               handleSelect={handleGenreSelect}
             />
+            <Input isPosting={true} name="release_date" label="წელი/year" />
             <Input
               isPosting={true}
               name="director_en"
@@ -86,7 +110,7 @@ const MovieForm = () => {
               setSelectedImage={setSelectedImage}
             />
             <Button type="submit" className="w-full h-10 text-md">
-              Submit
+              {isLoading ? <Loader /> : t("add-movie")}
             </Button>
           </form>
         </FormProvider>

@@ -4,7 +4,7 @@ import { cn } from "@/helpers";
 import useDragAndDrop from "./useDragAndDrop";
 
 const DragAndDrop: React.FC<Props> = ({ selectedImage, setSelectedImage }) => {
-  const { errors, getRootProps, getInputProps, isDragActive } =
+  const { errors, getRootProps, getInputProps, isDragActive, t } =
     useDragAndDrop(setSelectedImage);
 
   return (
@@ -16,7 +16,7 @@ const DragAndDrop: React.FC<Props> = ({ selectedImage, setSelectedImage }) => {
       {...getRootProps()}
     >
       {isDragActive && (
-        <div className="w-96 h-36 object-contain bg-text-gray">active</div>
+        <div className="w-96 h-36 object-contain bg-text-gray"></div>
       )}
       {selectedImage && (
         <Image
@@ -31,10 +31,10 @@ const DragAndDrop: React.FC<Props> = ({ selectedImage, setSelectedImage }) => {
         className={cn("flex gap-5 items-center", selectedImage && "flex-col")}
       >
         <div>
-          <p>Drag & drop your image here</p>
+          <p className="text-sm md:text-md">{t("drag-and-drop")}</p>
         </div>
-        <div className="bg-purple p-2 rounded-sm hover:bg-purple-700 cursor-pointer">
-          Choose file
+        <div className="bg-purple p-2 rounded-sm hover:bg-purple-700 cursor-pointer text-sm md:text-md">
+          {t("choose-file")}
         </div>
         <input
           type="file"

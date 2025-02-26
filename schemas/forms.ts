@@ -1,11 +1,12 @@
 import * as z from "zod";
 
 const MAX_FILE_SIZE = Number(process.env.MAX_FILE_SIZE);
-const ACCEPTED_FILE_TYPES = process.env.ACCEPTED_FILE_TYPES?.split(",") ?? [];
+const ACCEPTED_FILE_TYPES = process.env.ACCEPTED_FILE_TYPES ?? [];
 
 export const MovieValidation = z.object({
   title_en: z.string().nonempty(),
   title_ka: z.string().nonempty(),
+  release_date: z.string().nonempty(),
   director_en: z.string().nonempty(),
   director_ka: z.string().nonempty(),
   description_en: z.string().nonempty(),

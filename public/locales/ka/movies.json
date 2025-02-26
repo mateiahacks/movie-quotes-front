@@ -1,4 +1,9 @@
 {
     "my-list-of-movies": "ჩემი ფილმების სია",
-    "total": "სულ"
+    "total": "სულ",
+    "add-movie": "დაამატე ფილმი",
+    "search": "ძებნა",
+    "drag-and-drop": "ჩააგდე სურათი ხელით ან",
+    "choose-file": "აირჩიე ფაილი",
+    "select-genres": "აირჩიე ჟანრები"
 }
