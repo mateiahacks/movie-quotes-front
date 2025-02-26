@@ -17,7 +17,17 @@ export const getGenres = async (): Promise<AxiosResponse<Genre[]>> => {
 export const createMovie = async (data: FormData): Promise<AxiosResponse> => {
   return await axios.post("/api/movies", data);
 };
+export const update = async (
+  id: number,
+  data: FormData
+): Promise<AxiosResponse> => {
+  return await axios.post(`/api/movies/${id}`, data);
+};
 
 export const getMovie = async (id: number): Promise<AxiosResponse<Movie>> => {
   return await axios.get(`/api/movies/${id}`).then((res) => res.data);
+};
+
+export const deleteMovie = async (id: number): Promise<AxiosResponse> => {
+  return await axios.delete(`/api/movies/${id}`);
 };

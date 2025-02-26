@@ -1,8 +1,13 @@
-import { PencilIcon, TrashIcon } from "@/components/icons";
+import { PencilIcon, TrashIcon, Loader } from "@/components";
 import React from "react";
 import { Props } from "./types";
 
-const MovieInfo: React.FC<Props> = ({ movie, locale }) => {
+const MovieInfo: React.FC<Props> = ({
+  movie,
+  locale,
+  isDeleting,
+  deleteMovie,
+}) => {
   return (
     <div className="flex flex-col gap-4 w-[30rem]">
       <div className="w-full flex items-center justify-between">
@@ -12,8 +17,11 @@ const MovieInfo: React.FC<Props> = ({ movie, locale }) => {
             <PencilIcon />
           </div>
           <div className="w-[0.0625rem] bg-text-gray absolute-center h-1/3"></div>
-          <div className="w-full h-full flex items-center justify-center cursor-pointer">
-            <TrashIcon />
+          <div
+            className="w-full h-full flex items-center justify-center cursor-pointer"
+            onClick={deleteMovie}
+          >
+            {isDeleting ? <Loader /> : <TrashIcon />}
           </div>
         </div>
       </div>

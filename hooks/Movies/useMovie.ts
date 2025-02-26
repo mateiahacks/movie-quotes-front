@@ -1,11 +1,11 @@
 import { GET_MOVIE_QUERY_KEY } from "@/config";
-import { getMovie } from "@/services";
-import { useQuery } from "@tanstack/react-query";
+import { deleteMovie, getMovie } from "@/services";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 
 export default function useMovie() {
-  const { query, locale } = useRouter();
+  const { query, locale, push } = useRouter();
   const { t } = useTranslation();
 
   const { data: response } = useQuery({
@@ -13,10 +13,19 @@ export default function useMovie() {
     queryKey: [GET_MOVIE_QUERY_KEY],
   });
 
+  const { mutate, isPending: isDeleting } = useMutation({
+    mutationFn: () => deleteMovie(Number(query.id)),
+    onSuccess: () => {
+      push("/dashboard/movies");
+    },
+  });
+
   return {
     query,
     movie: response?.data,
     locale: locale ?? "en",
+    deleteMovie: mutate,
+    isDeleting,
     t,
   };
 }

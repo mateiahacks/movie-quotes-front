@@ -5,7 +5,7 @@ import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import Image from "next/image";
 
 const Movie = () => {
-  const { movie, locale, t } = useMovie();
+  const { movie, locale, t, deleteMovie, isDeleting } = useMovie();
 
   return (
     movie && (
@@ -24,7 +24,13 @@ const Movie = () => {
               height={350}
               className="object-contain w-[50rem] h-[25rem] rounded-lg"
             />
-            <MovieInfo movie={movie} locale={locale} t={t} />
+            <MovieInfo
+              movie={movie}
+              locale={locale}
+              t={t}
+              deleteMovie={deleteMovie}
+              isDeleting={isDeleting}
+            />
           </div>
         </div>
       </DashboardLayout>
