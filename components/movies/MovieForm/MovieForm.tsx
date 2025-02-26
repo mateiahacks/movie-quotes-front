@@ -51,7 +51,9 @@ const MovieForm: React.FC<{ toggleShowForm: () => void; movie?: Movie }> = ({
     user && (
       <div className="w-full">
         <div className="h-16 border-b border-[#EFEFEF33] flex items-center justify-center w-full mb-5">
-          <h2 className="text-xl font-bold">{t("add-movie")}</h2>
+          <h2 className="text-xl font-bold">
+            {movie ? t("edit-movie") : t("add-movie")}
+          </h2>
         </div>
         <div className="flex gap-7 items-center cursor-pointer w-48 px-6 mb-6">
           <Image
@@ -111,7 +113,7 @@ const MovieForm: React.FC<{ toggleShowForm: () => void; movie?: Movie }> = ({
               setSelectedImage={setSelectedImage}
             />
             <Button type="submit" className="w-full h-10 text-md">
-              {isLoading ? <Loader /> : t("add-movie")}
+              {isLoading ? <Loader /> : movie ? t("save") : t("add-movie")}
             </Button>
           </form>
         </FormProvider>

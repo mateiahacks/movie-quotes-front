@@ -5,5 +5,9 @@
     "search": "ძებნა",
     "drag-and-drop": "ჩააგდე სურათი ხელით ან",
     "choose-file": "აირჩიე ფაილი",
-    "select-genres": "აირჩიე ჟანრები"
+    "select-genres": "აირჩიე ჟანრები",
+    "edit-movie": "ფილმის რედაქტირება",
+    "save": "შენახვა",
+    "director": "რეჟისორი",
+    "movie-description": "ფილმის აღწერა"
 }

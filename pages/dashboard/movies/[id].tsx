@@ -27,7 +27,7 @@ const Movie = () => {
           <MovieForm toggleShowForm={toggleShowEditForm} movie={movie} />
         </FormWrapperModal>
         <div className="mt-6 ml-10 space-y-10 mb-20 md:pr-64">
-          <h2 className="text-xl font-semibold">Movie description</h2>
+          <h2 className="text-xl font-semibold">{t("movie-description")}</h2>
           <div className="flex gap-5">
             <Image
               alt="movie-image"

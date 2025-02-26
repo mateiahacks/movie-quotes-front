@@ -7,7 +7,7 @@ import useToggle from "../useToggle";
 
 export default function useMovie() {
   const { query, locale, push } = useRouter();
-  const { t } = useTranslation();
+  const { t } = useTranslation("movies");
   const [showEditForm, toggleShowEditForm] = useToggle(false);
 
   const { data: response } = useQuery({

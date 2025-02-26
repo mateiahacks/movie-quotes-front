@@ -8,6 +8,7 @@ const MovieInfo: React.FC<Props> = ({
   isDeleting,
   deleteMovie,
   toggleShowEditForm,
+  t,
 }) => {
   return (
     <div className="flex flex-col gap-4 w-[30rem]">
@@ -40,7 +41,7 @@ const MovieInfo: React.FC<Props> = ({
         ))}
       </div>
       <div className="flex items-center gap-3">
-        <p className="text-light-blue font-bold">Director:</p>
+        <p className="text-light-blue font-bold">{t("director")}:</p>
         <span className="text-white font-bold">{movie.director[locale]}</span>
       </div>
       <p>{movie.description[locale]}</p>
