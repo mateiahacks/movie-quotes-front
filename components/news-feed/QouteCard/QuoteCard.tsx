@@ -21,14 +21,14 @@ const QuoteCard: React.FC<{ quote: Quote }> = ({ quote }) => {
         <p>{quote.user.name}</p>
       </div>
       <p>{`“${quote.content[locale ?? "en"]}”movie- ${
-        quote.movie.title[locale ?? "en"]
-      }. (${quote.movie.release_date})`}</p>
+        quote.movie?.title[locale ?? "en"]
+      }. (${quote.movie?.release_date})`}</p>
       <Image
         alt={"movie" + quote.id}
         src={
           quote.image
             ? quote.image
-            : `https://picsum.photos/id/${quote.movie.id * 8}/200/300`
+            : `https://picsum.photos/id/${quote.id * 8}/200/300`
         }
         width={400}
         height={400}
