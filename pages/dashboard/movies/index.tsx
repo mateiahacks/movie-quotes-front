@@ -16,7 +16,7 @@ const Movies = () => {
       <FormWrapperModal show={showMovieForm} toggleShow={toggleShowMovieForm}>
         <MovieForm toggleShowForm={toggleShowMovieForm} />
       </FormWrapperModal>
-      <div className="mt-6 ml-10 space-y-10 mb-20 md:pr-64">
+      <div className="flex flex-col items-center gap-6 absolute-center-x overflow-auto no-scrollbar w-screen bg-[#191725] pb-10">
         <MoviePageHeader
           t={t}
           movieCount={movies.length}

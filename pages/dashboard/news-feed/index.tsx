@@ -7,7 +7,7 @@ const Quotes = () => {
 
   return (
     <DashboardLayout>
-      <div className="flex flex-col gap-6 absolute-center-x max-h-[50rem] overflow-auto no-scrollbar">
+      <div className="flex flex-col items-center gap-6 absolute-center-x overflow-auto no-scrollbar w-screen bg-[#191725] px-5 md:px-0 pb-10">
         {qoutes.map((qoute) => (
           <QuoteCard key={qoute.id} quote={qoute} />
         ))}

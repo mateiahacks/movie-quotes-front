@@ -4,8 +4,8 @@ import { DashboardSidebar } from "../DashboardSidebar";
 
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   return (
-    <div className="flex w-full min-h-[100vh] bg-[#191725] text-white relative">
-      <div className="hidden md:block w-1/6 mt-20">
+    <div className="flex w-full min-h-[100vh] bg-[#191725] text-white">
+      <div className="md:fixed hidden md:block w-1/6 mt-20 z-10">
         <DashboardSidebar />
       </div>
       <div className="w-5/6 mt-20">{children}</div>

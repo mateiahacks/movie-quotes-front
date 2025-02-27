@@ -13,7 +13,7 @@ const MoviePageHeader: React.FC<Props> = ({
   const { handleSearch } = useMovieSearch();
 
   return (
-    <div className="w-full flex items-center justify-between">
+    <div className="flex items-center justify-between w-2/3">
       <h2 className="text-lg font-semibold">{`${t("my-list-of-movies")} (${t(
         "total"
       )} ${movieCount})`}</h2>
