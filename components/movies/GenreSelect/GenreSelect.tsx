@@ -24,7 +24,7 @@ const GenreSelect: React.FC<Props> = ({
             key={genre.id}
             className="flex gap-2 items-center text-xs bg-text-gray px-2 py-[0.15rem] pb-[0.20rem]"
           >
-            <p>{genre.name[locale]}</p>
+            <p>{genre.name[locale ?? "en"]}</p>
             <XIcon
               className="w-2 h-2 mt-[0.05rem]"
               onClick={(e: Event) => {
@@ -46,7 +46,7 @@ const GenreSelect: React.FC<Props> = ({
               className="px-4 py-2 hover:bg-background-dark cursor-pointer"
               onClick={() => handleSelect(genre)}
             >
-              <p>{genre.name[locale]}</p>
+              <p>{genre.name[locale ?? "en"]}</p>
             </div>
           ))}
         </div>
