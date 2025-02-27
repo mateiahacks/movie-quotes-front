@@ -5,3 +5,4 @@ export * from "./Landing";
 export * from "./Verify";
 export * from "./Profile";
 export * from "./Movies";
+export * from "./Qoutes";

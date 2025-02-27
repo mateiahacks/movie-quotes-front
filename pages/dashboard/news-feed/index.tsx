@@ -1,10 +1,17 @@
-import { DashboardLayout } from "@/components";
+import { DashboardLayout, QuoteCard } from "@/components";
+import { useQoutes } from "@/hooks";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 const Quotes = () => {
+  const { qoutes } = useQoutes();
+
   return (
     <DashboardLayout>
-      <div>Quotes</div>
+      <div className="flex flex-col gap-6 absolute-center-x max-h-[50rem] overflow-auto no-scrollbar">
+        {qoutes.map((qoute) => (
+          <QuoteCard key={qoute.id} quote={qoute} />
+        ))}
+      </div>
     </DashboardLayout>
   );
 };

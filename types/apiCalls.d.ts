@@ -28,7 +28,18 @@ export type Movie = {
 export type Quote = {
   id: number;
   movie_id: number;
+  created_at: string;
   content: Translatable;
+  likes_count: number;
+  comments: Comment[];
+  movie: Movie;
+  image: string;
+  user: User;
+};
+
+export type Comment = {
+  id: number;
+  content: string;
 };
 
 export type ResetPasswordDto = {
