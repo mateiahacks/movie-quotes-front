@@ -33,7 +33,7 @@ const Quotes = () => {
         toggleShow={toggleShowQuoteForm}
         className="overflow-visible"
       >
-        <QuoteForm />
+        <QuoteForm toggleShowForm={toggleShowQuoteForm} />
       </FormWrapperModal>
       <InfiniteScroll
         dataLength={pages.map((e) => e.data.data).flat().length}

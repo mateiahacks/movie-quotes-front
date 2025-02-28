@@ -2,17 +2,22 @@ import React from "react";
 import { Props } from "./types";
 import { LangArrow, VideoIcon } from "@/components";
 import useChooseMovie from "./useChooseMovie";
+import { cn } from "@/helpers";
 
 const ChooseMovie: React.FC<Props> = ({
   movies,
   selectedMovie,
   setSelectedMovie,
 }) => {
-  const { locale, ref, showDropdown, toggleShowDropdown } = useChooseMovie();
+  const { locale, ref, showDropdown, toggleShowDropdown, hasError } =
+    useChooseMovie();
 
   return (
     <div
-      className="flex items-center justify-between h-[4rem] px-4 relative bg-black rounded-md cursor-pointer"
+      className={cn(
+        "flex items-center justify-between h-[4rem] px-4 relative bg-black rounded-md cursor-pointer",
+        hasError && "border border-red"
+      )}
       onClick={toggleShowDropdown}
     >
       <div className="flex items-center gap-3">

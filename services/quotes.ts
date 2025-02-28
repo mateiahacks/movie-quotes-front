@@ -7,3 +7,7 @@ export const getQuotes = async (
 ): Promise<AxiosResponse> => {
   return await axios.get(`/api/quotes`, { params: filters });
 };
+
+export const createQuote = async (data: FormData): Promise<AxiosResponse> => {
+  return await axios.post("/api/quotes", data);
+};

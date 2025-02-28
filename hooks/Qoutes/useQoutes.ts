@@ -1,7 +1,7 @@
 import { GET_QOUTES_QUERY_KEY } from "@/config";
 import { getQuotes } from "@/services";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "next-i18next";
 import useToggle from "../useToggle";
 import { useRef } from "react";
 import useClickAway from "../useClickAway";

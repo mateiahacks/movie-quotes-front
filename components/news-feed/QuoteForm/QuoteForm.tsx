@@ -2,10 +2,14 @@ import Image from "next/image";
 import useQuoteForm from "./useQuoteForm";
 import { FormProvider, SubmitHandler } from "react-hook-form";
 import { QuoteFormFields } from "@/types";
-import { Button, DragAndDrop, Textarea } from "@/components/shared";
+import { Button, DragAndDrop, Loader, Textarea } from "@/components";
 import { ChooseMovie } from "../ChooseMovie";
+import React from "react";
+import { objectToFormData } from "@/helpers";
 
-const QuoteForm = () => {
+const QuoteForm: React.FC<{ toggleShowForm: () => void }> = ({
+  toggleShowForm,
+}) => {
   const {
     user,
     formMethods,
@@ -16,10 +20,26 @@ const QuoteForm = () => {
     movies,
     selectedMovie,
     setSelectedMovie,
-  } = useQuoteForm();
+    isPending,
+    createOrUpdateQuote,
+    setError,
+  } = useQuoteForm(toggleShowForm);
 
   const onSubmit: SubmitHandler<QuoteFormFields> = (data: QuoteFormFields) => {
-    console.log(data);
+    if (!selectedMovie) {
+      setError("movie", { message: "Select movie" });
+      return;
+    }
+    const result = {
+      content: {
+        en: data.content_en,
+        ka: data.content_ka,
+      },
+      movie_id: selectedMovie?.id,
+      image: data.image ? data.image[0] : null,
+    };
+
+    createOrUpdateQuote(objectToFormData(result));
   };
 
   return (
@@ -66,7 +86,7 @@ const QuoteForm = () => {
               setSelectedMovie={setSelectedMovie}
             />
             <Button type="submit" className="w-full h-10 text-md">
-              Post
+              {isPending ? <Loader /> : "Post"}
             </Button>
           </form>
         </FormProvider>
