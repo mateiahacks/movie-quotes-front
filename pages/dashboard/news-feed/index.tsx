@@ -35,7 +35,7 @@ const Quotes = () => {
           <div className="flex items-center gap-5 w-full md:w-[52rem]">
             <div className="flex -mb-5 md:mb-0 gap-3 cursor-pointer md:bg-grayish-blue rounded-md w-full items-center px-4 h-[5rem] md:h-[2.4rem]">
               <EditIcon />
-              <p className="mt-1">Write new quote</p>
+              <p className="mt-1">{t("write-new-quote")}</p>
             </div>
             {!showSearch && (
               <div
@@ -54,7 +54,7 @@ const Quotes = () => {
                 </div>
                 <input
                   type="text"
-                  placeholder="Enter @ to search movies, Enter # to search quotes "
+                  placeholder={t("search-placeholder")}
                   className="h-[2.4rem] border-b border-light-gray bg-inherit outline-none w-full"
                   autoFocus
                   onChange={handleSearch}
@@ -80,7 +80,11 @@ export default Quotes;
 export async function getStaticProps({ locale }: { locale: string }) {
   return {
     props: {
-      ...(await serverSideTranslations(locale, ["profile", "landing"])),
+      ...(await serverSideTranslations(locale, [
+        "news-feed",
+        "profile",
+        "landing",
+      ])),
     },
   };
 }
