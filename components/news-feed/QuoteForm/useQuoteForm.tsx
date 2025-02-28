@@ -1,4 +1,8 @@
-import { GET_MOVIES_QUERY_KEY, GET_QOUTES_QUERY_KEY } from "@/config";
+import {
+  GET_MOVIE_QUERY_KEY,
+  GET_MOVIES_QUERY_KEY,
+  GET_QOUTES_QUERY_KEY,
+} from "@/config";
 import { AuthContext } from "@/contexts";
 import { QuoteValidation } from "@/schemas";
 import { createQuote, getMovies } from "@/services";
@@ -34,6 +38,7 @@ export default function useQuoteForm(toggleShowForm: () => void) {
     mutationFn: (data: FormData) => createQuote(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [GET_QOUTES_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: [GET_MOVIE_QUERY_KEY] });
       toggleShowForm();
     },
   });

@@ -1,14 +1,15 @@
 import Image from "next/image";
 import useQuoteForm from "./useQuoteForm";
 import { FormProvider, SubmitHandler } from "react-hook-form";
-import { QuoteFormFields } from "@/types";
+import { Movie, QuoteFormFields } from "@/types";
 import { Button, DragAndDrop, Loader, Textarea } from "@/components";
 import { ChooseMovie } from "../ChooseMovie";
 import React from "react";
 import { objectToFormData } from "@/helpers";
 
-const QuoteForm: React.FC<{ toggleShowForm: () => void }> = ({
+const QuoteForm: React.FC<{ toggleShowForm: () => void; movie?: Movie }> = ({
   toggleShowForm,
+  movie,
 }) => {
   const {
     user,
@@ -26,7 +27,7 @@ const QuoteForm: React.FC<{ toggleShowForm: () => void }> = ({
   } = useQuoteForm(toggleShowForm);
 
   const onSubmit: SubmitHandler<QuoteFormFields> = (data: QuoteFormFields) => {
-    if (!selectedMovie) {
+    if (!selectedMovie && !movie) {
       setError("movie", { message: "Select movie" });
       return;
     }
@@ -35,7 +36,7 @@ const QuoteForm: React.FC<{ toggleShowForm: () => void }> = ({
         en: data.content_en,
         ka: data.content_ka,
       },
-      movie_id: selectedMovie?.id,
+      movie_id: movie ? movie.id : selectedMovie?.id,
       image: data.image ? data.image[0] : null,
     };
 
@@ -80,11 +81,13 @@ const QuoteForm: React.FC<{ toggleShowForm: () => void }> = ({
               setSelectedImage={setSelectedImage}
               selectedImage={selectedImage}
             />
-            <ChooseMovie
-              movies={movies}
-              selectedMovie={selectedMovie}
-              setSelectedMovie={setSelectedMovie}
-            />
+            {!movie && (
+              <ChooseMovie
+                movies={movies}
+                selectedMovie={selectedMovie}
+                setSelectedMovie={setSelectedMovie}
+              />
+            )}
             <Button type="submit" className="w-full h-10 text-md">
               {isPending ? <Loader /> : "Post"}
             </Button>
