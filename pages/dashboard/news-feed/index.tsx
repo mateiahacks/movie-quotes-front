@@ -28,7 +28,11 @@ const Quotes = () => {
 
   return (
     <DashboardLayout>
-      <FormWrapperModal show={showQuoteForm} toggleShow={toggleShowQuoteForm}>
+      <FormWrapperModal
+        show={showQuoteForm}
+        toggleShow={toggleShowQuoteForm}
+        className="overflow-visible"
+      >
         <QuoteForm />
       </FormWrapperModal>
       <InfiniteScroll

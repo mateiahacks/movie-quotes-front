@@ -17,3 +17,4 @@ export { default as TrashIcon } from "./TrashIcon";
 export { default as CommentIcon } from "./CommentIcon";
 export { default as HeartIcon } from "./HeartIcon";
 export { default as EditIcon } from "./EditIcon";
+export { default as VideoIcon } from "./VideoIcon";
