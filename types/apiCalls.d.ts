@@ -46,3 +46,9 @@ export type ResetPasswordDto = {
   emai: string;
   token: string;
 } & ResetPasswordFormFields;
+
+export type QuoteFilter = {
+  "filter[move.title]"?: string;
+  "filter[content]"?: string;
+  page?: number;
+};

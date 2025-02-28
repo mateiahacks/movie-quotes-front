@@ -7,7 +7,7 @@ const QuoteCard: React.FC<{ quote: Quote }> = ({ quote }) => {
   const { locale } = useRouter();
 
   return (
-    <div className="bg-background-dark p-4 w-fit flex flex-col gap-6 rounded-lg">
+    <div className="bg-background-dark p-4 w-fit md:w-[52rem] flex flex-col gap-6 rounded-lg">
       <div className="flex items-center gap-4">
         <Image
           alt="profile"
