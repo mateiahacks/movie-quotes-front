@@ -13,6 +13,7 @@ const Quotes = () => {
     showSearch,
     toggleShowSearch,
     searchRef,
+    handleSearch,
     t,
   } = useQoutes();
 
@@ -56,6 +57,7 @@ const Quotes = () => {
                   placeholder="Enter @ to search movies, Enter # to search quotes "
                   className="h-[2.4rem] border-b border-light-gray bg-inherit outline-none w-full"
                   autoFocus
+                  onChange={handleSearch}
                 />
               </div>
             )}

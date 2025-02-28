@@ -48,7 +48,7 @@ export type ResetPasswordDto = {
 } & ResetPasswordFormFields;
 
 export type QuoteFilter = {
-  "filter[move.title]"?: string;
-  "filter[content]"?: string;
+  "filter[movie.title]": string | null;
+  "filter[content]": string | null;
   page?: number;
 };
