@@ -1,5 +1,12 @@
 import React from "react";
-import { Button, DashboardSidebar, LangDropdown, MenuIcon } from "@/components";
+import {
+  BackArrow,
+  Button,
+  DashboardSidebar,
+  LangDropdown,
+  MenuIcon,
+  SearchIcon,
+} from "@/components";
 import Link from "next/link";
 import useHeader from "./useHeader";
 import { cn } from "@/helpers";
@@ -13,6 +20,10 @@ const Header = () => {
     sidebarRef,
     showSidebar,
     toggleShowSidebar,
+    showPostFilter,
+    toggleShowPostFilter,
+    postFilterRef,
+    handleSearch,
   } = useHeader();
 
   return (
@@ -46,8 +57,40 @@ const Header = () => {
             </Link>
           </div>
         )}
+        <SearchIcon
+          className="block md:hidden w-6 h-6"
+          onClick={toggleShowPostFilter}
+        />
+        {showPostFilter && (
+          <div
+            className="block md:hidden absolute w-full left-0 top-0 h-[25rem] bg-[#12101A]"
+            ref={postFilterRef}
+          >
+            <div className="flex h-[5rem] border-b border-text-gray">
+              <div className="h-full w-[10%] flex items-center justify-center">
+                <BackArrow className="w-6 h-6" onClick={toggleShowPostFilter} />
+              </div>
+              <input
+                type="text"
+                className="w-full h-full px-5 bg-inherit outline-none"
+                placeholder="Search"
+                onChange={handleSearch}
+              />
+            </div>
+            <div className="w-full flex flex-col py-10 text-text-gray gap-5 ml-16">
+              <p>
+                Enter <span className="text-white font-bold">@</span> to search
+                movies
+              </p>
+              <p>
+                Enter <span className="text-white font-bold">#</span> to search
+                quotes{" "}
+              </p>
+            </div>
+          </div>
+        )}
         {user && (
-          <Button variant="dark" onClick={logout}>
+          <Button variant="dark" onClick={logout} className="hidden md:flex">
             {t("logout")}
           </Button>
         )}

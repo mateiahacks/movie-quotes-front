@@ -32,8 +32,8 @@ const Quotes = () => {
           className="flex flex-col items-center gap-6 absolute-center-x overflow-auto w-screen bg-[#191725] px-5 md:px-0 pb-10 h-[90%]"
           id="quote-list"
         >
-          <div className="flex items-center gap-5 w-fit md:w-[52rem]">
-            <div className="flex gap-3 cursor-pointer bg-grayish-blue rounded-md w-full items-center px-4 h-[2.4rem]">
+          <div className="flex items-center gap-5 w-full md:w-[52rem]">
+            <div className="flex -mb-5 md:mb-0 gap-3 cursor-pointer md:bg-grayish-blue rounded-md w-full items-center px-4 h-[5rem] md:h-[2.4rem]">
               <EditIcon />
               <p className="mt-1">Write new quote</p>
             </div>
