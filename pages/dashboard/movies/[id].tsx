@@ -1,8 +1,11 @@
 import {
+  Button,
   DashboardLayout,
   FormWrapperModal,
   MovieForm,
   MovieInfo,
+  QuoteListing,
+  SquarePlusIcon,
 } from "@/components";
 import { useMovie } from "@/hooks";
 import { GetStaticPaths } from "next";
@@ -26,7 +29,7 @@ const Movie = () => {
         <FormWrapperModal show={showEditForm} toggleShow={toggleShowEditForm}>
           <MovieForm toggleShowForm={toggleShowEditForm} movie={movie} />
         </FormWrapperModal>
-        <div className="absolute-center-x flex flex-col items-center w-full mt-6 md:ml-10 space-y-10 mb-20 md:pr-64 p-3 md:p-0">
+        <div className="bg-[#191725] absolute-center-x flex flex-col items-center w-screen mt-6 md:pl-10 space-y-10 mb-20 md:pr-64 p-3 md:p-0">
           <div className="md:ml-64 flex flex-col gap-10">
             <h2 className="text-xl font-semibold w-full">
               {t("movie-description")}
@@ -41,7 +44,7 @@ const Movie = () => {
                 }
                 width={800}
                 height={350}
-                className="object-cover w-[50rem] h-[12rem] md:h-[25rem] rounded-lg"
+                className="object-cover w-full md:w-[50rem] h-[12rem] md:h-[25rem] rounded-lg"
               />
               <MovieInfo
                 movie={movie}
@@ -51,6 +54,23 @@ const Movie = () => {
                 isDeleting={isDeleting}
                 toggleShowEditForm={toggleShowEditForm}
               />
+            </div>
+            <div className="h-[2.5rem] mt-16 w-full md:w-fit md:mt-0 flex flex-col-reverse md:flex-row gap-5 md:gap-5 md:items-center justify-around self-start relative">
+              <div className="h-full w-36 flex items-center md:mr-5">
+                <p className="font-bold text-lg ml-3">{`Quotes Total (${movie.quotes.length})`}</p>
+              </div>
+              <div className="hidden md:block w-[0.0625rem] bg-text-gray absolute-center h-1/2"></div>
+              <div className="h-full md:w-36 flex items-center md:border-none border-b border-text-gray w-full pb-10">
+                <Button className="w-fit md:w-full ml-1 flex items-center gap-2 h-9 md:mt-10">
+                  <SquarePlusIcon />
+                  <p>Add quote</p>
+                </Button>
+              </div>
+            </div>
+            <div className="flex flex-col gap-10 mb-10">
+              {movie.quotes.map((quote) => (
+                <QuoteListing key={quote.id} quote={quote} />
+              ))}
             </div>
           </div>
         </div>

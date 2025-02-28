@@ -11,10 +11,10 @@ const MovieInfo: React.FC<Props> = ({
   t,
 }) => {
   return (
-    <div className="flex flex-col gap-4 md:w-[30rem]">
+    <div className="flex flex-col gap-4 w-full md:w-[30rem]">
       <div className="w-full flex items-center justify-between">
         <h2 className="text-2xl font-semibold text-text-light">{`${movie.title[locale]} (${movie.release_date})`}</h2>
-        <div className="relative flex w-36 bg-dark-blue h-10 rounded-lg">
+        <div className="hidden md:flex relative w-36 bg-dark-blue h-10 rounded-lg">
           <div
             className="w-full h-full flex items-center justify-center cursor-pointer"
             onClick={toggleShowEditForm}

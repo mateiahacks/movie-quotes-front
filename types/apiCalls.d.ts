@@ -31,6 +31,7 @@ export type Quote = {
   created_at: string;
   content: Translatable;
   likes_count: number;
+  comments_count: number;
   comments: Comment[];
   movie: Movie;
   image: string;
