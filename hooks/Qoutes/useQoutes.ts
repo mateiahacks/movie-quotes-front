@@ -10,6 +10,7 @@ import useQuoteSearch from "./useQuoteSearch";
 export default function useQuotes() {
   const { t } = useTranslation("news-feed");
   const [showSearch, toggleShowSearch] = useToggle(false);
+  const [showQuoteForm, toggleShowQuoteForm] = useToggle(false);
   const searchRef = useRef(null);
   const { handleSearch, movie, quote } = useQuoteSearch();
 
@@ -43,6 +44,8 @@ export default function useQuotes() {
     isFetching,
     showSearch,
     toggleShowSearch,
+    toggleShowQuoteForm,
+    showQuoteForm,
     searchRef,
     handleSearch,
   };

@@ -1,4 +1,11 @@
-import { DashboardLayout, EditIcon, QuoteCard, SearchIcon } from "@/components";
+import {
+  DashboardLayout,
+  EditIcon,
+  FormWrapperModal,
+  QuoteCard,
+  QuoteForm,
+  SearchIcon,
+} from "@/components";
 import { useQoutes } from "@/hooks";
 import { Quote } from "@/types";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
@@ -14,11 +21,16 @@ const Quotes = () => {
     toggleShowSearch,
     searchRef,
     handleSearch,
+    toggleShowQuoteForm,
+    showQuoteForm,
     t,
   } = useQoutes();
 
   return (
     <DashboardLayout>
+      <FormWrapperModal show={showQuoteForm} toggleShow={toggleShowQuoteForm}>
+        <QuoteForm />
+      </FormWrapperModal>
       <InfiniteScroll
         dataLength={pages.map((e) => e.data.data).flat().length}
         next={fetchNextPage}
@@ -33,7 +45,10 @@ const Quotes = () => {
           id="quote-list"
         >
           <div className="flex items-center gap-5 w-full md:w-[52rem]">
-            <div className="flex -mb-5 md:mb-0 gap-3 cursor-pointer md:bg-grayish-blue rounded-md w-full items-center px-4 h-[5rem] md:h-[2.4rem]">
+            <div
+              className="flex -mb-5 md:mb-0 gap-3 cursor-pointer md:bg-grayish-blue rounded-md w-full items-center px-4 h-[5rem] md:h-[2.4rem]"
+              onClick={toggleShowQuoteForm}
+            >
               <EditIcon />
               <p className="mt-1">{t("write-new-quote")}</p>
             </div>
