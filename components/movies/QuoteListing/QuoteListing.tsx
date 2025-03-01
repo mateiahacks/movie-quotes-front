@@ -2,6 +2,7 @@ import {
   CommentIcon,
   EyeIcon,
   HeartIcon,
+  Loader,
   PencilIcon,
   ThreeDotsIcon,
   TrashIcon,
@@ -12,7 +13,14 @@ import React from "react";
 import useQuoteListing from "./useQuoteListing";
 
 const QuoteListing: React.FC<{ quote: Quote }> = ({ quote }) => {
-  const { locale, showPopup, toggleShowPopup, popupRef } = useQuoteListing();
+  const {
+    locale,
+    showPopup,
+    toggleShowPopup,
+    popupRef,
+    deleteQuote,
+    isDeleting,
+  } = useQuoteListing();
 
   return (
     <div className="w-full md:w-[50rem] bg-background-dark p-5 rounded-md relative">
@@ -57,8 +65,11 @@ const QuoteListing: React.FC<{ quote: Quote }> = ({ quote }) => {
             <PencilIcon />
             <p>Edit</p>
           </div>
-          <div className="flex gap-3 cursor-pointer">
-            <TrashIcon />
+          <div
+            className="flex gap-3 cursor-pointer"
+            onClick={() => deleteQuote(quote.id)}
+          >
+            {isDeleting ? <Loader /> : <TrashIcon />}
             <p>Delete</p>
           </div>
         </div>
