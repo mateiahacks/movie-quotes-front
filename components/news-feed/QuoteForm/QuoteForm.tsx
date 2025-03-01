@@ -1,16 +1,19 @@
 import Image from "next/image";
 import useQuoteForm from "./useQuoteForm";
 import { FormProvider, SubmitHandler } from "react-hook-form";
-import { Movie, QuoteFormFields } from "@/types";
+import { Movie, Quote, QuoteFormFields } from "@/types";
 import { Button, DragAndDrop, Loader, Textarea } from "@/components";
 import { ChooseMovie } from "../ChooseMovie";
 import React from "react";
 import { objectToFormData } from "@/helpers";
 
-const QuoteForm: React.FC<{ toggleShowForm: () => void; movie?: Movie }> = ({
-  toggleShowForm,
-  movie,
-}) => {
+type SingleFormField = "content_en" | "content_ka" | "root" | `root.${string}`;
+
+const QuoteForm: React.FC<{
+  toggleShowForm: () => void;
+  movie?: Movie;
+  quote?: Quote;
+}> = ({ toggleShowForm, movie, quote }) => {
   const {
     user,
     formMethods,
@@ -24,11 +27,11 @@ const QuoteForm: React.FC<{ toggleShowForm: () => void; movie?: Movie }> = ({
     isPending,
     createOrUpdateQuote,
     setError,
-  } = useQuoteForm(toggleShowForm);
+  } = useQuoteForm(toggleShowForm, quote);
 
   const onSubmit: SubmitHandler<QuoteFormFields> = (data: QuoteFormFields) => {
     if (!selectedMovie && !movie) {
-      setError("movie", { message: "Select movie" });
+      setError("movie" as SingleFormField, { message: "Select movie" });
       return;
     }
     const result = {

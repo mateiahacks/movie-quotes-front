@@ -8,6 +8,7 @@ import { useRef } from "react";
 export default function useQuoteListing() {
   const { locale } = useRouter();
   const [showPopup, toggleShowPopup] = useToggle(false);
+  const [showEditForm, toggleShowEditForm] = useToggle(false);
   const popupRef = useRef(null);
   const queryClient = useQueryClient();
 
@@ -28,5 +29,7 @@ export default function useQuoteListing() {
     popupRef,
     deleteQuote: mutateDelete,
     isDeleting,
+    showEditForm,
+    toggleShowEditForm,
   };
 }

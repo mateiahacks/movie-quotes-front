@@ -11,6 +11,12 @@ export const getQuotes = async (
 export const createQuote = async (data: FormData): Promise<AxiosResponse> => {
   return await axios.post("/api/quotes", data);
 };
+export const updateQuote = async (
+  id: number,
+  data: FormData
+): Promise<AxiosResponse> => {
+  return await axios.post(`/api/quotes/${id}`, data);
+};
 
 export const deleteQuote = async (id: number): Promise<AxiosResponse> => {
   return await axios.delete(`/api/quotes/${id}`);

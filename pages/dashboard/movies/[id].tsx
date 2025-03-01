@@ -81,7 +81,7 @@ const Movie = () => {
             </div>
             <div className="flex flex-col gap-10 mb-10">
               {movie.quotes.map((quote) => (
-                <QuoteListing key={quote.id} quote={quote} />
+                <QuoteListing key={quote.id} quote={quote} movie={movie} />
               ))}
             </div>
           </div>

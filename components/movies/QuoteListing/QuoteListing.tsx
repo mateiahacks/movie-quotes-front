@@ -1,18 +1,23 @@
 import {
   CommentIcon,
   EyeIcon,
+  FormWrapperModal,
   HeartIcon,
   Loader,
   PencilIcon,
+  QuoteForm,
   ThreeDotsIcon,
   TrashIcon,
 } from "@/components";
-import { Quote } from "@/types";
+import { Movie, Quote } from "@/types";
 import Image from "next/image";
 import React from "react";
 import useQuoteListing from "./useQuoteListing";
 
-const QuoteListing: React.FC<{ quote: Quote }> = ({ quote }) => {
+const QuoteListing: React.FC<{ quote: Quote; movie: Movie }> = ({
+  quote,
+  movie,
+}) => {
   const {
     locale,
     showPopup,
@@ -20,10 +25,19 @@ const QuoteListing: React.FC<{ quote: Quote }> = ({ quote }) => {
     popupRef,
     deleteQuote,
     isDeleting,
+    showEditForm,
+    toggleShowEditForm,
   } = useQuoteListing();
 
   return (
     <div className="w-full md:w-[50rem] bg-background-dark p-5 rounded-md relative">
+      <FormWrapperModal show={showEditForm} toggleShow={toggleShowEditForm}>
+        <QuoteForm
+          toggleShowForm={toggleShowEditForm}
+          quote={quote}
+          movie={movie}
+        />
+      </FormWrapperModal>
       <div className="block w-full space-y-5 md:space-y-0 md:flex gap-10 items-center border-b border-[#EFEFEF33] pb-5">
         <Image
           alt={"image" + quote.id}
@@ -49,19 +63,22 @@ const QuoteListing: React.FC<{ quote: Quote }> = ({ quote }) => {
         </div>
       </div>
       <ThreeDotsIcon
-        className="absolute right-6 top-6 cursor-pointer"
+        className="absolute right-6 bottom-6 md:top-6 cursor-pointer"
         onClick={toggleShowPopup}
       />
       {showPopup && (
         <div
-          className="flex flex-col gap-5 px-10 py-8 bg-grayish-blue absolute top-10 rounded-lg -right-36"
+          className="flex flex-col gap-5 px-10 py-8 bg-grayish-blue absolute top-10 rounded-lg right-5 md:-right-36"
           ref={popupRef}
         >
           <div className="flex gap-3 cursor-pointer">
             <EyeIcon />
             <p>View quote</p>
           </div>
-          <div className="flex gap-3 cursor-pointer">
+          <div
+            className="flex gap-3 cursor-pointer"
+            onClick={toggleShowEditForm}
+          >
             <PencilIcon />
             <p>Edit</p>
           </div>
