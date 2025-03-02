@@ -47,6 +47,7 @@ export type Quote = {
 export type Comment = {
   id: number;
   content: string;
+  user: User;
 };
 
 export type ResetPasswordDto = {

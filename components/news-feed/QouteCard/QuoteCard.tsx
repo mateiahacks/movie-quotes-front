@@ -2,6 +2,7 @@ import { CommentIcon, HeartIcon } from "@/components";
 import Image from "next/image";
 import useQuoteCard from "./useQuoteCard";
 import { Props } from "./types";
+import { CommentSection } from "../CommentSection";
 
 const QuoteCard: React.FC<Props> = ({ quote, likeOrDislike }) => {
   const { locale, isLikedByMe } = useQuoteCard(quote);
@@ -32,7 +33,7 @@ const QuoteCard: React.FC<Props> = ({ quote, likeOrDislike }) => {
         }
         width={400}
         height={400}
-        className="w-[50rem] h-[28rem] object-contain object-center rounded-lg"
+        className="w-[50rem] h-[14rem] md:h-[28rem] object-contain object-center rounded-lg"
       />
       <div className="flex items-center gap-5 mt-2">
         <div className="flex items-center gap-2 cursor-pointer">
@@ -48,6 +49,7 @@ const QuoteCard: React.FC<Props> = ({ quote, likeOrDislike }) => {
           />
         </div>
       </div>
+      <CommentSection quote={quote} />
     </div>
   );
 };

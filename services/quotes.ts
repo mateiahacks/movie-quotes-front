@@ -29,3 +29,10 @@ export const like = async (id: number): Promise<AxiosResponse> => {
 export const dislike = async (id: number): Promise<AxiosResponse> => {
   return await axios.delete(`/api/quotes/${id}/dislike`);
 };
+
+export const postComment = async (
+  id: number,
+  content: string
+): Promise<AxiosResponse> => {
+  return await axios.post(`/api/quotes/${id}/comment`, { content });
+};
