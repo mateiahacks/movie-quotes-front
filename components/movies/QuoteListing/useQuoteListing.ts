@@ -9,6 +9,7 @@ export default function useQuoteListing() {
   const { locale } = useRouter();
   const [showPopup, toggleShowPopup] = useToggle(false);
   const [showEditForm, toggleShowEditForm] = useToggle(false);
+  const [showView, toggleShowView] = useToggle(false);
   const popupRef = useRef(null);
   const queryClient = useQueryClient();
 
@@ -31,5 +32,7 @@ export default function useQuoteListing() {
     isDeleting,
     showEditForm,
     toggleShowEditForm,
+    showView,
+    toggleShowView,
   };
 }

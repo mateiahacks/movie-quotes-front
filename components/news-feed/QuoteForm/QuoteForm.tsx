@@ -1,19 +1,22 @@
 import Image from "next/image";
 import useQuoteForm from "./useQuoteForm";
 import { FormProvider, SubmitHandler } from "react-hook-form";
-import { Movie, Quote, QuoteFormFields } from "@/types";
-import { Button, DragAndDrop, Loader, Textarea } from "@/components";
+import { QuoteFormFields } from "@/types";
+import { Button, DragAndDrop, Loader, Textarea, TrashIcon } from "@/components";
 import { ChooseMovie } from "../ChooseMovie";
 import React from "react";
 import { objectToFormData } from "@/helpers";
+import { Props } from "./types";
 
 type SingleFormField = "content_en" | "content_ka" | "root" | `root.${string}`;
 
-const QuoteForm: React.FC<{
-  toggleShowForm: () => void;
-  movie?: Movie;
-  quote?: Quote;
-}> = ({ toggleShowForm, movie, quote }) => {
+const QuoteForm: React.FC<Props> = ({
+  toggleShowForm,
+  movie,
+  quote,
+  handleDelete,
+  isDeleting,
+}) => {
   const {
     user,
     formMethods,
@@ -48,7 +51,19 @@ const QuoteForm: React.FC<{
 
   return (
     user && (
-      <div className="w-full">
+      <div className="w-full relative">
+        {quote && (
+          <>
+            {isDeleting ? (
+              <Loader />
+            ) : (
+              <TrashIcon
+                className="absolute top-5 left-5"
+                onClick={handleDelete}
+              />
+            )}
+          </>
+        )}
         <div className="h-16 border-b border-[#EFEFEF33] flex items-center justify-center w-full mb-5">
           <h2 className="text-xl font-bold">Write new quote</h2>
         </div>

@@ -6,6 +6,7 @@ import {
   Loader,
   PencilIcon,
   QuoteForm,
+  QuoteView,
   ThreeDotsIcon,
   TrashIcon,
 } from "@/components";
@@ -27,6 +28,8 @@ const QuoteListing: React.FC<{ quote: Quote; movie: Movie }> = ({
     isDeleting,
     showEditForm,
     toggleShowEditForm,
+    showView,
+    toggleShowView,
   } = useQuoteListing();
 
   return (
@@ -36,6 +39,17 @@ const QuoteListing: React.FC<{ quote: Quote; movie: Movie }> = ({
           toggleShowForm={toggleShowEditForm}
           quote={quote}
           movie={movie}
+          isDeleting={isDeleting}
+          handleDelete={() => deleteQuote(quote.id)}
+        />
+      </FormWrapperModal>
+      <FormWrapperModal show={showView} toggleShow={toggleShowView}>
+        <QuoteView
+          quote={quote}
+          handleDelete={() => deleteQuote(quote.id)}
+          isDeleting={isDeleting}
+          toggleShowEditForm={toggleShowEditForm}
+          toggleShowView={toggleShowView}
         />
       </FormWrapperModal>
       <div className="block w-full space-y-5 md:space-y-0 md:flex gap-10 items-center border-b border-[#EFEFEF33] pb-5">
@@ -71,7 +85,7 @@ const QuoteListing: React.FC<{ quote: Quote; movie: Movie }> = ({
           className="flex flex-col gap-5 px-10 py-8 bg-grayish-blue absolute top-10 rounded-lg right-5 md:-right-36"
           ref={popupRef}
         >
-          <div className="flex gap-3 cursor-pointer">
+          <div className="flex gap-3 cursor-pointer" onClick={toggleShowView}>
             <EyeIcon />
             <p>View quote</p>
           </div>
