@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const MovieList: React.FC<{ items: Movie[] }> = ({ items }) => {
   return (
-    <div className="flex flex-wrap gap-10">
+    <div className="flex flex-wrap gap-10 w-2/3">
       {items.map((movie) => (
         <Link
           href={`/dashboard/movies/${movie.id}`}

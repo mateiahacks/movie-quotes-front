@@ -40,7 +40,7 @@ const ProfileForm = () => {
 
   return (
     user && (
-      <div className="h-full flex flex-col items-end gap-8 mb-20">
+      <div className="h-full flex flex-col items-end gap-8 mb-20 w-1/2">
         <FormProvider {...formMethods}>
           {isMobile && (
             <MobileProfileForm
