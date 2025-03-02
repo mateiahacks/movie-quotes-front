@@ -39,7 +39,7 @@ const Movie = () => {
           <QuoteForm toggleShowForm={toggleShowCreateQuoteForm} movie={movie} />
         </FormWrapperModal>
         <div className="bg-[#191725] absolute-center-x flex flex-col items-center w-screen mt-6 md:pl-10 space-y-10 mb-20 md:pr-64 p-3 md:p-0">
-          <div className="md:ml-64 flex flex-col gap-10 w-full">
+          <div className="md:ml-64 flex flex-col gap-10">
             <h2 className="text-xl font-semibold w-full">
               {t("movie-description")}
             </h2>
@@ -53,7 +53,7 @@ const Movie = () => {
                 }
                 width={800}
                 height={350}
-                className="object-cover w-full md:w-[50rem] h-[12rem] md:h-[25rem] rounded-lg"
+                className="object-cover w-[50rem] h-[12rem] md:h-[25rem] rounded-lg"
               />
               <MovieInfo
                 movie={movie}
