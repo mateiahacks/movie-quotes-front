@@ -1,10 +1,10 @@
 import { CommentIcon, HeartIcon } from "@/components";
-import { Quote } from "@/types";
 import Image from "next/image";
-import { useRouter } from "next/router";
+import useQuoteCard from "./useQuoteCard";
+import { Props } from "./types";
 
-const QuoteCard: React.FC<{ quote: Quote }> = ({ quote }) => {
-  const { locale } = useRouter();
+const QuoteCard: React.FC<Props> = ({ quote, likeOrDislike }) => {
+  const { locale, isLikedByMe } = useQuoteCard(quote);
 
   return (
     <div className="bg-background-dark p-4 w-fit md:w-[52rem] flex flex-col gap-6 rounded-lg">
@@ -41,7 +41,11 @@ const QuoteCard: React.FC<{ quote: Quote }> = ({ quote }) => {
         </div>
         <div className="flex items-center gap-3 cursor-pointer">
           <p className="font-bold">{quote.likes_count}</p>
-          <HeartIcon className="w-7 h-7" />
+          <HeartIcon
+            className="w-7 h-7"
+            fill={isLikedByMe ? "red" : "white"}
+            onClick={() => likeOrDislike({ id: quote.id, isLikedByMe })}
+          />
         </div>
       </div>
     </div>

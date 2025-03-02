@@ -23,6 +23,7 @@ const Quotes = () => {
     handleSearch,
     toggleShowQuoteForm,
     showQuoteForm,
+    likeOrDislike,
     t,
   } = useQoutes();
 
@@ -85,7 +86,11 @@ const Quotes = () => {
             .map((page) => page.data.data)
             .flat()
             .map((quote: Quote, index: number) => (
-              <QuoteCard key={index} quote={quote} />
+              <QuoteCard
+                key={index}
+                quote={quote}
+                likeOrDislike={likeOrDislike}
+              />
             ))}
           {isFetching && <div className="text-lg font-bold">Loading...</div>}
         </div>

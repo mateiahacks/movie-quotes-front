@@ -9,6 +9,11 @@ export type User = {
   email_verified_at: string;
 };
 
+export type Like = {
+  user_id: number;
+  quote_id: number;
+};
+
 export type Genre = {
   id: number;
   name: Translatable;
@@ -31,6 +36,7 @@ export type Quote = {
   created_at: string;
   content: Translatable;
   likes_count: number;
+  likes: Like[];
   comments_count: number;
   comments: Comment[];
   movie: Movie;

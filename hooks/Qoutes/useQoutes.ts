@@ -1,6 +1,10 @@
 import { GET_QOUTES_QUERY_KEY } from "@/config";
-import { getQuotes } from "@/services";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { dislike, getQuotes, like } from "@/services";
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useTranslation } from "next-i18next";
 import useToggle from "../useToggle";
 import { useRef } from "react";
@@ -13,8 +17,17 @@ export default function useQuotes() {
   const [showQuoteForm, toggleShowQuoteForm] = useToggle(false);
   const searchRef = useRef(null);
   const { handleSearch, movie, quote } = useQuoteSearch();
+  const queryClient = useQueryClient();
 
   useClickAway(searchRef, toggleShowSearch);
+
+  const { mutate: likeOrDislike } = useMutation({
+    mutationFn: ({ id, isLikedByMe }: { id: number; isLikedByMe: boolean }) =>
+      isLikedByMe ? dislike(id) : like(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [GET_QOUTES_QUERY_KEY] });
+    },
+  });
 
   const {
     data: response,
@@ -48,5 +61,6 @@ export default function useQuotes() {
     showQuoteForm,
     searchRef,
     handleSearch,
+    likeOrDislike,
   };
 }
