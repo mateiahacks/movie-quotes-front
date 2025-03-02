@@ -18,7 +18,7 @@ const MovieCard: React.FC<{ movie: Movie }> = ({ movie }) => {
         }
         width={400}
         height={400}
-        className="w-96 h-96 object-cover object-center rounded-lg"
+        className="w-[24.5rem] h-[24.5rem] object-cover object-center rounded-lg"
       />
       <h2 className="font-bold">{`${movie.title[
         locale ?? "en"

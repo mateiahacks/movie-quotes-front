@@ -9,6 +9,7 @@ export default function useMovie() {
   const { query, locale, push } = useRouter();
   const { t } = useTranslation("movies");
   const [showEditForm, toggleShowEditForm] = useToggle(false);
+  const [showCreateQuoteForm, toggleShowCreateQuoteForm] = useToggle(false);
 
   const { data: response } = useQuery({
     queryFn: () => getMovie(Number(query.id)),
@@ -31,5 +32,7 @@ export default function useMovie() {
     t,
     showEditForm,
     toggleShowEditForm,
+    showCreateQuoteForm,
+    toggleShowCreateQuoteForm,
   };
 }

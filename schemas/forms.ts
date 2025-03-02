@@ -14,6 +14,12 @@ export const MovieValidation = z.object({
   image: z.any(),
 });
 
+export const QuoteValidation = z.object({
+  content_en: z.string().nonempty(),
+  content_ka: z.string().nonempty(),
+  image: z.any(),
+});
+
 export const RegisterValidation = z
   .object({
     name: z
