@@ -31,6 +31,8 @@ const Header = () => {
     showNotifications,
     notificationsRef,
     toggleShowNotifications,
+    markAll,
+    markOne,
   } = useHeader();
 
   return (
@@ -55,16 +57,22 @@ const Header = () => {
       <div className="flex gap-8 items-center">
         {user && (
           <div className="relative">
-            <div className="absolute w-5 h-5 text-white rounded-full flex items-center justify-center -top-2 -right-2 bg-red font-bold text-xs">
-              {unseenNotificationsCount}
-            </div>
+            {unseenNotificationsCount > 0 && (
+              <div className="absolute w-5 h-5 text-white rounded-full flex items-center justify-center -top-2 -right-2 bg-red font-bold text-xs">
+                {unseenNotificationsCount}
+              </div>
+            )}
             <BellIcon
               className="w-6 h-6 cursor-pointer"
               onClick={toggleShowNotifications}
             />
             {showNotifications && (
               <div ref={notificationsRef}>
-                <Notifications items={notifications} />
+                <Notifications
+                  items={notifications}
+                  markAll={markAll}
+                  markOne={markOne}
+                />
               </div>
             )}
           </div>

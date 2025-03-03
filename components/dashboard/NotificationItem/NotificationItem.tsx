@@ -1,16 +1,15 @@
 import { QuoteIcon, RedHeart } from "@/components/icons";
 import { cn, timeAgo } from "@/helpers";
-import { Notification } from "@/types";
 import Image from "next/image";
 import React from "react";
+import { Props } from "./types";
 
-const NotificationItem: React.FC<{ notification: Notification }> = ({
-  notification,
-}) => {
+const NotificationItem: React.FC<Props> = ({ notification, mark }) => {
   return (
     <div
       key={notification.id}
       className="border rounded-md border-text-gray border-opacity-50 p-3 cursor-pointer flex items-center justify-between"
+      onClick={mark}
     >
       <div className="flex gap-5 font-medium">
         <Image
