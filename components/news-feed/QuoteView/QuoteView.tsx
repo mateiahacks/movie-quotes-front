@@ -9,6 +9,7 @@ import {
 } from "@/components/icons";
 import { Loader } from "@/components/shared";
 import { Props } from "./types";
+import { CommentSection } from "../CommentSection";
 
 const QuoteView: React.FC<Props> = ({
   quote,
@@ -79,7 +80,7 @@ const QuoteView: React.FC<Props> = ({
             width={600}
             height={600}
           />
-          <div className="flex items-center gap-5 mt-2">
+          <div className="flex items-center gap-5 mt-2 mb-4">
             <div className="flex items-center gap-2 cursor-pointer">
               <p className="font-bold">{quote.comments_count}</p>
               <CommentIcon className="w-7 h-7" />
@@ -89,6 +90,7 @@ const QuoteView: React.FC<Props> = ({
               <HeartIcon className="w-7 h-7" />
             </div>
           </div>
+          <CommentSection quote={quote} />
         </div>
       </div>
     )

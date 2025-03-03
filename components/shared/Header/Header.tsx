@@ -1,10 +1,12 @@
 import React from "react";
 import {
   BackArrow,
+  BellIcon,
   Button,
   DashboardSidebar,
   LangDropdown,
   MenuIcon,
+  Notifications,
   SearchIcon,
 } from "@/components";
 import Link from "next/link";
@@ -24,6 +26,13 @@ const Header = () => {
     toggleShowPostFilter,
     postFilterRef,
     handleSearch,
+    notifications,
+    unseenNotificationsCount,
+    showNotifications,
+    notificationsRef,
+    toggleShowNotifications,
+    markAll,
+    markOne,
   } = useHeader();
 
   return (
@@ -45,7 +54,29 @@ const Header = () => {
           <DashboardSidebar />
         </div>
       )}
-      <div className="flex gap-10">
+      <div className="flex gap-8 items-center">
+        {user && (
+          <div className="relative">
+            {unseenNotificationsCount > 0 && (
+              <div className="absolute w-5 h-5 text-white rounded-full flex items-center justify-center -top-2 -right-2 bg-red font-bold text-xs">
+                {unseenNotificationsCount}
+              </div>
+            )}
+            <BellIcon
+              className="w-6 h-6 cursor-pointer"
+              onClick={toggleShowNotifications}
+            />
+            {showNotifications && (
+              <div ref={notificationsRef}>
+                <Notifications
+                  items={notifications}
+                  markAll={markAll}
+                  markOne={markOne}
+                />
+              </div>
+            )}
+          </div>
+        )}
         <LangDropdown />
         {!user && (
           <div className="flex items-center gap-2 md:gap-4">

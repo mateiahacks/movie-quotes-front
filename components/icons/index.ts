@@ -20,3 +20,5 @@ export { default as EditIcon } from "./EditIcon";
 export { default as VideoIcon } from "./VideoIcon";
 export { default as ThreeDotsIcon } from "./ThreeDotsIcon";
 export { default as EyeIcon } from "./EyeIcon";
+export { default as BellIcon } from "./BellIcon";
+export { default as RedHeart } from "./RedHeart";

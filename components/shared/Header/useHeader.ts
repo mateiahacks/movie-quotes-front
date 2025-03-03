@@ -3,6 +3,9 @@ import { useTranslation } from "next-i18next";
 import { useContext, useRef } from "react";
 import { AuthContext } from "@/contexts";
 import { useClickAway, useQuoteSearch, useToggle } from "@/hooks";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { GET_NOTIFICATIONS_QUERY_KEY } from "@/config";
+import { getNotifications, markAllRead, markOneRead } from "@/services";
 
 export default function useHeaderState() {
   const pathname = usePathname();
@@ -10,13 +13,44 @@ export default function useHeaderState() {
   const { user, logout } = useContext(AuthContext);
   const [showSidebar, toggleShowSidebar] = useToggle(false);
   const [showPostFilter, toggleShowPostFilter] = useToggle(false);
+  const [showNotifications, toggleShowNotifications] = useToggle(false);
   const sidebarRef = useRef(null);
   const postFilterRef = useRef(null);
+  const notificationsRef = useRef(null);
+
+  const queryClient = useQueryClient();
 
   const { handleSearch } = useQuoteSearch();
 
   useClickAway(sidebarRef, toggleShowSidebar);
   useClickAway(postFilterRef, toggleShowPostFilter);
+  useClickAway(notificationsRef, toggleShowNotifications);
+
+  const { data: notificationsResponse } = useQuery({
+    queryFn: getNotifications,
+    queryKey: [GET_NOTIFICATIONS_QUERY_KEY, user],
+  });
+
+  const { mutate: markOne } = useMutation({
+    mutationFn: (id: number) => markOneRead(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [GET_NOTIFICATIONS_QUERY_KEY],
+      });
+    },
+  });
+
+  const { mutate: markAll } = useMutation({
+    mutationFn: markAllRead,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [GET_NOTIFICATIONS_QUERY_KEY],
+      });
+    },
+  });
+
+  const unseenNotificationsCount =
+    notificationsResponse?.data.filter((e) => !e.seen).length ?? 0;
 
   return {
     isActive: (path: string) => pathname === path,
@@ -30,5 +64,14 @@ export default function useHeaderState() {
     showPostFilter,
     toggleShowPostFilter,
     handleSearch,
+    showNotifications,
+    notificationsRef,
+    toggleShowNotifications,
+    unseenNotificationsCount,
+    markOne,
+    markAll,
+    notifications: notificationsResponse?.data
+      ? notificationsResponse.data
+      : [],
   };
 }

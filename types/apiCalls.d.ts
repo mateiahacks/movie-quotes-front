@@ -9,6 +9,11 @@ export type User = {
   email_verified_at: string;
 };
 
+export type Like = {
+  user_id: number;
+  quote_id: number;
+};
+
 export type Genre = {
   id: number;
   name: Translatable;
@@ -31,6 +36,7 @@ export type Quote = {
   created_at: string;
   content: Translatable;
   likes_count: number;
+  likes: Like[];
   comments_count: number;
   comments: Comment[];
   movie: Movie;
@@ -41,12 +47,25 @@ export type Quote = {
 export type Comment = {
   id: number;
   content: string;
+  user: User;
 };
 
 export type ResetPasswordDto = {
   emai: string;
   token: string;
 } & ResetPasswordFormFields;
+
+export type Notification = {
+  id: number;
+  sender: User;
+  sender_id: number;
+  recipient_id: number;
+  comment_id: number | null;
+  like_id: number | null;
+  quote_id: number;
+  seen: boolean;
+  created_at: string;
+};
 
 export type QuoteFilter = {
   "filter[movie.title]": string | null;
