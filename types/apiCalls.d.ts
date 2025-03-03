@@ -55,6 +55,18 @@ export type ResetPasswordDto = {
   token: string;
 } & ResetPasswordFormFields;
 
+export type Notification = {
+  id: number;
+  sender: User;
+  sender_id: number;
+  recipient_id: number;
+  comment_id: number | null;
+  like_id: number | null;
+  quote_id: number;
+  seen: boolean;
+  created_at: string;
+};
+
 export type QuoteFilter = {
   "filter[movie.title]": string | null;
   "filter[content]": string | null;
