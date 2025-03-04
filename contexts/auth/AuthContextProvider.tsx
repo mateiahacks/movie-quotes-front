@@ -12,8 +12,7 @@ const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   const { mutate: mutateLogout } = useMutation({
     mutationFn: () => logout(),
     onSuccess: () => {
-      setUser(null);
-      push("/");
+      push("/").then(() => setUser(null));
     },
   });
   const {
