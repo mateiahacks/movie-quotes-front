@@ -8,7 +8,7 @@ const Layout: React.FC<LayoutProps> = ({ children, className }) => {
   const { pathname } = useRouter();
   return (
     <main className={cn(className, "min-h-screen relative overflow-x-hidden")}>
-      <Header />
+      {pathname !== "/403" && pathname !== "/404" && <Header />}
       {children}
       {pathname === "/" && <Footer />}
     </main>

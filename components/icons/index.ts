@@ -22,3 +22,5 @@ export { default as ThreeDotsIcon } from "./ThreeDotsIcon";
 export { default as EyeIcon } from "./EyeIcon";
 export { default as BellIcon } from "./BellIcon";
 export { default as RedHeart } from "./RedHeart";
+export { default as WizardIcon } from "./WizardIcon";
+export { default as GhostIcon } from "./GhostIcon";

@@ -13,7 +13,7 @@ import { GET_MOVIE_QUERY_KEY, GET_QOUTES_QUERY_KEY } from "@/config";
 
 export default function useCommentSection(quoteId: number) {
   const { user } = useContext(AuthContext);
-  const { t } = useTranslation("news-feed");
+  const { t } = useTranslation("movies");
   const [comment, setComment] = useState("");
 
   const queryClient = useQueryClient();

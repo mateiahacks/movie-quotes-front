@@ -4,9 +4,11 @@ import { deleteQuote } from "@/services";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useRef } from "react";
+import { useTranslation } from "next-i18next";
 
 export default function useQuoteListing() {
   const { locale } = useRouter();
+  const { t } = useTranslation("movies");
   const [showPopup, toggleShowPopup] = useToggle(false);
   const [showEditForm, toggleShowEditForm] = useToggle(false);
   const [showView, toggleShowView] = useToggle(false);
@@ -34,5 +36,6 @@ export default function useQuoteListing() {
     toggleShowEditForm,
     showView,
     toggleShowView,
+    t,
   };
 }

@@ -30,6 +30,7 @@ const QuoteListing: React.FC<{ quote: Quote; movie: Movie }> = ({
     toggleShowEditForm,
     showView,
     toggleShowView,
+    t,
   } = useQuoteListing();
 
   return (
@@ -87,21 +88,21 @@ const QuoteListing: React.FC<{ quote: Quote; movie: Movie }> = ({
         >
           <div className="flex gap-3 cursor-pointer" onClick={toggleShowView}>
             <EyeIcon />
-            <p>View quote</p>
+            <p>{t("view-quote")}</p>
           </div>
           <div
             className="flex gap-3 cursor-pointer"
             onClick={toggleShowEditForm}
           >
             <PencilIcon />
-            <p>Edit</p>
+            <p>{t("edit")}</p>
           </div>
           <div
             className="flex gap-3 cursor-pointer"
             onClick={() => deleteQuote(quote.id)}
           >
             {isDeleting ? <Loader /> : <TrashIcon />}
-            <p>Delete</p>
+            <p>{t("delete")}</p>
           </div>
         </div>
       )}
