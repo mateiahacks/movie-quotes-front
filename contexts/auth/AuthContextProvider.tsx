@@ -8,20 +8,20 @@ import { useRouter } from "next/router";
 
 const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
-  const { pathname, push } = useRouter();
+  const { push } = useRouter();
   const { mutate: mutateLogout } = useMutation({
     mutationFn: () => logout(),
     onSuccess: () => {
       push("/").then(() => setUser(null));
     },
   });
+
   const {
     isSuccess,
     isError,
     data: response,
   } = useQuery({
-    queryFn: () => getUser(),
-    enabled: pathname !== "/500",
+    queryFn: getUser,
     queryKey: [GET_USER_QUERY_KEY],
   });
 

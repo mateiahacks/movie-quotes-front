@@ -33,14 +33,17 @@ export default function useProfileForm() {
     reValidateMode: "onChange",
   });
 
-  const { handleSubmit, register, setError, resetField } = formMethods;
+  const { handleSubmit, register, setError, resetField, reset } = formMethods;
 
   const { isPending, mutate } = useMutation({
     mutationFn: (data: FormData) => updateProfile(data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [GET_USER_QUERY_KEY] });
+      queryClient.invalidateQueries({
+        queryKey: [GET_USER_QUERY_KEY],
+      });
       setEditingName(false);
       setEditingPassword(false);
+      reset();
     },
     onError: (error: AxiosError<{ errors: Record<string, never> }>) => {
       if (!error.response?.data?.errors) {

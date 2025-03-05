@@ -22,7 +22,11 @@ export default Profile;
 export async function getStaticProps({ locale }: { locale: string }) {
   return {
     props: {
-      ...(await serverSideTranslations(locale, ["profile", "landing"])),
+      ...(await serverSideTranslations(locale, [
+        "errors",
+        "profile",
+        "landing",
+      ])),
     },
   };
 }
