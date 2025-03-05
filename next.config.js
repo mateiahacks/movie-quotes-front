@@ -10,6 +10,6 @@ module.exports = {
     ACCEPTED_FILE_TYPES: ["image/jpeg", "image/png", "image/webp"],
   },
   images: {
-    domains: ["localhost", "picsum.photos"],
+    domains: [process.env.BACKEND_DOMAIN, "picsum.photos"],
   },
 };
