@@ -3,7 +3,9 @@ import useCommentSection from "./useCommentSection";
 import { Quote } from "@/types";
 
 const CommentSection: React.FC<{ quote: Quote }> = ({ quote }) => {
-  const { user, comment, handleChange, onSubmit } = useCommentSection(quote.id);
+  const { user, comment, handleChange, onSubmit, t } = useCommentSection(
+    quote.id
+  );
 
   return (
     <div className="pt-5">
@@ -35,7 +37,7 @@ const CommentSection: React.FC<{ quote: Quote }> = ({ quote }) => {
           />
           <input
             type="text"
-            placeholder="Write a comment"
+            placeholder={t("write-comment")}
             className="h-12 text-lg outline-none px-6 w-full bg-grayish-blue rounded-lg"
             value={comment}
             onChange={handleChange}

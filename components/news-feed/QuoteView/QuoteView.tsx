@@ -18,7 +18,7 @@ const QuoteView: React.FC<Props> = ({
   isDeleting,
   handleDelete,
 }) => {
-  const { user } = useQuoteView();
+  const { user, t } = useQuoteView();
 
   return (
     user && (
@@ -42,7 +42,7 @@ const QuoteView: React.FC<Props> = ({
           </div>
         </div>
         <div className="h-16 border-b border-[#EFEFEF33] flex items-center justify-center w-full mb-5">
-          <h2 className="text-xl font-bold">View quote</h2>
+          <h2 className="text-xl font-bold">{t("view-quote")}</h2>
         </div>
         <div className="px-6">
           <div className="flex gap-7 items-center cursor-pointer w-48 px-6 mb-6">

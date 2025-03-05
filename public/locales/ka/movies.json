@@ -9,5 +9,11 @@
     "edit-movie": "ფილმის რედაქტირება",
     "save": "შენახვა",
     "director": "რეჟისორი",
-    "movie-description": "ფილმის აღწერა"
+    "movie-description": "ფილმის აღწერა",
+    "quotes-total": "რაოდენობა",
+    "add-quote": "დაამატე ციტატა",
+    "view-quote": "ნახე ციტატა",
+    "edit": "რედაქტირება",
+    "delete": "წაშლა",
+    "write-comment": "დაწერე კომენტარი"
 }

@@ -9,5 +9,11 @@
     "edit-movie": "Edit movie",
     "save": "Save",
     "director": "Director",
-    "movie-description": "Movie description"
+    "movie-description": "Movie description",
+    "quotes-total": "Quotes Total",
+    "add-quote": "Add quote",
+    "view-quote": "View quote",
+    "edit": "Edit",
+    "delete": "Delete",
+    "write-comment": "Write comment"
 }

@@ -106,6 +106,7 @@ export async function getStaticProps({ locale }: { locale: string }) {
     props: {
       ...(await serverSideTranslations(locale, [
         "news-feed",
+        "movies",
         "profile",
         "landing",
       ])),

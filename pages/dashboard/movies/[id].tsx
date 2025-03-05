@@ -66,7 +66,9 @@ const Movie = () => {
             </div>
             <div className="h-[2.5rem] mt-16 w-full md:w-fit md:mt-0 flex flex-col-reverse md:flex-row gap-5 md:gap-5 md:items-center justify-around self-start relative">
               <div className="h-full w-36 flex items-center md:mr-5">
-                <p className="font-bold text-lg ml-3">{`Quotes Total (${movie.quotes.length})`}</p>
+                <p className="font-bold text-lg ml-3">{`${t("quotes-total")} (${
+                  movie.quotes.length
+                })`}</p>
               </div>
               <div className="hidden md:block w-[0.0625rem] bg-text-gray absolute-center h-1/2"></div>
               <div
@@ -75,7 +77,7 @@ const Movie = () => {
               >
                 <Button className="w-fit md:w-full ml-1 flex items-center gap-2 h-9 md:mt-10">
                   <SquarePlusIcon />
-                  <p>Add quote</p>
+                  <p>{t("add-quote")}</p>
                 </Button>
               </div>
             </div>
