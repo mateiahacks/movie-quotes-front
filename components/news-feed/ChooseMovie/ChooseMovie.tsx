@@ -30,7 +30,7 @@ const ChooseMovie: React.FC<Props> = ({
 
       {showDropdown && (
         <div
-          className="absolute w-full top-[4rem] left-0 bg-dark-blue rounded-b-md z-20 h-[15rem] overflow-auto"
+          className="absolute w-full top-[4rem] left-0 bg-dark-blue rounded-b-md z-20 max-h-[15rem] overflow-auto"
           ref={ref}
         >
           {movies.map((movie) => (

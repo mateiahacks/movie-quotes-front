@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useContext, useEffect } from "react";
 
 export default function useDashboard() {
-  const { user } = useContext(AuthContext);
+  const { user, isFetching } = useContext(AuthContext);
   const queryClient = useQueryClient();
   usePusher();
 
@@ -40,5 +40,6 @@ export default function useDashboard() {
 
   return {
     user,
+    isFetching,
   };
 }

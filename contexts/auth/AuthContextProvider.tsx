@@ -19,6 +19,7 @@ const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   const {
     isSuccess,
     isError,
+    isFetching,
     data: response,
   } = useQuery({
     queryFn: getUser,
@@ -43,7 +44,9 @@ const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   }, [isError, isSuccess, response]);
 
   return (
-    <AuthContext.Provider value={{ user, logout: logoutUser, storeUser }}>
+    <AuthContext.Provider
+      value={{ user, logout: logoutUser, storeUser, isFetching: isFetching }}
+    >
       {children}
     </AuthContext.Provider>
   );
