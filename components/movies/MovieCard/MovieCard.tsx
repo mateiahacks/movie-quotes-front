@@ -8,7 +8,7 @@ const MovieCard: React.FC<{ movie: Movie }> = ({ movie }) => {
   const { locale } = useRouter();
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 w-[23rem]">
       <Image
         alt={"movie" + movie.id}
         src={
@@ -20,7 +20,7 @@ const MovieCard: React.FC<{ movie: Movie }> = ({ movie }) => {
         height={400}
         className="w-[23.5rem] h-[23.5rem] object-cover object-center rounded-lg"
       />
-      <h2 className="font-bold">{`${movie.title[
+      <h2 className="font-bold text-wrap">{`${movie.title[
         locale ?? "en"
       ].toUpperCase()} (${movie.release_date})`}</h2>
       <div className="font-bold flex items-center gap-3 cursor-pointer -mt-1">
