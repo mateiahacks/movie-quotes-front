@@ -23,7 +23,7 @@ export default function useVerify() {
 
   const handleClick = () => {
     if (isSuccess) {
-      push("/");
+      push("/dashboard/news-feed");
     }
     if (isError) {
       send();

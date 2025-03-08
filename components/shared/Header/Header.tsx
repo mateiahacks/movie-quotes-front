@@ -42,7 +42,10 @@ const Header = () => {
         !isActive("/") && "bg-dark-blue"
       )}
     >
-      <Link href={"/"} className="hidden md:block">
+      <Link
+        href={user ? "/dashboard/news-feed" : "/"}
+        className="hidden md:block"
+      >
         <h2 className="text-sm font-bold text-text-light">MOVIE QUOTES</h2>
       </Link>
       <MenuIcon className="block md:hidden" onClick={toggleShowSidebar} />
