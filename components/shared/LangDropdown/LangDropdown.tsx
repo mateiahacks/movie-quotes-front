@@ -6,7 +6,7 @@ const LangDropdown = () => {
     useLangDropdown();
 
   return (
-    <div className="relative cursor-pointer hidden md:flex">
+    <div className="relative cursor-pointer flex">
       <div
         className="flex items-center gap-3 cursor-pointer"
         onClick={toggleIsOpen}

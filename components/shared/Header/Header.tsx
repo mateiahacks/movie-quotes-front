@@ -48,10 +48,13 @@ const Header = () => {
       >
         <h2 className="text-sm font-bold text-text-light">MOVIE QUOTES</h2>
       </Link>
-      <MenuIcon className="block md:hidden" onClick={toggleShowSidebar} />
+      {user && (
+        <MenuIcon className="block md:hidden" onClick={toggleShowSidebar} />
+      )}
+      {!user && <div></div>}
       {showSidebar && (
         <div
-          className="absolute left-0 top-0 bg-background-dark pl-12 pr-32 py-10 pb-52 rounded-r-lg"
+          className="absolute left-0 top-0 bg-background-dark pl-12 pr-32 py-10 pb-52 rounded-r-lg z-10"
           ref={sidebarRef}
         >
           <DashboardSidebar />
