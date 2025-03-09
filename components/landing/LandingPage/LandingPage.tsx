@@ -13,7 +13,7 @@ const LandingPage = () => {
             {t("welcome")}
           </h1>
           <Link href={user ? "/dashboard/news-feed" : "/register"}>
-            <Button className="h-9 pt-1 text-[0.9rem] mt-5">
+            <Button className="h-10 pt-1 text-[1.2rem] mt-5">
               {t("get-started")}
             </Button>
           </Link>
@@ -28,13 +28,13 @@ const LandingPage = () => {
         />
         <Poster
           bgImageClassName="bg-[url(/images/tenenbaums.png)]"
-          topPositionClassName="top-0 md:top-[100vh]"
+          topPositionClassName="top-[100vh]"
           quote="I think we're just gonna have to be secretly in love with each other and leave it that"
           signature="The Royal Tenenbaums, 2001"
         />
         <Poster
           bgImageClassName="bg-[url(/images/ring.png)]"
-          topPositionClassName="top-0 md:top-[200vh]"
+          topPositionClassName="top-[200vh]"
           quote="I think we're just gonna have to be secretly in love with each other and leave it that"
           signature="The Royal Tenenbaums, 2001"
         />

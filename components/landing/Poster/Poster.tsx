@@ -10,12 +10,10 @@ const Poster: React.FC<PosterProps> = ({
 }) => {
   return (
     <>
-      <div
-        className={cn(`hidden md:block parallax z-20`, bgImageClassName)}
-      ></div>
+      <div className={cn(`parallax z-20`, bgImageClassName)}></div>
       <div
         className={cn(
-          `relative md:absolute w-full h-[30rem] md:h-screen flex flex-col z-10 ${bgImageClassName} bg-no-repeat bg-cover bg-center md:bg-none`,
+          `absolute w-full h-[30rem] md:h-screen flex flex-col z-10 bg-no-repeat bg-cover bg-center md:bg-none`,
           topPositionClassName
         )}
       >

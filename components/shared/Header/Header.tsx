@@ -84,17 +84,21 @@ const Header = () => {
         {!user && (
           <div className="flex items-center gap-2 md:gap-4">
             <Link href={"/register"}>
-              <Button>{t("signup")}</Button>
+              <Button className="text-md">{t("signup")}</Button>
             </Link>
             <Link href={"/login"}>
-              <Button variant="dark">{t("login")}</Button>
+              <Button variant="dark" className="text-md">
+                {t("login")}
+              </Button>
             </Link>
           </div>
         )}
-        <SearchIcon
-          className="block md:hidden w-6 h-6"
-          onClick={toggleShowPostFilter}
-        />
+        {isActive("/dashboard/news-feed") && (
+          <SearchIcon
+            className="block md:hidden w-6 h-6"
+            onClick={toggleShowPostFilter}
+          />
+        )}
         {showPostFilter && (
           <div
             className="block md:hidden absolute w-full left-0 top-0 h-[25rem] bg-[#12101A]"
