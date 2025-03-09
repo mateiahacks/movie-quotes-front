@@ -42,13 +42,19 @@ const Header = () => {
         !isActive("/") && "bg-dark-blue"
       )}
     >
-      <Link href={"/"} className="hidden md:block">
+      <Link
+        href={user ? "/dashboard/news-feed" : "/"}
+        className="hidden md:block"
+      >
         <h2 className="text-sm font-bold text-text-light">MOVIE QUOTES</h2>
       </Link>
-      <MenuIcon className="block md:hidden" onClick={toggleShowSidebar} />
+      {user && (
+        <MenuIcon className="block md:hidden" onClick={toggleShowSidebar} />
+      )}
+      {!user && <div></div>}
       {showSidebar && (
         <div
-          className="absolute left-0 top-0 bg-background-dark pl-12 pr-32 py-10 pb-52 rounded-r-lg"
+          className="absolute left-0 top-0 bg-background-dark pl-12 pr-32 py-10 pb-52 rounded-r-lg z-10"
           ref={sidebarRef}
         >
           <DashboardSidebar />
@@ -81,17 +87,21 @@ const Header = () => {
         {!user && (
           <div className="flex items-center gap-2 md:gap-4">
             <Link href={"/register"}>
-              <Button>{t("signup")}</Button>
+              <Button className="text-md">{t("signup")}</Button>
             </Link>
             <Link href={"/login"}>
-              <Button variant="dark">{t("login")}</Button>
+              <Button variant="dark" className="text-md">
+                {t("login")}
+              </Button>
             </Link>
           </div>
         )}
-        <SearchIcon
-          className="block md:hidden w-6 h-6"
-          onClick={toggleShowPostFilter}
-        />
+        {isActive("/dashboard/news-feed") && (
+          <SearchIcon
+            className="block md:hidden w-6 h-6"
+            onClick={toggleShowPostFilter}
+          />
+        )}
         {showPostFilter && (
           <div
             className="block md:hidden absolute w-full left-0 top-0 h-[25rem] bg-[#12101A]"
