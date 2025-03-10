@@ -38,20 +38,26 @@ const Header = () => {
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 w-full flex justify-between items-center text-white py-4 px-4 md:px-8 z-30",
+        "fixed top-0 left-0 w-full flex justify-between items-center text-white py-4 px-4 md:px-8 z-30 bg-background-dark",
         !isActive("/") && "bg-dark-blue"
       )}
     >
       <Link
         href={user ? "/dashboard/news-feed" : "/"}
-        className="hidden md:block"
+        className="hidden md:block text-nowrap"
       >
         <h2 className="text-sm font-bold text-text-light">MOVIE QUOTES</h2>
       </Link>
+      {!user && (
+        <Link href={user ? "/dashboard/news-feed" : "/"}>
+          <h2 className="text-sm font-bold text-text-light block md:hidden">
+            MOVIE QUOTES
+          </h2>
+        </Link>
+      )}
       {user && (
         <MenuIcon className="block md:hidden" onClick={toggleShowSidebar} />
       )}
-      {!user && <div></div>}
       {showSidebar && (
         <div
           className="absolute left-0 top-0 bg-background-dark pl-12 pr-32 py-10 pb-52 rounded-r-lg z-10"
@@ -87,10 +93,10 @@ const Header = () => {
         {!user && (
           <div className="flex items-center gap-2 md:gap-4">
             <Link href={"/register"}>
-              <Button className="text-md">{t("signup")}</Button>
+              <Button className="text-sm md:text-[1rem]">{t("signup")}</Button>
             </Link>
             <Link href={"/login"}>
-              <Button variant="dark" className="text-md">
+              <Button variant="dark" className="text-sm md:text-[1rem]">
                 {t("login")}
               </Button>
             </Link>
