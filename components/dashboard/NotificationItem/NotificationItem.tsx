@@ -19,15 +19,15 @@ const NotificationItem: React.FC<Props> = ({ notification, mark }) => {
             !notification.seen && "border border-green-500"
           )}
           src={
-            notification.sender.avatar
-              ? notification.sender.avatar
+            notification.sender?.avatar
+              ? notification.sender?.avatar
               : "/images/default-avatar.png"
           }
           width={50}
           height={50}
         />
         <div>
-          <p className="font-bold">{notification.sender.name}</p>
+          <p className="font-bold">{notification.sender?.name}</p>
           <div className="flex gap-3 items-center">
             {notification.comment_id ? (
               <QuoteIcon className="w-4 h-4" />
