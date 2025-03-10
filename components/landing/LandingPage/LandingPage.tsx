@@ -8,8 +8,8 @@ const LandingPage = () => {
   return (
     <div className="flex flex-col">
       <div className="w-full h-screen overflow-hidden z-10">
-        <div className="text-center md:text-start bg-background-dark w-full h-full flex flex-col font-bold text-text-light text-4xl md:text-5xl items-center justify-center gap-5">
-          <h1 className="md:w-[50rem] text-center leading-[4rem]">
+        <div className="text-center md:text-start bg-background-dark w-full h-full flex flex-col font-bold text-text-light text-2xl md:text-5xl items-center justify-center gap-5">
+          <h1 className="md:w-[50rem] text-center leading-[2.2rem] md:leading-[4rem]">
             {t("welcome")}
           </h1>
           <Link href={user ? "/dashboard/news-feed" : "/register"}>
