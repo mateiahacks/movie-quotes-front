@@ -10,6 +10,7 @@ import { Movie, Quote } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "next-i18next";
+import { useRouter } from "next/router";
 import { ChangeEvent, useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -25,6 +26,8 @@ export default function useQuoteForm(
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(
     quote ? quote.movie : null
   );
+
+  const { locale } = useRouter();
 
   const queryClient = useQueryClient();
 
@@ -80,5 +83,6 @@ export default function useQuoteForm(
     createOrUpdateQuote,
     isPending,
     setError,
+    locale,
   };
 }
