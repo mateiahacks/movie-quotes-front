@@ -30,6 +30,7 @@ const Header = () => {
     unseenNotificationsCount,
     showNotifications,
     notificationsRef,
+    bellIconRef,
     toggleShowNotifications,
     markAll,
     markOne,
@@ -74,10 +75,12 @@ const Header = () => {
                 {unseenNotificationsCount}
               </div>
             )}
-            <BellIcon
-              className="w-6 h-6 cursor-pointer"
-              onClick={toggleShowNotifications}
-            />
+            <div ref={bellIconRef}>
+              <BellIcon
+                className="w-6 h-6 cursor-pointer"
+                onClick={toggleShowNotifications}
+              />
+            </div>
             {showNotifications && (
               <div ref={notificationsRef}>
                 <Notifications
