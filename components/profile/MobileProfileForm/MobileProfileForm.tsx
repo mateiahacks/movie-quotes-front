@@ -9,7 +9,6 @@ import { Props } from "./types";
 import { BackArrow } from "@/components/icons";
 import Link from "next/link";
 import Modal from "react-modal";
-import { useToggle } from "@/hooks";
 
 const MobileProfileForm: React.FC<Props> = ({
   selectedAvatar,

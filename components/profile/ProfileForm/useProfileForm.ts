@@ -1,5 +1,6 @@
 import { GET_USER_QUERY_KEY } from "@/config";
 import { AuthContext } from "@/contexts";
+import { toastSuccess } from "@/helpers/toast";
 import { useIsMobile, useToggle } from "@/hooks";
 import { UpdateProfileValidation } from "@/schemas";
 import { updateProfile } from "@/services";
@@ -45,6 +46,7 @@ export default function useProfileForm() {
       setEditingName(false);
       setEditingPassword(false);
       toggleShowConfirmationModal();
+      toastSuccess("Changes updated successfully");
       reset();
     },
     onError: (error: AxiosError<{ errors: Record<string, never> }>) => {
