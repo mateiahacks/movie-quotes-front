@@ -26,6 +26,8 @@ const ProfileForm = () => {
     setEditingName,
     editingPassword,
     setEditingPassword,
+    showConfirmationModal,
+    toggleShowConfirmationModal,
     isSubmitable,
     update,
     isLoading,
@@ -52,6 +54,8 @@ const ProfileForm = () => {
               editingPassword={editingPassword}
               setEditingPassword={setEditingPassword}
               onSubmit={handleSubmit(onSubmit)}
+              showConfirmationModal={showConfirmationModal}
+              toggleShowConfirmationModal={toggleShowConfirmationModal}
               t={t}
             />
           )}

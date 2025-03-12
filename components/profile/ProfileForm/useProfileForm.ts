@@ -1,6 +1,6 @@
 import { GET_USER_QUERY_KEY } from "@/config";
 import { AuthContext } from "@/contexts";
-import { useIsMobile } from "@/hooks";
+import { useIsMobile, useToggle } from "@/hooks";
 import { UpdateProfileValidation } from "@/schemas";
 import { updateProfile } from "@/services";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -18,6 +18,7 @@ export default function useProfileForm() {
   const [selectedAvatar, setSelectedAvatar] = useState("");
   const [editingName, setEditingName] = useState<boolean>(false);
   const [editingPassword, setEditingPassword] = useState<boolean>(false);
+  const [showConfirmationModal, toggleShowConfirmationModal] = useToggle(false);
   const queryClient = useQueryClient();
 
   const isMobile = useIsMobile();
@@ -43,6 +44,7 @@ export default function useProfileForm() {
       });
       setEditingName(false);
       setEditingPassword(false);
+      toggleShowConfirmationModal();
       reset();
     },
     onError: (error: AxiosError<{ errors: Record<string, never> }>) => {
@@ -85,6 +87,8 @@ export default function useProfileForm() {
       resetField("password");
       resetField("password_confirmation");
     },
+    showConfirmationModal,
+    toggleShowConfirmationModal,
     editingPassword,
     isSubmitable,
     update: mutate,

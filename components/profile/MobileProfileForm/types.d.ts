@@ -8,6 +8,8 @@ export type Props = {
   setEditingName: (value: SetStateAction<boolean>) => void;
   editingPassword: boolean;
   setEditingPassword: (value: SetStateAction<boolean>) => void;
+  showConfirmationModal: boolean;
+  toggleShowConfirmationModal: () => void;
   t: function;
   onSubmit: SubmitHandler<UpdateProfileFormFields>;
 };

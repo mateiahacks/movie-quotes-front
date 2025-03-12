@@ -8,6 +8,8 @@ import { ProfilePhotoUpload } from "../ProfilePhotoUpload";
 import { Props } from "./types";
 import { BackArrow } from "@/components/icons";
 import Link from "next/link";
+import Modal from "react-modal";
+import { useToggle } from "@/hooks";
 
 const MobileProfileForm: React.FC<Props> = ({
   selectedAvatar,
@@ -18,13 +20,46 @@ const MobileProfileForm: React.FC<Props> = ({
   editingName,
   editingPassword,
   setEditingPassword,
+  showConfirmationModal,
+  toggleShowConfirmationModal,
   onSubmit,
 }) => {
   return (
     <form
       className="block md:hidden bg-grayish-blue w-full h-full mt-10 fixed left-0 top-24 px-10"
+      id="mobileProfileForm"
       onSubmit={onSubmit}
     >
+      <Modal
+        isOpen={showConfirmationModal}
+        overlayClassName={"modal-overlay"}
+        shouldCloseOnOverlayClick={true}
+        ariaHideApp={false}
+        className={
+          "rounded-lg flex flex-col gap-4 bg-grayish-blue absolute-center shadow-lg text-white"
+        }
+      >
+        <div>
+          <div className="w-[22rem] h-[10rem] flex items-center justify-center border-b border-gray-300">
+            <h2 className="text-lg font-normal mt-3">
+              Are you sure to make changes?
+            </h2>
+          </div>
+          <div className="flex items-center justify-between h-[4rem] px-4">
+            <Button
+              variant="dark"
+              className="border-none"
+              type="button"
+              onClick={toggleShowConfirmationModal}
+            >
+              Cancel
+            </Button>
+            <Button type="submit" form="mobileProfileForm">
+              Confirm
+            </Button>
+          </div>
+        </div>
+      </Modal>
       <Link href={"/"} className="absolute -top-12">
         <BackArrow className=" w-5 h-5" />
       </Link>
@@ -44,7 +79,11 @@ const MobileProfileForm: React.FC<Props> = ({
             >
               {t("cancel")}
             </Button>
-            <Button className="border-none" type="submit">
+            <Button
+              className="border-none"
+              type="button"
+              onClick={toggleShowConfirmationModal}
+            >
               {t("submit")}
             </Button>
           </div>
@@ -75,7 +114,11 @@ const MobileProfileForm: React.FC<Props> = ({
             >
               {t("cancel")}
             </Button>
-            <Button className="border-none" type="submit">
+            <Button
+              className="border-none"
+              type="button"
+              onClick={toggleShowConfirmationModal}
+            >
               {t("submit")}
             </Button>
           </div>
