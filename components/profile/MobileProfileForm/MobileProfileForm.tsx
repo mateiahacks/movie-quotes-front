@@ -111,16 +111,18 @@ const MobileProfileForm: React.FC<Props> = ({
                 placeholder={t("email-placeholder")}
               />
             </div>
-            <FakeInputWrapper
-              onClickEdit={() => setEditingPassword((prev: boolean) => !prev)}
-            >
-              <FakeInput
-                label={t("password")}
-                defaultValue={"testpasword"}
-                type={"password"}
-                className="pt-1"
-              />
-            </FakeInputWrapper>
+            {!user.google_id && (
+              <FakeInputWrapper
+                onClickEdit={() => setEditingPassword((prev: boolean) => !prev)}
+              >
+                <FakeInput
+                  label={t("password")}
+                  defaultValue={"testpasword"}
+                  type={"password"}
+                  className="pt-1"
+                />
+              </FakeInputWrapper>
+            )}
           </div>
         </>
       )}
