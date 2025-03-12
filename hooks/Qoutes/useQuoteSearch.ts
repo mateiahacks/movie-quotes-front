@@ -10,9 +10,10 @@ export default function useQuoteSearch() {
     const typed = e.target.value;
     if (typed.startsWith("@")) {
       push(`${pathname}?movie=${typed.split("@")[1]}`);
-    }
-    if (typed.startsWith("#")) {
+    } else if (typed.startsWith("#")) {
       push(`${pathname}?quote=${typed.split("#")[1]}`);
+    } else {
+      push(`${pathname}?quote=${typed}`);
     }
   };
 
