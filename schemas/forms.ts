@@ -3,20 +3,38 @@ import * as z from "zod";
 const MAX_FILE_SIZE = Number(process.env.MAX_FILE_SIZE);
 const ACCEPTED_FILE_TYPES = process.env.ACCEPTED_FILE_TYPES ?? [];
 
+const englishRegex = /^[A-Za-z\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+$/;
+const georgianRegex = /^[ა-ჰ\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+$/;
+
 export const MovieValidation = z.object({
-  title_en: z.string().nonempty(),
-  title_ka: z.string().nonempty(),
+  title_en: z.string().regex(englishRegex, "Only English letters").nonempty(),
+  title_ka: z.string().regex(georgianRegex, "Only Georgian letters").nonempty(),
   release_date: z.string().nonempty(),
-  director_en: z.string().nonempty(),
-  director_ka: z.string().nonempty(),
-  description_en: z.string().nonempty(),
-  description_ka: z.string().nonempty(),
+  director_en: z
+    .string()
+    .regex(englishRegex, "Only English letters")
+    .nonempty(),
+  director_ka: z
+    .string()
+    .regex(georgianRegex, "Only Georgian letters")
+    .nonempty(),
+  description_en: z
+    .string()
+    .regex(englishRegex, "Only English letters")
+    .nonempty(),
+  description_ka: z
+    .string()
+    .regex(georgianRegex, "Only Georgian letters")
+    .nonempty(),
   image: z.any(),
 });
 
 export const QuoteValidation = z.object({
-  content_en: z.string().nonempty(),
-  content_ka: z.string().nonempty(),
+  content_en: z.string().regex(englishRegex, "Only English letters").nonempty(),
+  content_ka: z
+    .string()
+    .regex(georgianRegex, "Only Georgian letters")
+    .nonempty(),
   image: z.any(),
 });
 
