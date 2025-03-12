@@ -1,5 +1,7 @@
 {
     "write-new-quote": "Write new quote",
+    "edit-quote": "Edit Quote",
+    "save": "Save changes",
     "search": "Search",
     "search-placeholder": "Enter @ to search movies, Enter # to search quotes"
 }

@@ -30,6 +30,7 @@ const QuoteForm: React.FC<Props> = ({
     isPending,
     createOrUpdateQuote,
     setError,
+    t,
   } = useQuoteForm(toggleShowForm, quote);
 
   const onSubmit: SubmitHandler<QuoteFormFields> = (data: QuoteFormFields) => {
@@ -65,7 +66,7 @@ const QuoteForm: React.FC<Props> = ({
           </>
         )}
         <div className="h-16 border-b border-[#EFEFEF33] flex items-center justify-center w-full mb-5">
-          <h2 className="text-xl font-bold">Write new quote</h2>
+          <h2 className="text-xl font-bold">{t("edit-quote")}</h2>
         </div>
         <div className="flex gap-7 items-center cursor-pointer w-48 px-6 mb-6">
           <Image
@@ -107,7 +108,7 @@ const QuoteForm: React.FC<Props> = ({
               />
             )}
             <Button type="submit" className="w-full h-10 text-md">
-              {isPending ? <Loader /> : "Post"}
+              {isPending ? <Loader /> : t("save")}
             </Button>
           </form>
         </FormProvider>
