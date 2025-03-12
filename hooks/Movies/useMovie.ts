@@ -11,9 +11,10 @@ export default function useMovie() {
   const [showEditForm, toggleShowEditForm] = useToggle(false);
   const [showCreateQuoteForm, toggleShowCreateQuoteForm] = useToggle(false);
 
-  const { data: response } = useQuery({
+  const { data: response, isLoading } = useQuery({
     queryFn: () => getMovie(Number(query.id)),
     queryKey: [GET_MOVIE_QUERY_KEY],
+    retry: false,
   });
 
   const { mutate, isPending: isDeleting } = useMutation({
@@ -34,5 +35,6 @@ export default function useMovie() {
     toggleShowEditForm,
     showCreateQuoteForm,
     toggleShowCreateQuoteForm,
+    isLoading: isLoading || !query.id,
   };
 }

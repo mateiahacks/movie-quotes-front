@@ -5,11 +5,7 @@ import useDashboard from "./useDashboard";
 import Page403 from "@/pages/403";
 
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
-  const { user, isFetching } = useDashboard();
-
-  if (isFetching) {
-    return null;
-  }
+  const { user } = useDashboard();
 
   return user ? (
     <div className="flex w-full min-h-[100vh] bg-[#191725] text-white">
