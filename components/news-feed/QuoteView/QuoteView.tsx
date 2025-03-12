@@ -10,6 +10,7 @@ import {
 import { Loader } from "@/components/shared";
 import { Props } from "./types";
 import { CommentSection } from "../CommentSection";
+import { Like } from "@/types";
 
 const QuoteView: React.FC<Props> = ({
   quote,
@@ -18,7 +19,10 @@ const QuoteView: React.FC<Props> = ({
   isDeleting,
   handleDelete,
 }) => {
-  const { user, t } = useQuoteView();
+  const { user, t, likeOrDislike } = useQuoteView(quote);
+
+  const isLikedByMe =
+    user && quote.likes.find((like: Like) => like.user_id === user.id);
 
   return (
     user && (
@@ -87,7 +91,11 @@ const QuoteView: React.FC<Props> = ({
             </div>
             <div className="flex items-center gap-3 cursor-pointer">
               <p className="font-bold">{quote.likes_count}</p>
-              <HeartIcon className="w-7 h-7" />
+              <HeartIcon
+                className="w-7 h-7"
+                fill={isLikedByMe ? "red" : "white"}
+                onClick={() => likeOrDislike({ id: quote.id, isLikedByMe })}
+              />
             </div>
           </div>
           <CommentSection quote={quote} />
