@@ -2,9 +2,9 @@ import Image from "next/image";
 import useSidebar from "./useSidebar";
 import Link from "next/link";
 import { NavigationItem } from "../NavigationItem";
-import { CameraIcon, HomeIcon } from "@/components";
+import { Button, CameraIcon, HomeIcon } from "@/components";
 
-const DashboardSidebar = () => {
+const DashboardSidebar: React.FC<{ logout?: () => void }> = ({ logout }) => {
   const { user, t, isActive } = useSidebar();
 
   return (
@@ -45,6 +45,13 @@ const DashboardSidebar = () => {
           content={t("list-of-movies")}
           navigateTo="/dashboard/movies"
         />
+        <Button
+          variant="dark"
+          onClick={logout}
+          className="flex md:hidden -ml-24 mt-10"
+        >
+          {t("logout")}
+        </Button>
       </div>
     )
   );

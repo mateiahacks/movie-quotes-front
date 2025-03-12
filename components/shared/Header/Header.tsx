@@ -64,7 +64,12 @@ const Header = () => {
           className="absolute left-0 top-0 bg-background-dark pl-12 pr-32 py-10 pb-52 rounded-r-lg z-10"
           ref={sidebarRef}
         >
-          <DashboardSidebar />
+          <DashboardSidebar
+            logout={() => {
+              logout();
+              toggleShowSidebar();
+            }}
+          />
         </div>
       )}
       <div className="flex gap-8 items-center">
