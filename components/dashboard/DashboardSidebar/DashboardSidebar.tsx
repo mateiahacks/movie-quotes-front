@@ -5,13 +5,20 @@ import { NavigationItem } from "../NavigationItem";
 import { Button, CameraIcon, HomeIcon } from "@/components";
 import { cn } from "@/helpers";
 
-const DashboardSidebar: React.FC<{ logout?: () => void }> = ({ logout }) => {
+const DashboardSidebar: React.FC<{
+  logout?: () => void;
+  toggleShowSidebar: () => void;
+}> = ({ logout, toggleShowSidebar }) => {
   const { user, t, isActive } = useSidebar();
 
   return (
     user && (
       <div className="flex flex-col items-center gap-5 py-3">
-        <Link href={"/dashboard/profile"} className="mb-5">
+        <Link
+          href={"/dashboard/profile"}
+          className="mb-5"
+          onClick={toggleShowSidebar}
+        >
           <div className="flex gap-7 items-center cursor-pointer w-48">
             <Image
               alt="profile"
@@ -38,6 +45,7 @@ const DashboardSidebar: React.FC<{ logout?: () => void }> = ({ logout }) => {
           }
           content={t("news-feed")}
           navigateTo="/dashboard/news-feed"
+          onClick={toggleShowSidebar}
         />
         <NavigationItem
           icon={
@@ -48,6 +56,7 @@ const DashboardSidebar: React.FC<{ logout?: () => void }> = ({ logout }) => {
           }
           content={t("list-of-movies")}
           navigateTo="/dashboard/movies"
+          onClick={toggleShowSidebar}
         />
         <Button
           variant="dark"

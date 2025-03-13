@@ -69,6 +69,7 @@ const Header = () => {
               logout();
               toggleShowSidebar();
             }}
+            toggleShowSidebar={toggleShowSidebar}
           />
         </div>
       )}
