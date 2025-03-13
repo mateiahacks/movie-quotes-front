@@ -58,4 +58,4 @@ npm run dev
 
 ## Resources 📚
 
-[Figma Design](https://www.figma.com/file/5uMXCg3itJwpzh9cVIK3hA/Movie-Quotes-Bootcamp-assignment?type=design&node-id=0-1&mode=design&t=c5A843fLo1dWnBRi-0)
+[Figma Design](https://www.figma.com/design/5uMXCg3itJwpzh9cVIK3hA/Movie-Quotes-Bootcamp-assignment?node-id=0-1&p=f&t=YCANaKVk5OgQ5u7r-0)
