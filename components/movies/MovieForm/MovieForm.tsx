@@ -101,11 +101,11 @@ const MovieForm: React.FC<{ toggleShowForm: () => void; movie?: Movie }> = ({
               label="რეჟისორი"
               language="ka"
             />
-            <Textarea name="description_en" label="Description" language="ka" />
+            <Textarea name="description_en" label="Description" language="en" />
             <Textarea
               name="description_ka"
               label="ფილმის აღწერა"
-              language="en"
+              language="ka"
             />
             <DragAndDrop
               selectedImage={selectedImage}
