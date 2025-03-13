@@ -30,7 +30,7 @@ A web application built with Next.js and TypeScript that allows users to add mov
   - Supports email verification for new user accounts.
   - Includes functionality to reset forgotten passwords.
 
-### Prerequisites
+### Prerequisites ✅
 
 - npm@8.19 and up
 - node@16.18 and up
@@ -38,7 +38,7 @@ A web application built with Next.js and TypeScript that allows users to add mov
 
 #
 
-### Tech Stack
+### Tech Stack 🛠️
 
 - [Next](https://nextjs.org/) - The React Framework for the Web
 - [Tailwind](https://tailwindui.com/) - CSS Framework
@@ -48,7 +48,7 @@ A web application built with Next.js and TypeScript that allows users to add mov
 
 #
 
-### Getting Started
+### Getting Started 🛠️
 
 1\. First of all you need to clone Epic Movie Quotes repository from github:
 
@@ -68,6 +68,6 @@ npm install
 npm run dev
 ```
 
-### Resources
+### Resources 📚
 
 [Figma Design](https://www.figma.com/file/5uMXCg3itJwpzh9cVIK3hA/Movie-Quotes-Bootcamp-assignment?type=design&node-id=0-1&mode=design&t=c5A843fLo1dWnBRi-0)
