@@ -13,7 +13,7 @@ export default function useQuoteSearch() {
     } else if (typed.startsWith("#")) {
       push(`${pathname}?quote=${typed.split("#")[1]}`);
     } else {
-      push(`${pathname}?quote=${typed}`);
+      push(`${pathname}?search=${typed}`);
     }
   };
 
@@ -21,5 +21,6 @@ export default function useQuoteSearch() {
     handleSearch,
     movie: searchParams.get("movie"),
     quote: searchParams.get("quote"),
+    search: searchParams.get("search"),
   };
 }
