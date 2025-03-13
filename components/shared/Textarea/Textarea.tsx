@@ -22,7 +22,7 @@ const Textarea: React.FC<Props> = ({ className, language, ...props }) => {
       <textarea
         {...register(props.name)}
         className={cn(
-          "p-2 h-[5rem] flex items-center gap-1 w-full border border-text-gray bg-inherit rounded-md outline-none",
+          "p-2 h-[5rem] flex items-center gap-1 w-full border border-text-gray bg-inherit rounded-md outline-none pr-12",
           errors[props.name] && "border-red",
           language === "en" ? "indent-[8.5rem]" : "indent-[5.5rem]",
           className
