@@ -1,6 +1,6 @@
 # QuizWiz 📋
 
-This project frontend side of QuizWiz app, designed to handle quizzes and their related functionalities such as filtering, sorting, and filling up the quizzes.
+A web application built with Next.js and TypeScript that allows users to add movies, associate quotes with them, and engage with a dynamic news feed. Users can like and comment on quotes, with real-time notifications powered by Pusher.
 
 ### Table of Contents
 
