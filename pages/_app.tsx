@@ -7,6 +7,7 @@ import { cn } from "@/helpers";
 import { appWithTranslation } from "next-i18next";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthContextProvider } from "@/contexts";
+import { ToastContainer } from "react-toastify";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -36,6 +37,12 @@ function App({ Component, pageProps }: AppProps) {
       <AuthContextProvider>
         <Layout className={cn(montserrat.variable, helvetica.className)}>
           <Component {...pageProps} />
+          <ToastContainer
+            closeButton={false}
+            toastClassName={
+              "bg-[#BADBCC] text-[#0F5132] top-10 right-5 w-[90%] md:w-fit rounded-md"
+            }
+          />
         </Layout>
       </AuthContextProvider>
     </QueryClientProvider>

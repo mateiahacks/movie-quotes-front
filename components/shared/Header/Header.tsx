@@ -30,6 +30,7 @@ const Header = () => {
     unseenNotificationsCount,
     showNotifications,
     notificationsRef,
+    bellIconRef,
     toggleShowNotifications,
     markAll,
     markOne,
@@ -63,7 +64,12 @@ const Header = () => {
           className="absolute left-0 top-0 bg-background-dark pl-12 pr-32 py-10 pb-52 rounded-r-lg z-10"
           ref={sidebarRef}
         >
-          <DashboardSidebar />
+          <DashboardSidebar
+            logout={() => {
+              logout();
+              toggleShowSidebar();
+            }}
+          />
         </div>
       )}
       <div className="flex gap-8 items-center">
@@ -74,10 +80,12 @@ const Header = () => {
                 {unseenNotificationsCount}
               </div>
             )}
-            <BellIcon
-              className="w-6 h-6 cursor-pointer"
-              onClick={toggleShowNotifications}
-            />
+            <div ref={bellIconRef}>
+              <BellIcon
+                className="w-6 h-6 cursor-pointer"
+                onClick={toggleShowNotifications}
+              />
+            </div>
             {showNotifications && (
               <div ref={notificationsRef}>
                 <Notifications

@@ -2,11 +2,16 @@ import { useEffect, RefObject } from "react";
 
 const useClickAway = <T extends HTMLElement>(
   ref: RefObject<T | null>,
-  onClickAway: (event: MouseEvent | TouchEvent) => void
+  onClickAway: (event: MouseEvent | TouchEvent) => void,
+  clickableRef?: RefObject<T | null>
 ) => {
   useEffect(() => {
     const handleClick = (event: MouseEvent | TouchEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) {
+      if (
+        ref.current &&
+        !ref.current.contains(event.target as Node) &&
+        !clickableRef?.current?.contains(event.target as Node)
+      ) {
         onClickAway(event);
       }
     };
@@ -18,7 +23,7 @@ const useClickAway = <T extends HTMLElement>(
       document.removeEventListener("mousedown", handleClick);
       document.removeEventListener("touchstart", handleClick);
     };
-  }, [ref, onClickAway]);
+  }, [ref, clickableRef, onClickAway]);
 };
 
 export default useClickAway;

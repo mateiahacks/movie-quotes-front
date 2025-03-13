@@ -26,6 +26,8 @@ const ProfileForm = () => {
     setEditingName,
     editingPassword,
     setEditingPassword,
+    showConfirmationModal,
+    toggleShowConfirmationModal,
     isSubmitable,
     update,
     isLoading,
@@ -52,6 +54,8 @@ const ProfileForm = () => {
               editingPassword={editingPassword}
               setEditingPassword={setEditingPassword}
               onSubmit={handleSubmit(onSubmit)}
+              showConfirmationModal={showConfirmationModal}
+              toggleShowConfirmationModal={toggleShowConfirmationModal}
               t={t}
             />
           )}
@@ -94,16 +98,18 @@ const ProfileForm = () => {
                 <div className="w-full">
                   <FakeInput label={t("email")} value={user.email} />
                 </div>
-                <FakeInputWrapper
-                  onClickEdit={() => setEditingPassword((prev) => !prev)}
-                >
-                  <FakeInput
-                    label={t("password")}
-                    defaultValue={"testpasword"}
-                    type={"password"}
-                    className="pt-1"
-                  />
-                </FakeInputWrapper>
+                {!user.google_id && (
+                  <FakeInputWrapper
+                    onClickEdit={() => setEditingPassword((prev) => !prev)}
+                  >
+                    <FakeInput
+                      label={t("password")}
+                      defaultValue={"testpasword"}
+                      type={"password"}
+                      className="pt-1"
+                    />
+                  </FakeInputWrapper>
+                )}
                 {editingPassword && (
                   <div className="w-[90%] space-y-8 text-black">
                     <PasswordValidationBox

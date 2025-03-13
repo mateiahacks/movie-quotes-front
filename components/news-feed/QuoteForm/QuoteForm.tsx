@@ -30,6 +30,8 @@ const QuoteForm: React.FC<Props> = ({
     isPending,
     createOrUpdateQuote,
     setError,
+    locale,
+    t,
   } = useQuoteForm(toggleShowForm, quote);
 
   const onSubmit: SubmitHandler<QuoteFormFields> = (data: QuoteFormFields) => {
@@ -65,12 +67,12 @@ const QuoteForm: React.FC<Props> = ({
           </>
         )}
         <div className="h-16 border-b border-[#EFEFEF33] flex items-center justify-center w-full mb-5">
-          <h2 className="text-xl font-bold">Write new quote</h2>
+          <h2 className="text-xl font-bold">{t("edit-quote")}</h2>
         </div>
         <div className="flex gap-7 items-center cursor-pointer w-48 px-6 mb-6">
           <Image
             alt="profile"
-            className="rounded-full object-contain object-center w-16 h-16"
+            className="rounded-full object-cover object-center w-16 h-16"
             src={user.avatar ? user.avatar : "/images/default-avatar.png"}
             width={50}
             height={50}
@@ -82,6 +84,46 @@ const QuoteForm: React.FC<Props> = ({
             className="px-6 flex flex-col gap-5"
             onSubmit={handleSubmit(onSubmit)}
           >
+            {movie && (
+              <div className="flex items-center gap-5 bg-black md:bg-inherit p-4 md:p-0 rounded-lg">
+                <Image
+                  alt={"movie" + movie.id}
+                  src={
+                    movie.image
+                      ? movie.image
+                      : `https://picsum.photos/id/${movie.id * 8}/200/300`
+                  }
+                  width={400}
+                  height={400}
+                  className="w-[8rem] h-[6rem] md:w-[16rem] md:h-[10rem] object-cover object-center rounded-lg"
+                />
+                <div className="flex flex-col gap-4">
+                  <h1 className="font-semibold text-lg md:text-xl">{`${
+                    movie.title[locale ?? "en"]
+                  } (${movie.release_date})`}</h1>
+                  <div className="flex flex-col-reverse md:flex-col gap-4">
+                    <div className="flex items-center gap-2">
+                      {movie.genres.map((genre) => (
+                        <div
+                          key={genre.id}
+                          className="flex gap-2 items-center text-sm font-bold bg-text-gray px-2 py-[0.15rem] pt-1 rounded-sm"
+                        >
+                          {genre.name[locale ?? "en"]}
+                        </div>
+                      ))}
+                    </div>
+                    <div className="flex gap-3">
+                      <p className="text-light-blue font-bold">
+                        {t("director")}:
+                      </p>
+                      <span className="text-white font-bold text-sm md:text-base">
+                        {movie.director[locale ?? "en"]}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
             <Textarea
               name="content_en"
               label="New quote"
@@ -107,7 +149,7 @@ const QuoteForm: React.FC<Props> = ({
               />
             )}
             <Button type="submit" className="w-full h-10 text-md">
-              {isPending ? <Loader /> : "Post"}
+              {isPending ? <Loader /> : t("save")}
             </Button>
           </form>
         </FormProvider>

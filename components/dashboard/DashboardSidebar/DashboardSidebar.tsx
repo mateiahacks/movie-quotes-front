@@ -2,9 +2,10 @@ import Image from "next/image";
 import useSidebar from "./useSidebar";
 import Link from "next/link";
 import { NavigationItem } from "../NavigationItem";
-import { CameraIcon, HomeIcon } from "@/components";
+import { Button, CameraIcon, HomeIcon } from "@/components";
+import { cn } from "@/helpers";
 
-const DashboardSidebar = () => {
+const DashboardSidebar: React.FC<{ logout?: () => void }> = ({ logout }) => {
   const { user, t, isActive } = useSidebar();
 
   return (
@@ -14,10 +15,13 @@ const DashboardSidebar = () => {
           <div className="flex gap-7 items-center cursor-pointer w-48">
             <Image
               alt="profile"
-              className="rounded-full object-contain object-center w-16 h-16"
+              className={cn(
+                "rounded-full object-cover object-center w-16 h-16",
+                isActive("/dashboard/profile") && "border border-red"
+              )}
               src={user.avatar ? user.avatar : "/images/default-avatar.png"}
-              width={50}
-              height={50}
+              width={100}
+              height={100}
             />
             <div>
               <h2 className="text-xl">{user.name}</h2>
@@ -45,6 +49,13 @@ const DashboardSidebar = () => {
           content={t("list-of-movies")}
           navigateTo="/dashboard/movies"
         />
+        <Button
+          variant="dark"
+          onClick={logout}
+          className="flex md:hidden -ml-24 mt-10"
+        >
+          {t("logout")}
+        </Button>
       </div>
     )
   );

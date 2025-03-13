@@ -5,7 +5,7 @@ import { Props } from "./types";
 import { CommentSection } from "../CommentSection";
 
 const QuoteCard: React.FC<Props> = ({ quote, likeOrDislike }) => {
-  const { locale, isLikedByMe } = useQuoteCard(quote);
+  const { locale, isLikedByMe, t } = useQuoteCard(quote);
 
   return (
     quote.user && (
@@ -24,7 +24,7 @@ const QuoteCard: React.FC<Props> = ({ quote, likeOrDislike }) => {
           />
           <p>{quote.user.name}</p>
         </div>
-        <p>{`“${quote.content[locale ?? "en"]}”movie- ${
+        <p>{`“${quote.content[locale ?? "en"]}” ${t("movie")} - ${
           quote.movie?.title[locale ?? "en"]
         }. (${quote.movie?.release_date})`}</p>
         <Image

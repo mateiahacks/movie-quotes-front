@@ -1,6 +1,6 @@
 import { usePathname } from "next/navigation";
 import { useTranslation } from "next-i18next";
-import { useContext, useRef } from "react";
+import { useContext, useRef, useState } from "react";
 import { AuthContext } from "@/contexts";
 import { useClickAway, useQuoteSearch, useToggle } from "@/hooks";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -13,18 +13,24 @@ export default function useHeaderState() {
   const { user, logout } = useContext(AuthContext);
   const [showSidebar, toggleShowSidebar] = useToggle(false);
   const [showPostFilter, toggleShowPostFilter] = useToggle(false);
-  const [showNotifications, toggleShowNotifications] = useToggle(false);
+  const [showNotifications, setShowNotifications] = useState(false);
   const sidebarRef = useRef(null);
   const postFilterRef = useRef(null);
   const notificationsRef = useRef(null);
+  const bellIconRef = useRef(null);
 
   const queryClient = useQueryClient();
 
   const { handleSearch } = useQuoteSearch();
 
+  const toggleShowNotifications = (e: MouseEvent | TouchEvent) => {
+    console.log(e.target);
+    setShowNotifications((prev) => !prev);
+  };
+
   useClickAway(sidebarRef, toggleShowSidebar);
   useClickAway(postFilterRef, toggleShowPostFilter);
-  useClickAway(notificationsRef, toggleShowNotifications);
+  useClickAway(notificationsRef, toggleShowNotifications, bellIconRef);
 
   const { data: notificationsResponse } = useQuery({
     queryFn: getNotifications,
@@ -66,6 +72,7 @@ export default function useHeaderState() {
     handleSearch,
     showNotifications,
     notificationsRef,
+    bellIconRef,
     toggleShowNotifications,
     unseenNotificationsCount,
     markOne,
