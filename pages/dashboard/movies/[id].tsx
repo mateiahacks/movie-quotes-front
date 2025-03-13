@@ -13,7 +13,7 @@ import { useMovie } from "@/hooks";
 import { GetStaticPaths } from "next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import Image from "next/image";
-import Page404 from "@/pages/404";
+import Page403 from "@/pages/403";
 
 const Movie = () => {
   const {
@@ -96,7 +96,7 @@ const Movie = () => {
       </div>
     </DashboardLayout>
   ) : (
-    <Page404 />
+    <Page403 />
   );
 };
 

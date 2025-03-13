@@ -7,7 +7,7 @@ import { cn } from "@/helpers";
 
 const DashboardSidebar: React.FC<{
   logout?: () => void;
-  toggleShowSidebar: () => void;
+  toggleShowSidebar?: () => void;
 }> = ({ logout, toggleShowSidebar }) => {
   const { user, t, isActive } = useSidebar();
 
