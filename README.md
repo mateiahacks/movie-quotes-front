@@ -1,22 +1,15 @@
-<div style="display:flex; align-items: center">
-  <h1 style="position:relative; top: -6px" >Movie Quotes</h1>
-</div>
+# QuizWiz 📋
 
-A web application built with Next.js and TypeScript that allows users to add movies, associate quotes with them, and engage with a dynamic news feed. Users can like and comment on quotes, with real-time notifications powered by Pusher.
-
-#
+This project frontend side of QuizWiz app, designed to handle quizzes and their related functionalities such as filtering, sorting, and filling up the quizzes.
 
 ### Table of Contents
 
 - [Features](#features)
-- [Prerequisites](#prerequisites)
-- [Tech Stack](#tech-stack)
-- [Getting Started](#getting-started)
-- [Resources](#resources)
+- [Prerequisites](#prerequisites-)
+- [Installation](#installation)
+- [Resources](#resources-)
 
-#
-
-### Features 🚀
+## Features 🚀
 
 - **Quotes and movies**
 
@@ -30,15 +23,12 @@ A web application built with Next.js and TypeScript that allows users to add mov
   - Supports email verification for new user accounts.
   - Includes functionality to reset forgotten passwords.
 
-### Prerequisites ✅
+## Prerequisites ✅
 
-- npm@8.19 and up
-- node@16.18 and up
-- typescript@16.18 and up
+- **Node** >= 18.0
+- **NPM** >= 9.0
 
-#
-
-### Tech Stack 🛠️
+## Tech Stack 🛠️
 
 - [Next](https://nextjs.org/) - The React Framework for the Web
 - [Tailwind](https://tailwindui.com/) - CSS Framework
@@ -46,14 +36,12 @@ A web application built with Next.js and TypeScript that allows users to add mov
 - [React Hook Form](https://react-hook-form.com/) - Performant and extensible React forms
 - [React Query](https://www.npmjs.com/package/react-query) - Data fetching and caching library
 
-#
-
-### Getting Started 🛠️
+## Installation 🛠️
 
 1\. First of all you need to clone Epic Movie Quotes repository from github:
 
 ```sh
-git clone https://github.com/RedberryInternship/elene-metreveli-epic-movie-quotes-front
+git clone https://github.com/RedberryInternship/mate-giorbelidze-movie-quotes-front.git
 ```
 
 2\. Next step requires you to run _npm install_ in order to install all the dependencies.
@@ -68,6 +56,6 @@ npm install
 npm run dev
 ```
 
-### Resources 📚
+## Resources 📚
 
 [Figma Design](https://www.figma.com/file/5uMXCg3itJwpzh9cVIK3hA/Movie-Quotes-Bootcamp-assignment?type=design&node-id=0-1&mode=design&t=c5A843fLo1dWnBRi-0)
