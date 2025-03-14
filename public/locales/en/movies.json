@@ -15,5 +15,7 @@
     "view-quote": "View quote",
     "edit": "Edit",
     "delete": "Delete",
-    "write-comment": "Write comment"
+    "write-comment": "Write comment",
+    "Only Georgian letters": "Only Georgian letters",
+    "Only English letters": "Only English letters"
 }

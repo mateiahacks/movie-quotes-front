@@ -70,5 +70,6 @@ export type Notification = {
 export type QuoteFilter = {
   "filter[movie.title]": string | null;
   "filter[content]": string | null;
+  "filter[search]": string | null;
   page?: number;
 };

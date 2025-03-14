@@ -128,7 +128,7 @@ const MobileProfileForm: React.FC<Props> = ({
           <ProfilePhotoUpload
             name="avatar"
             id="avatar"
-            selectedImage={selectedAvatar}
+            selectedImage={selectedAvatar ? selectedAvatar : user.avatar}
             errorMessage=""
             onChange={(e) => {
               onUpload(e);

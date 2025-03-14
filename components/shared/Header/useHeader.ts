@@ -41,7 +41,7 @@ export default function useHeaderState() {
     mutationFn: (id: number) => markOneRead(id),
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: [GET_NOTIFICATIONS_QUERY_KEY],
+        queryKey: [GET_NOTIFICATIONS_QUERY_KEY, user],
       });
     },
   });
@@ -50,7 +50,7 @@ export default function useHeaderState() {
     mutationFn: markAllRead,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: [GET_NOTIFICATIONS_QUERY_KEY],
+        queryKey: [GET_NOTIFICATIONS_QUERY_KEY, user],
       });
     },
   });

@@ -32,7 +32,7 @@ const Input: React.FC<InputProps> = ({
         <input
           {...props}
           {...register(props.name)}
-          className="w-full h-full text-md bg-inherit outline-none"
+          className="w-full h-full text-md bg-inherit outline-none pr-12"
         />
       </div>
     );

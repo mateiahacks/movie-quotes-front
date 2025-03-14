@@ -16,7 +16,7 @@ export default function useQuotes() {
   const [showSearch, toggleShowSearch] = useToggle(false);
   const [showQuoteForm, toggleShowQuoteForm] = useToggle(false);
   const searchRef = useRef(null);
-  const { handleSearch, movie, quote } = useQuoteSearch();
+  const { handleSearch, movie, quote, search } = useQuoteSearch();
   const queryClient = useQueryClient();
 
   useClickAway(searchRef, toggleShowSearch);
@@ -35,12 +35,13 @@ export default function useQuotes() {
     hasNextPage,
     isFetching,
   } = useInfiniteQuery({
-    queryKey: [GET_QOUTES_QUERY_KEY, movie, quote],
+    queryKey: [GET_QOUTES_QUERY_KEY, movie, quote, search],
     queryFn: ({ pageParam = 1 }) =>
       getQuotes({
         page: Number(pageParam),
         "filter[content]": quote,
         "filter[movie.title]": movie,
+        "filter[search]": search,
       }),
     initialPageParam: 1,
     getNextPageParam: (lastPage) =>

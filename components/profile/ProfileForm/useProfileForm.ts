@@ -24,10 +24,7 @@ export default function useProfileForm() {
 
   const isMobile = useIsMobile();
 
-  const isSubmitable =
-    editingName ||
-    editingPassword ||
-    selectedAvatar !== "/images/default-avatar.png";
+  const isSubmitable = editingName || editingPassword || selectedAvatar;
 
   const formMethods = useForm({
     resolver: zodResolver(UpdateProfileValidation),
@@ -45,7 +42,10 @@ export default function useProfileForm() {
       });
       setEditingName(false);
       setEditingPassword(false);
-      toggleShowConfirmationModal();
+      setSelectedAvatar("");
+      if (!(selectedAvatar && !editingName && !editingPassword)) {
+        toggleShowConfirmationModal();
+      }
       toastSuccess("Changes updated successfully");
       reset();
     },
