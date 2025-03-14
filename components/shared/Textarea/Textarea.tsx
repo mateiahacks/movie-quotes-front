@@ -1,5 +1,5 @@
 import { cn } from "@/helpers";
-import React from "react";
+import React, { ChangeEvent } from "react";
 import { useFormContext } from "react-hook-form";
 import { Props } from "./types";
 import { useTranslation } from "next-i18next";
@@ -10,6 +10,12 @@ const Textarea: React.FC<Props> = ({ className, language, ...props }) => {
     register,
   } = useFormContext();
   const { t } = useTranslation("movies");
+
+  const handleChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
+    register(props.name).onChange(e);
+    e.target.style.height = `auto`;
+    e.target.style.height = `${e.target.scrollHeight}px`;
+  };
 
   return (
     <div className="relative">
@@ -23,8 +29,9 @@ const Textarea: React.FC<Props> = ({ className, language, ...props }) => {
       )}
       <textarea
         {...register(props.name)}
+        onChange={handleChange}
         className={cn(
-          "p-2 h-[5rem] flex items-center gap-1 w-full border border-text-gray bg-inherit rounded-md outline-none pr-12",
+          "p-2 h-[4rem] flex items-center gap-1 w-full border border-text-gray bg-inherit rounded-md outline-none pr-12",
           errors[props.name] && "border-red",
           language === "ka" ? "indent-[8.5rem]" : "indent-[5.5rem]",
           className
