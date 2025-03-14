@@ -1,11 +1,10 @@
-import { GET_USER_QUERY_KEY } from "@/config";
 import { AuthContext } from "@/contexts";
 import { toastSuccess } from "@/helpers/toast";
 import { useIsMobile, useToggle } from "@/hooks";
 import { UpdateProfileValidation } from "@/schemas";
 import { updateProfile } from "@/services";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
@@ -14,13 +13,12 @@ import { useForm } from "react-hook-form";
 
 export default function useProfileForm() {
   const { t } = useTranslation(["profile", "landing"]);
-  const { user } = useContext(AuthContext);
+  const { user, storeUser } = useContext(AuthContext);
   const { locale } = useRouter();
   const [selectedAvatar, setSelectedAvatar] = useState("");
   const [editingName, setEditingName] = useState<boolean>(false);
   const [editingPassword, setEditingPassword] = useState<boolean>(false);
   const [showConfirmationModal, toggleShowConfirmationModal] = useToggle(false);
-  const queryClient = useQueryClient();
 
   const isMobile = useIsMobile();
 
@@ -36,16 +34,14 @@ export default function useProfileForm() {
 
   const { isPending, mutate } = useMutation({
     mutationFn: (data: FormData) => updateProfile(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: [GET_USER_QUERY_KEY],
-      });
+    onSuccess: (res) => {
       setEditingName(false);
       setEditingPassword(false);
       setSelectedAvatar("");
       if (!(selectedAvatar && !editingName && !editingPassword)) {
         toggleShowConfirmationModal();
       }
+      storeUser(res.data);
       toastSuccess("Changes updated successfully");
       reset();
     },
